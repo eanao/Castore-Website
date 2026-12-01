@@ -6,7 +6,7 @@ no build step, no framework, nothing to install. Any committee member can edit i
 ```
 index.html                     Home
 work.html                      Current projects (Autumn 2026), case studies, earlier engagements
-impact-report.html             Impact Report 2025, readable online + PDF download
+impact-report.html             Impact Report 2025, readable online (no PDF download)
 capabilities.html              Strategy (founders, VC funds), execution (GTM Track), how we work, client FAQ
 partnerships.html              Partners (thinkcell, GradGuide) and an invitation to propose a partnership
 people.html                    Committee, cohort stats, leadership archive
@@ -43,7 +43,7 @@ Cloudflare Pages and GitHub Pages do this by default; on Vercel set `"cleanUrls"
 ### On Render (`render.yaml`)
 Render deploys from the GitHub repository and redeploys on every push to `main`. `render.yaml`
 holds the whole setup: the build step copies only the public files (`*.html`, `robots.txt`,
-`sitemap.xml`, `assets/`) into `public/`, so this README and `tools/` are never served; one
+`sitemap.xml`, `assets/`) into `public/`, minus the report PDF, so this README, `tools/` and the PDF are never served; one
 rewrite per page gives the clean Wix-style URLs (add a rule when you add a page); anything
 missing shows `404.html`. Create it in Render with New → Blueprint, pick the repository, Apply.
 
@@ -78,8 +78,8 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   links between them, then three points), **03 How we work** (`#how-we-work`: team roles, the four phases, and the
   two project cycles at `#timing`), track-record numbers, the client FAQ (`#faq`) and a closing call to
   action. The home page's blue "What we do" block mirrors the structure. Remove the `<span class="badge">New</span>` labels once it's no longer new.
-- **Impact report** — `impact-report.html` shows the report as swipeable slides with the PDF to
-  download alongside. Each page exists in three sizes: `assets/report/hd/` (2880px, for large and
+- **Impact report** — `impact-report.html` shows the report as swipeable slides (the PDF is only
+  the source for the slide images; it isn't linked for download). Each page exists in three sizes: `assets/report/hd/` (2880px, for large and
   Retina screens), `assets/report/` (1440px, for phones and regular screens) and
   `assets/report/thumbs/` (480px). The browser picks the right one automatically. For next year's
   report: export the PDF, put it at `assets/report/castore-impact-report-2025.pdf` (or rename it and
