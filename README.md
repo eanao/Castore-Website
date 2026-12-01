@@ -172,7 +172,9 @@ isn't connected. Once the domain points at Render, replace `https://castore-cons
 `index.html` opens with "Catalysing the next generation of unicorns in [EdTech]". The highlighted word
 cycles every 2.6 seconds, and the pill above it shows a live project in that sector, linking to it on the
 Case studies page. Edit the hidden list `<ul hidden data-rot-items>` in the hero: each `<li>` has
-`data-word` (the highlighted word), `data-href` (the project link) and its text (the pill). Update it each
+`data-word` (the highlighted word), `data-label` ("Now advising" for current projects, "Advised" for past
+work), `data-href` (the project or case-study link) and its text (the pill). Keep words short (≤ 11 letters)
+so the headline never reflows. Update it each
 cycle with the new projects. Visitors who turn off motion see the first item only.
 
 ### People page fun facts

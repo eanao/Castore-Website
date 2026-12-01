@@ -246,6 +246,7 @@
     const word = rot.querySelector("[data-rot-word]");
     const link = document.querySelector("[data-rot-link]");
     const project = document.querySelector("[data-rot-project]");
+    const label = document.querySelector("[data-rot-label]");
     const pad = () => { const cs = getComputedStyle(rot); return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); };
     const widthOf = (text) => {
       const probe = word.cloneNode(true);
@@ -273,6 +274,7 @@
         rot.classList.add("is-in");
         requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove("is-in")));
         project.textContent = it.textContent;
+        if (label && it.dataset.label) label.textContent = it.dataset.label;
         link.href = it.dataset.href;
         link.classList.remove("is-swapping");
       }, 320);
