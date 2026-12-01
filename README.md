@@ -53,14 +53,14 @@ Search the HTML files for these phrases and edit them in place:
 
 | What | Search for | Files |
 |---|---|---|
-| Recruiting status | `applications open early February`, `recruiting opens early February` | careers, role pages, index |
+| Recruiting status | `open early February` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
 | Hero status line | `7 projects underway` | index |
 | Current projects + PMs | `Autumn 2026` | index (strip), work (`#autumn-2026`), people |
 | How-to-apply dates | `Fri 25 Sep` (the timeline) | careers |
 | Application form links | `forms.gle` | the three role pages |
 | Headline numbers | `data-count=` (the number animates up to this value) | index, people, DE&I |
 
-Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in progress).
+Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g. "Winter cycle") then the message, on a soft grey pill.
 
 ## Other common edits
 
@@ -106,13 +106,17 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   `<figure>`s; each sets its position (`--x`, `--y`), width (`--w`), aspect ratio (`--ar`)
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
-  find-and-replace across all `.html` files so they stay identical. The top bar is Capabilities ⌄ ·
-  Case studies · About ⌄ · Careers ⌄: each ⌄ item (`li.has-panel`) opens a full-width panel with one
+  find-and-replace across all `.html` files so they stay identical. The top bar is Capabilities ⌄ |
+  Case studies | About ⌄ | Careers ⌄: each ⌄ item (`li.has-panel`) opens a full-width panel with one
   list of links and a picture card (`a.nav-featured`); on phones the panels become expandable lists.
   Keep each list to one logic, with every page in exactly one menu: Capabilities = what clients hire
-  us for, then how we work; About = who we are and who we work with (Partnerships lives here);
+  us for, then how we work; About = who we are, what we run and who we work with (Events and Partnerships live here);
   Careers = why join, the three roles, how to apply. The menu for the page you're on carries
   `is-current` (shown in blue) and its link carries `aria-current="page"`.
+- **Events** — the "Programming, all year round" cards on `about.html#events`, between the
+  `<!-- events:start -->` and `<!-- events:end -->` markers, newest first. To add one: save the first
+  slide of the Instagram post (the Canva export, 4:5) as `assets/img/events/<name>.jpg` at 800px wide,
+  copy an `li.event`, and change the image, date, title, one-line summary and the link to the post.
 - **Beaver cursor and paw prints** — the cursor images are `assets/img/cursor-beaver*.png` (rules at the
   end of `style.css`). On computers with a mouse or trackpad the beaver leaves faint paw prints
   (`main.js`, "Paw-print trail"): grey at 15% opacity (white over dark areas), one every 26px, each
@@ -141,6 +145,8 @@ Light, editorial layout modelled on sanalabs.com/careers, in Castore's Instagram
   hand-drawn underline; `.hl` colours a word blue.
 - Layout: a 12-column grid. `class="gc" style="--s:4;--w:6"` means "start at column 4,
   span 6". Everything stacks to one column on phones.
+- Separators in short meta lines (kickers, captions, footer) are a pipe with spaces, `Autumn 2026 | In progress`,
+  never a middle dot.
 - Motion respects the visitor's "reduce motion" setting, and the site still renders in
   full if JavaScript fails to load.
 
@@ -170,7 +176,7 @@ Partnerships preselected. To add a partner, copy an `li.partner`. Logos live in 
 `venture-capital-analyst.html`, `associate.html` and `project-manager.html` each end with an apply block.
 While recruiting is closed it shows "Application form opens in February" (`span.btn--closed`), and the
 Google Form link sits in the HTML comment right before it. To open applications, swap the span for that
-link, and update the status line above it ("Winter-cycle applications open early February").
+link, and update the status pill above it ("Winter cycle | Applications open early February").
 
 ### Link previews (LinkedIn, WhatsApp, iMessage…)
 Every page's `og:image` is `assets/img/share-logo.png` (1200×630: white beaver and wordmark on

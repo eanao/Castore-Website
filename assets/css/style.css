@@ -197,14 +197,13 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .hero { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(40px, 5vw, 64px); }
 .hero .display { max-width: 14.5em; margin-inline: auto; }
 .hero .lead { max-width: 36em; margin: 24px auto 32px; }
+/* Status pill, as on sanalabs.com: no dot, just a quiet label and the message on a soft grey pill */
 .status {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--wash);
-  font-size: 14px; font-weight: 500; margin-bottom: 22px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px; background: #f1f1ee; color: var(--ink);
+  font-size: 14.5px; font-weight: 500; margin-bottom: 22px;
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #22a35a; box-shadow: 0 0 0 3px rgba(34, 163, 90, 0.18); flex: none; }
-.dot--off { background: #9aa1b0; box-shadow: 0 0 0 3px rgba(154, 161, 176, 0.2); }
-.dot--blue { background: var(--blue); box-shadow: 0 0 0 3px rgba(31, 71, 235, 0.18); }
+.status .st-label { flex: none; opacity: 0.6; }
 
 /* Hero facts row (role pages) */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin: clamp(40px, 5vw, 64px) 0 0; text-align: left; }
@@ -908,9 +907,8 @@ a.role:hover::after { transform: scale(1.15); }
 /* ---------- Home hero: rotating sector word + live project pill ---------- */
 .hero--rotate { padding-bottom: clamp(56px, 7vw, 96px); }
 .hero--rotate .display { max-width: none; }
-.status--live { gap: 6px; max-width: 100%; padding: 8px 16px; background: #f1f1ee; color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s; }
+.status--live { max-width: 100%; text-decoration: none; transition: background-color 0.2s; }
 .status--live:hover { background: #e8e8e3; }
-.status--live .st-label { flex: none; opacity: 0.6; }
 .status--live .st-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity 0.3s; }
 .status--live:hover .st-text { text-decoration: underline; text-underline-offset: 3px; }
 .status--live.is-swapping .st-text { opacity: 0; }
@@ -963,6 +961,22 @@ a.role:hover::after { transform: scale(1.15); }
 .leaders--team .leader.is-flash .ph { box-shadow: 0 0 0 4px var(--blue); }
 @media (prefers-reduced-motion: reduce) { .leaders--team .leader .fun { transition: none; } }
 
+
+/* ---------- Events (About): Instagram posters as 4:5 cards, newest first ---------- */
+.events { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(16px, 2vw, 24px); list-style: none; }
+.event a { display: block; color: inherit; text-decoration: none; }
+.event-media { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--tint); }
+.event-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }   /* hairline edge so white posters don't melt into the page */
+.event-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.event a:hover .event-media img { transform: scale(1.03); }
+.event-date { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.event h3 { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.event a:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.event-line { margin-top: 6px; font-size: 15px; line-height: 1.5; opacity: var(--fade); }
+@media (max-width: 700px) {
+  .events { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .event { scroll-snap-align: start; }
+}
 
 /* ---------- Beaver cursor ----------
    Navy beaver everywhere; blue beaver over anything clickable; normal text cursor in text fields.
