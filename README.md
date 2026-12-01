@@ -101,7 +101,8 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   Older work sits in `work.html#earlier-engagements` as compact cards (`li.past`: sector chip, anonymised
   description, title, the client's question, tags and a "Scope" toggle). Copy one `li.past` to add another.
   Keep every case anonymised: the FAQ promises it.
-- **Photo collage** — (no longer used on any page; the styles remain) a list of
+- **Photo collage** — the floating leadership collage at the top of `people.html` (each face links to
+  its card, `#lead-<name>`) is a list of
   `<figure>`s; each sets its position (`--x`, `--y`), width (`--w`), aspect ratio (`--ar`)
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
@@ -173,3 +174,8 @@ cycles every 2.6 seconds, and the pill above it shows a live project in that sec
 Case studies page. Edit the hidden list `<ul hidden data-rot-items>` in the hero: each `<li>` has
 `data-word` (the highlighted word), `data-href` (the project link) and its text (the pill). Update it each
 cycle with the new projects. Visitors who turn off motion see the first item only.
+
+### People page fun facts
+On devices with a mouse, each leadership card's `.fun` line ("Fun fact: …" / "Ask me about: …") is hidden
+and pops up as a handwritten bubble over the photo on hover, keyboard focus, or when reached from the
+collage. On phones it shows under the name as normal. Just edit the text in each card's `<p class="fun">`.

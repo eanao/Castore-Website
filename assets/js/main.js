@@ -284,6 +284,19 @@
     });
   }
 
+  /* ---------- People: a collage face briefly highlights its card ---------- */
+  const flash = (id) => {
+    const card = id && document.getElementById(id);
+    if (!card || !card.classList.contains("leader")) return;
+    card.classList.add("is-flash");
+    clearTimeout(card._flash);
+    card._flash = setTimeout(() => card.classList.remove("is-flash"), 2200);
+  };
+  document.querySelectorAll('.collage a[href^="#lead-"]').forEach((a) => {
+    a.addEventListener("click", () => flash(a.getAttribute("href").slice(1)));
+  });
+  if (location.hash.startsWith("#lead-")) flash(location.hash.slice(1));
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
