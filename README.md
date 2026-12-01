@@ -159,3 +159,10 @@ Partnerships preselected. To add a partner, copy an `li.partner`. Logos live in 
 While recruiting is closed it shows "Application form opens in February" (`span.btn--closed`), and the
 Google Form link sits in the HTML comment right before it. To open applications, swap the span for that
 link, and update the status line above it ("Winter-cycle applications open early February").
+
+### Link previews (LinkedIn, WhatsApp, iMessage…)
+Every page's `og:image` is `assets/img/share-image.png` (1200×630: white beaver, wordmark and tagline on
+navy), with `og:url`/`og:image` on https://castore-consulting.onrender.com while castoreconsulting.com
+isn't connected. Once the domain points at Render, replace `https://castore-consulting.onrender.com/` with
+`https://www.castoreconsulting.com/` in those two tags on every page (the canonical tags already use the
+.com). LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refresh it.
