@@ -161,7 +161,7 @@ Google Form link sits in the HTML comment right before it. To open applications,
 link, and update the status line above it ("Winter-cycle applications open early February").
 
 ### Link previews (LinkedIn, WhatsApp, iMessage…)
-Every page's `og:image` is `assets/img/share-image.png` (1200×630: white beaver, wordmark and tagline on
+Every page's `og:image` is `assets/img/share-logo.png` (1200×630: white beaver and wordmark on
 navy), with `og:url`/`og:image` on https://castore-consulting.onrender.com while castoreconsulting.com
 isn't connected. Once the domain points at Render, replace `https://castore-consulting.onrender.com/` with
 `https://www.castoreconsulting.com/` in those two tags on every page (the canonical tags already use the
