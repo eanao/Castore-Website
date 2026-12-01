@@ -43,7 +43,7 @@ Cloudflare Pages and GitHub Pages do this by default; on Vercel set `"cleanUrls"
 ### On Render (`render.yaml`)
 Render deploys from the GitHub repository and redeploys on every push to `main`. `render.yaml`
 holds the whole setup: the build step copies only the public files (`*.html`, `robots.txt`,
-`sitemap.xml`, `assets/`) into `public/`, minus the report PDF, so this README, `tools/` and the PDF are never served; one
+`sitemap.xml`, `assets/`) into `public/`, so this README, `tools/` and `source/` (the report PDF) are never served; one
 rewrite per page gives the clean Wix-style URLs (add a rule when you add a page); anything
 missing shows `404.html`. Create it in Render with New → Blueprint, pick the repository, Apply.
 
@@ -82,13 +82,13 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   the source for the slide images; it isn't linked for download). Each page exists in three sizes: `assets/report/hd/` (2880px, for large and
   Retina screens), `assets/report/` (1440px, for phones and regular screens) and
   `assets/report/thumbs/` (480px). The browser picks the right one automatically. For next year's
-  report: export the PDF, put it at `assets/report/castore-impact-report-2025.pdf` (or rename it and
+  report: export the PDF, put it at `source/castore-impact-report-2025.pdf` (or rename it and
   update the links), then on a Mac run these from the site folder to regenerate the slide images:
 
   ```bash
-  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report/hd" 2880 0.8
-  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report" 1440 0.86
-  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report/thumbs" 480 0.86
+  osascript -l JavaScript tools/render-report.js "$PWD/source/castore-impact-report-2025.pdf" "$PWD/assets/report/hd" 2880 0.8
+  osascript -l JavaScript tools/render-report.js "$PWD/source/castore-impact-report-2025.pdf" "$PWD/assets/report" 1440 0.86
+  osascript -l JavaScript tools/render-report.js "$PWD/source/castore-impact-report-2025.pdf" "$PWD/assets/report/thumbs" 480 0.86
   ```
 
   Update the page titles in `impact-report.html` if the contents or page count change.

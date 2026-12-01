@@ -5,8 +5,8 @@ services:
   - type: web
     name: castore-consulting
     runtime: static
-    # The report PDF stays in the repo (it's the source for the slide images) but isn't published.
-    buildCommand: rm -rf public && mkdir public && cp -R *.html robots.txt sitemap.xml assets public/ && rm -f public/assets/report/*.pdf
+    # The report PDF lives in source/ (it's the source for the slide images), which isn't copied, so it's never published.
+    buildCommand: rm -rf public && mkdir public && cp -R *.html robots.txt sitemap.xml assets public/
     staticPublishPath: ./public
     headers:
       - path: /*
