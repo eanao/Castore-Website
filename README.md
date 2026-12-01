@@ -101,7 +101,7 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   Older work sits in `work.html#earlier-engagements` as compact cards (`li.past`: sector chip, anonymised
   description, title, the client's question, tags and a "Scope" toggle). Copy one `li.past` to add another.
   Keep every case anonymised: the FAQ promises it.
-- **Photo collage** — the hero collage on `index.html` is a list of
+- **Photo collage** — (no longer used on any page; the styles remain) a list of
   `<figure>`s; each sets its position (`--x`, `--y`), width (`--w`), aspect ratio (`--ar`)
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
@@ -166,3 +166,10 @@ navy), with `og:url`/`og:image` on https://castore-consulting.onrender.com while
 isn't connected. Once the domain points at Render, replace `https://castore-consulting.onrender.com/` with
 `https://www.castoreconsulting.com/` in those two tags on every page (the canonical tags already use the
 .com). LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refresh it.
+
+### Home hero (rotating sector word)
+`index.html` opens with "Catalysing the next generation of unicorns in [EdTech]". The highlighted word
+cycles every 2.6 seconds, and the pill above it shows a live project in that sector, linking to it on the
+Case studies page. Edit the hidden list `<ul hidden data-rot-items>` in the hero: each `<li>` has
+`data-word` (the highlighted word), `data-href` (the project link) and its text (the pill). Update it each
+cycle with the new projects. Visitors who turn off motion see the first item only.

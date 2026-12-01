@@ -239,6 +239,51 @@
     });
   });
 
+  /* ---------- Home hero: rotate the sector word and the matching live project ---------- */
+  const rot = document.querySelector("[data-rot]");
+  const rotItems = [...document.querySelectorAll("[data-rot-items] li")];
+  if (rot && rotItems.length > 1 && !reduceMotion) {
+    const word = rot.querySelector("[data-rot-word]");
+    const link = document.querySelector("[data-rot-link]");
+    const project = document.querySelector("[data-rot-project]");
+    const pad = () => { const cs = getComputedStyle(rot); return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); };
+    const widthOf = (text) => {
+      const probe = word.cloneNode(true);
+      probe.textContent = text;
+      probe.style.cssText = "position:absolute;visibility:hidden";
+      rot.appendChild(probe);
+      const w = probe.getBoundingClientRect().width;
+      probe.remove();
+      return w + pad();
+    };
+    let i = 0;
+    const fit = () => { rot.style.width = widthOf(word.textContent) + "px"; };
+    document.fonts && document.fonts.ready.then(fit);
+    fit();
+    window.addEventListener("resize", fit);
+    const show = () => {
+      i = (i + 1) % rotItems.length;
+      const it = rotItems[i];
+      link.classList.add("is-swapping");
+      rot.classList.add("is-out");
+      setTimeout(() => {
+        word.textContent = it.dataset.word;
+        rot.style.width = widthOf(it.dataset.word) + "px";
+        rot.classList.remove("is-out");
+        rot.classList.add("is-in");
+        requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove("is-in")));
+        project.textContent = it.textContent;
+        link.href = it.dataset.href;
+        link.classList.remove("is-swapping");
+      }, 320);
+    };
+    let timer = setInterval(show, 2600);
+    document.addEventListener("visibilitychange", () => {
+      clearInterval(timer);
+      if (!document.hidden) timer = setInterval(show, 2600);
+    });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 

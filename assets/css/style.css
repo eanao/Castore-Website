@@ -867,6 +867,27 @@ a.role:hover::after { transform: scale(1.15); }
   .logo img { width: calc(var(--w) * 0.8); height: calc(var(--h) * 0.8); }
 }
 
+/* ---------- Home hero: rotating sector word + live project pill ---------- */
+.hero--rotate { padding-bottom: clamp(56px, 7vw, 96px); }
+.hero--rotate .display { max-width: none; }
+.status--live { max-width: 100%; color: var(--ink); text-decoration: none; transition: background-color 0.2s; }
+.status--live:hover { background: var(--tint); }
+.status--live .st-label { flex: none; font-weight: 600; color: var(--blue); }
+.status--live .st-label::after { content: "·"; margin-left: 8px; color: rgba(18, 26, 46, 0.35); }
+.status--live .st-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity 0.3s; }
+.status--live .arrow { flex: none; color: var(--blue); }
+.status--live.is-swapping .st-text { opacity: 0; }
+.rot { display: inline-block; vertical-align: bottom; white-space: nowrap; overflow: hidden; transition: width 0.5s var(--ease); }
+.rot-word { display: inline-block; transition: transform 0.35s var(--ease), opacity 0.35s; }
+.rot.is-out .rot-word { transform: translateY(-60%); opacity: 0; }
+.rot.is-in .rot-word { transform: translateY(60%); opacity: 0; transition: none; }
+.br-narrow { display: none; }
+@media (max-width: 860px) {
+  .br-wide { display: none; }
+  .br-narrow { display: inline; }   /* the word gets its own line on phones, so the headline never reflows */
+}
+@media (prefers-reduced-motion: reduce) { .rot, .rot-word, .status--live .st-text { transition: none; } }
+
 /* ---------- Beaver cursor ----------
    Navy beaver everywhere; blue beaver over anything clickable; normal text cursor in text fields.
    The click point (30 8) is the beaver's nose. image-set serves the sharper @2x image on Retina screens;
