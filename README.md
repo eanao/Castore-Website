@@ -106,7 +106,13 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   `<figure>`s; each sets its position (`--x`, `--y`), width (`--w`), aspect ratio (`--ar`)
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
-  find-and-replace across all `.html` files so they stay identical.
+  find-and-replace across all `.html` files so they stay identical. The top bar is Capabilities ⌄ ·
+  Case studies · About ⌄ · Careers ⌄: each ⌄ item (`li.has-panel`) opens a full-width panel with one
+  list of links and a picture card (`a.nav-featured`); on phones the panels become expandable lists.
+  Keep each list to one logic, with every page in exactly one menu: Capabilities = what clients hire
+  us for, then how we work; About = who we are and who we work with (Partnerships lives here);
+  Careers = why join, the three roles, how to apply. The menu for the page you're on carries
+  `is-current` (shown in blue) and its link carries `aria-current="page"`.
 - **Contact form** — sends through Formspree (form "Castore website contact", endpoint
   `https://formspree.io/f/xljbqgde`; free plan: 50 submissions a month). Without an endpoint it would fall
   back to opening the visitor's email app addressed to castoreconsulting@lsesu.org. To change forms:

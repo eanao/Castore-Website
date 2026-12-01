@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Caveat:wght@500&family=Gelasio:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-02c">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-02d">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000)</script>
 </head>
 <body id="top">
@@ -34,15 +34,42 @@
         <span>Castore Consulting</span>
       </a>
       <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="work.html">Case studies</a></li>
-          <li><a href="capabilities.html" aria-current="page">Capabilities</a></li>
-          <li><a href="partnerships.html">Partnerships</a></li>
-          <li><a href="people.html">People</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="impact-report.html">Impact report</a></li>
-          <li class="nav-mobile-only"><a href="contact-us.html">Contact</a></li>
+        <ul class="nav-top">
+          <li class="nav-item has-panel is-current">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="panel-capabilities" data-nav-trigger>Capabilities<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-panel" id="panel-capabilities" data-nav-panel>
+              <div class="wrap nav-panel-inner">
+                <div class="nav-groups">
+                  <div class="nav-group"><ul><li><a href="capabilities.html#for-founders">Strategy for start-up founders</a></li><li><a href="capabilities.html#for-funds">Strategy for VC funds</a></li><li><a href="capabilities.html#gtm-track">Execution: GTM Track</a></li><li><a href="capabilities.html#how-we-work">How we work</a></li></ul></div>
+                </div>
+                <a class="nav-featured" href="work.html#case-studies"><img src="assets/img/work/aviation-tech.jpg" alt="" loading="lazy"><span class="nf-text"><strong>Selected work 2025/26</strong><span>Six case studies, from AI tutoring to a €330M+ impact fund</span></span></a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="work.html">Case studies</a></li>
+          <li class="nav-item has-panel">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="panel-about" data-nav-trigger>About<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-panel" id="panel-about" data-nav-panel>
+              <div class="wrap nav-panel-inner">
+                <div class="nav-groups">
+                  <div class="nav-group"><ul><li><a href="about.html">Our story</a></li><li><a href="people.html">People</a></li><li><a href="diversity-and-inclusion.html">Diversity &amp; inclusion</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="impact-report.html">Impact Report 2025</a></li></ul></div>
+                </div>
+                <a class="nav-featured" href="impact-report.html"><img src="assets/report/thumbs/slide-01.jpg" alt="" loading="lazy"><span class="nf-text"><strong>Impact Report 2025</strong><span>Seven years of impact, in one report</span></span></a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-panel">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="panel-careers" data-nav-trigger>Careers<svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-panel" id="panel-careers" data-nav-panel>
+              <div class="wrap nav-panel-inner">
+                <div class="nav-groups">
+                  <div class="nav-group"><ul><li><a href="careers.html">Why join</a></li><li><a href="venture-capital-analyst.html">Analyst</a></li><li><a href="associate.html">Consultant</a></li><li><a href="project-manager.html">Project Manager</a></li><li><a href="careers.html#apply">How to apply</a></li></ul></div>
+                </div>
+                <a class="nav-featured" href="careers.html#apply"><img src="assets/img/team/welcome-2019.jpg" alt="" loading="lazy"><span class="nf-text"><strong>Winter-cycle applications</strong><span>Open early February</span></span></a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-mobile-only"><a class="nav-link" href="contact-us.html">Contact</a></li>
         </ul>
       </nav>
       <div class="header-right">
@@ -334,6 +361,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026-12-01f" defer></script>
+  <script src="assets/js/main.js?v=2026-12-02a" defer></script>
 </body>
 </html>

@@ -23,6 +23,49 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   window.matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
+  /* ---------- Dropdown panels in the top bar (after sanalabs.com) ----------
+     Desktop: open on hover (short delay) or click; close on leave, outside click or Escape.
+     Phone (inside the Menu): each trigger expands its group. */
+  const navItems = [...document.querySelectorAll(".site-nav .has-panel")];
+  const wide = window.matchMedia("(min-width: 1101px)");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const setPanel = (item, open) => {
+    item.querySelector("[data-nav-trigger]").setAttribute("aria-expanded", String(open));
+    item.querySelector("[data-nav-panel]").classList.toggle("is-open", open);
+  };
+  const closePanels = (except) => navItems.forEach((item) => { if (item !== except) setPanel(item, false); });
+  navItems.forEach((item) => {
+    const trigger = item.querySelector("[data-nav-trigger]");
+    let timer;
+    trigger.addEventListener("click", () => {
+      const open = trigger.getAttribute("aria-expanded") !== "true";
+      if (wide.matches) closePanels(item);
+      setPanel(item, open);
+    });
+    item.addEventListener("mouseenter", () => {
+      if (!wide.matches || !canHover.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => { closePanels(item); setPanel(item, true); }, 80);
+    });
+    item.addEventListener("mouseleave", () => {
+      if (!wide.matches || !canHover.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setPanel(item, false), 220);
+    });
+    item.addEventListener("focusout", (e) => {
+      if (wide.matches && !item.contains(e.relatedTarget)) setPanel(item, false);
+    });
+    item.querySelectorAll("[data-nav-panel] a").forEach((a) => a.addEventListener("click", () => { closePanels(); setMenu(false); }));
+  });
+  document.addEventListener("click", (e) => { if (wide.matches && !e.target.closest(".site-nav")) closePanels(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = navItems.find((item) => item.querySelector('[aria-expanded="true"]'));
+    closePanels();
+    if (open && wide.matches) open.querySelector("[data-nav-trigger]").focus();
+  });
+  wide.addEventListener("change", () => closePanels());
+
   /* ---------- Reveal on scroll ---------- */
   const revealables = document.querySelectorAll("[data-reveal], .team, .demo");
   if ("IntersectionObserver" in window && !reduceMotion) {
