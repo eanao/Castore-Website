@@ -106,8 +106,9 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
   find-and-replace across all `.html` files so they stay identical.
-- **Contact form** — without a form service it opens the visitor's email app addressed to
-  castoreconsulting@lsesu.org. With Formspree (free: 50 submissions a month) it sends from the page:
+- **Contact form** — sends through Formspree (form "Castore website contact", endpoint
+  `https://formspree.io/f/xljbqgde`; free plan: 50 submissions a month). Without an endpoint it would fall
+  back to opening the visitor's email app addressed to castoreconsulting@lsesu.org. To change forms:
   put the form's endpoint in both `data-endpoint` and `action` on the `<form>` in `contact-us.html`,
   and remove `enctype="text/plain"`. The script sends the visitor's address as `email` (Formspree's
   reply-to), fills `_subject` as "[Enquiry type] Subject", and keeps the `_gotcha` spam trap. If test

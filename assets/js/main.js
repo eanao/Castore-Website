@@ -270,14 +270,9 @@
         const to = form.dataset.mailto;
         const inquiry = form.querySelector('input[name="inquiry"]:checked')?.dataset.label || data.get("inquiry");
         const subject = `[${inquiry}] ${data.get("subject")}`;
-        const body = [
-          data.get("message"),
-          "",
-          "—",
-          `Name: ${data.get("name")}`,
-          `Email: ${data.get("email")}`,
-          data.get("organisation") ? `Company / school: ${data.get("organisation")}` : "",
-        ].filter(Boolean).join("\n");
+        const lines = [data.get("message"), "", "—", `Name: ${data.get("name")}`, `Email: ${data.get("email")}`];
+        if (data.get("organisation")) lines.push(`Company / school: ${data.get("organisation")}`);
+        const body = lines.join("\n");
         window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         show("info", `Your email app should open with the message ready to send. If it doesn't, write to ${to}.`);
         return;
