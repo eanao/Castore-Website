@@ -280,6 +280,7 @@ img[src$="leaders/ian-au.jpg"] { filter: brightness(1.1); }
 .partner-logo .is-wide { height: 30px; }      /* one-line wordmark */
 .partner-logo .is-stacked { height: 76px; }   /* two-line wordmark, drawn with padding */
 .partner p { max-width: 46ch; opacity: var(--fade); }
+.partner .partner-perk { opacity: 1; font-weight: 600; color: var(--blue); }
 .partner .link { margin-top: auto; padding-top: 8px; font-size: 16px; }
 @media (max-width: 860px) { .partners { grid-template-columns: 1fr; } }
 .value ul { margin-top: 12px; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
