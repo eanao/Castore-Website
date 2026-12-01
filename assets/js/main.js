@@ -299,6 +299,35 @@
   });
   if (location.hash.startsWith("#lead-")) flash(location.hash.slice(1));
 
+  /* ---------- Home hero: alumni logo row, one logo swaps every 2s (as on sanalabs.com) ---------- */
+  const wall = document.querySelector("[data-logo-wall]");
+  if (wall && !reduceMotion) {
+    const slots = [...wall.querySelectorAll(".logo-wall-slots li")];
+    const pool = [...wall.querySelectorAll("[data-logo-pool] li")].map((li) => li.querySelector("img"));
+    const visible = () => (window.matchMedia("(max-width: 860px)").matches ? 3 : 7);
+    let last = -1;
+    const swap = () => {
+      if (!pool.length) return;
+      let i;
+      do { i = Math.floor(Math.random() * visible()); } while (i === last && visible() > 1);
+      last = i;
+      const slot = slots[i];
+      slot.classList.add("is-hidden");
+      setTimeout(() => {
+        const current = slot.querySelector("img");
+        const next = pool.shift();
+        slot.replaceChild(next, current);
+        pool.push(current);
+        slot.classList.remove("is-hidden");
+      }, 1000);
+    };
+    let wallTimer = setInterval(swap, 2000);
+    document.addEventListener("visibilitychange", () => {
+      clearInterval(wallTimer);
+      if (!document.hidden) wallTimer = setInterval(swap, 2000);
+    });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 

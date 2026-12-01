@@ -870,13 +870,23 @@ a.role:hover::after { transform: scale(1.15); }
 /* ---------- Home hero: rotating sector word + live project pill ---------- */
 .hero--rotate { padding-bottom: clamp(56px, 7vw, 96px); }
 .hero--rotate .display { max-width: none; }
-.status--live { max-width: 100%; color: var(--ink); text-decoration: none; transition: background-color 0.2s; }
-.status--live:hover { background: var(--tint); }
-.status--live .st-label { flex: none; font-weight: 600; color: var(--blue); }
-.status--live .st-label::after { content: "·"; margin-left: 8px; color: rgba(18, 26, 46, 0.35); }
+.status--live { gap: 6px; max-width: 100%; padding: 8px 16px; background: #f1f1ee; color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s; }
+.status--live:hover { background: #e8e8e3; }
+.status--live .st-label { flex: none; opacity: 0.6; }
 .status--live .st-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity 0.3s; }
-.status--live .arrow { flex: none; color: var(--blue); }
+.status--live:hover .st-text { text-decoration: underline; text-underline-offset: 3px; }
 .status--live.is-swapping .st-text { opacity: 0; }
+/* Alumni logo row under the hero buttons: one logo swaps every 2s (7 shown, 3 on phones) */
+.logo-wall { margin: clamp(48px, 6vw, 80px) auto 0; max-width: 1100px; }
+.logo-wall-caption { margin-bottom: 18px; font-size: 14px; opacity: 0.6; }
+.logo-wall-slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; list-style: none; }
+.logo-wall-slots li { display: flex; align-items: center; justify-content: center; height: 64px; transition: opacity 1s ease; }
+.logo-wall-slots li.is-hidden { opacity: 0; }
+.logo-wall-slots img { width: calc(var(--w) * 0.9); height: calc(var(--h) * 0.9); max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.7; }
+@media (max-width: 860px) {
+  .logo-wall-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logo-wall-slots li:nth-child(n + 4) { display: none; }
+}
 .rot { display: inline-block; vertical-align: bottom; white-space: nowrap; overflow: hidden; transition: width 0.5s var(--ease); }
 .rot-word { display: inline-block; transition: transform 0.35s var(--ease), opacity 0.35s; }
 .rot.is-out .rot-word { transform: translateY(-60%); opacity: 0; }
@@ -886,7 +896,7 @@ a.role:hover::after { transform: scale(1.15); }
   .br-wide { display: none; }
   .br-narrow { display: inline; }   /* the word gets its own line on phones, so the headline never reflows */
 }
-@media (prefers-reduced-motion: reduce) { .rot, .rot-word, .status--live .st-text { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rot, .rot-word, .status--live .st-text, .logo-wall-slots li { transition: none; } }
 
 /* ---------- People: collage header + fun facts as hover bubbles ---------- */
 .collage figure > a { display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }

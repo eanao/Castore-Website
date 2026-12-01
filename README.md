@@ -176,6 +176,9 @@ Case studies page. Edit the hidden list `<ul hidden data-rot-items>` in the hero
 work), `data-href` (the project or case-study link) and its text (the pill). Keep words short (≤ 11 letters)
 so the headline never reflows. Update it each
 cycle with the new projects. Visitors who turn off motion see the first item only.
+Under the buttons, a row of alumni-employer logos ("Castorians have gone on to") swaps one logo every 2
+seconds, as on sanalabs.com: 7 shown (3 on phones), the rest wait in `<ul hidden data-logo-pool>`. Copy
+logos (and their `--w`/`--h` sizes) from the alumni rows lower on the page.
 
 ### People page fun facts
 On devices with a mouse, each leadership card's `.fun` line ("Fun fact: …" / "Ask me about: …") is hidden
