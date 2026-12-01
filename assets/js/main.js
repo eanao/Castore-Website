@@ -371,6 +371,85 @@
     });
   }
 
+  /* ---------- Paw-print trail: the beaver cursor leaves fading footprints ----------
+     Mouse/trackpad only, off when the visitor prefers reduced motion. One fixed canvas over the page that
+     ignores clicks; prints are stored in page coordinates so they scroll with the page, and the loop only
+     runs while prints are visible. Prints are a faint see-through grey (white over dark backgrounds); each holds
+     steady for most of its life, then fades quickly. */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const FOOT_X = -13, FOOT_Y = 21;   // the beaver's feet, relative to the cursor's click point (its nose)
+    const STEP = 26, SIDE = 6, LIFE = 800;   // px between prints, px left/right of the path, ms each print lasts
+    const ON_LIGHT = "#7a8190", ON_DARK = "#ffffff", OPACITY = 0.15;   // cool grey on light backgrounds, white on dark ones; mostly see-through
+    const canvas = document.createElement("canvas");
+    canvas.className = "paw-trail";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    const pctx = canvas.getContext("2d");
+    const fit = () => {
+      const d = window.devicePixelRatio || 1;
+      canvas.width = Math.round(innerWidth * d);
+      canvas.height = Math.round(innerHeight * d);
+      pctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+
+    const darkCache = new WeakMap();
+    const onDark = (el) => {
+      if (darkCache.has(el)) return darkCache.get(el);
+      let dark = false;
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        const c = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+        if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) { dark = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 140; break; }
+      }
+      darkCache.set(el, dark);
+      return dark;
+    };
+
+    const paws = [];
+    let px = null, py = null, lx = 0, ly = 0, travelled = 0, side = 1, raf = 0;
+    const draw = (now) => {
+      pctx.clearRect(0, 0, innerWidth, innerHeight);
+      while (paws.length && now - paws[0].t > LIFE) paws.shift();
+      for (const p of paws) {
+        const q = (now - p.t) / LIFE;
+        pctx.save();
+        pctx.translate(p.x - window.scrollX, p.y - window.scrollY);
+        pctx.rotate(p.a);
+        pctx.globalAlpha = OPACITY * (q < 0.75 ? 1 : (1 - q) / 0.25);   // steady for the first 75%, then a quick fade
+        pctx.fillStyle = p.dark ? ON_DARK : ON_LIGHT;
+        pctx.beginPath();                                   // one shape, filled once, so overlaps don't darken
+        pctx.ellipse(0, 0, 4.8, 3.9, 0, 0, Math.PI * 2);    // pad
+        for (const [tx, ty] of [[5.5, -4.2], [7.4, -1.4], [7.4, 1.4], [5.5, 4.2]]) {   // toes, pointing the way it walks
+          pctx.moveTo(tx + 1.8, ty); pctx.arc(tx, ty, 1.8, 0, Math.PI * 2);
+        }
+        pctx.fill();
+        pctx.restore();
+      }
+      raf = paws.length ? requestAnimationFrame(draw) : 0;
+    };
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const x = e.clientX + FOOT_X, y = e.clientY + FOOT_Y;
+      if (px === null) { px = lx = x; py = ly = y; return; }
+      const len = Math.hypot(x - px, y - py);
+      px = x; py = y;
+      if (len > 200) { lx = x; ly = y; travelled = 0; return; }   // a jump, e.g. the pointer re-entering the window
+      travelled += len;
+      if (travelled < STEP) return;
+      travelled = 0;
+      const a = Math.atan2(y - ly, x - lx);
+      lx = x; ly = y;
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;   // no prints while in a form field
+      side = -side;
+      const hx = x - Math.sin(a) * SIDE * side, hy = y + Math.cos(a) * SIDE * side;
+      const under = document.elementFromPoint(hx, hy);
+      paws.push({ x: hx + window.scrollX, y: hy + window.scrollY, a, t: performance.now(), dark: under ? onDark(under) : false });
+      if (!raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) px = null; });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 

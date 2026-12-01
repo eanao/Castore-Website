@@ -113,6 +113,11 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   us for, then how we work; About = who we are and who we work with (Partnerships lives here);
   Careers = why join, the three roles, how to apply. The menu for the page you're on carries
   `is-current` (shown in blue) and its link carries `aria-current="page"`.
+- **Beaver cursor and paw prints** — the cursor images are `assets/img/cursor-beaver*.png` (rules at the
+  end of `style.css`). On computers with a mouse or trackpad the beaver leaves faint paw prints
+  (`main.js`, "Paw-print trail"): grey at 15% opacity (white over dark areas), one every 26px, each
+  lasting 0.8s. Tune `OPACITY`, the colours, `STEP` and `LIFE` there. Off on phones, for visitors who
+  prefer reduced motion, and inside form fields.
 - **Contact form** — sends through Formspree (form "Castore website contact", endpoint
   `https://formspree.io/f/xljbqgde`; free plan: 50 submissions a month). Without an endpoint it would fall
   back to opening the visitor's email app addressed to castoreconsulting@lsesu.org. To change forms:
