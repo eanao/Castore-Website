@@ -1,0 +1,151 @@
+# Castore Consulting — website
+
+A static rebuild of castoreconsulting.com. Plain HTML, one stylesheet, one script —
+no build step, no framework, nothing to install. Any committee member can edit it.
+
+```
+index.html                     Home
+work.html                      Current projects (Autumn 2026), case studies, earlier engagements
+impact-report.html             Impact Report 2025, readable online + PDF download
+capabilities.html              Strategy (founders, VC funds), execution (GTM Track), how we work, client FAQ
+partnerships.html              Partners (thinkcell, GradGuide) and an invitation to propose a partnership
+people.html                    Committee, cohort stats, leadership archive
+careers.html                   Why join, roles, testimonials, recruiting, FAQ
+venture-capital-analyst.html   Analyst role       (old Wix URL kept)
+associate.html                 Consultant role    (old Wix URL kept)
+project-manager.html           Project Manager role
+about.html                     Name, purpose, values, founder's letter
+diversity-and-inclusion.html   DE&I commitment and demographics
+contact-us.html                Contact form + committee emails
+404.html                       Not-found page
+assets/css/style.css           All styling
+assets/js/main.js              Menu, animations, counters, contact form
+assets/img/                    Images (see "Images" below)
+```
+
+## Preview locally
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080.
+
+## Deploy
+
+Drag the folder onto Netlify (app.netlify.com/drop), or push it to GitHub and enable
+GitHub Pages or Cloudflare Pages. Point `www.castoreconsulting.com` at the host.
+
+File names match the old Wix paths, so existing links like `/about`, `/careers` and
+`/associate` keep working on hosts that serve `about.html` for `/about` (Netlify,
+Cloudflare Pages and GitHub Pages do this by default; on Vercel set `"cleanUrls": true`).
+
+### On Render (`render.yaml`)
+Render deploys from the GitHub repository and redeploys on every push to `main`. `render.yaml`
+holds the whole setup: the build step copies only the public files (`*.html`, `robots.txt`,
+`sitemap.xml`, `assets/`) into `public/`, so this README and `tools/` are never served; one
+rewrite per page gives the clean Wix-style URLs (add a rule when you add a page); anything
+missing shows `404.html`. Create it in Render with New → Blueprint, pick the repository, Apply.
+
+## Things you'll update every cycle
+
+Search the HTML files for these phrases and edit them in place:
+
+| What | Search for | Files |
+|---|---|---|
+| Recruiting status | `applications open early February`, `recruiting opens early February` | careers, role pages, index |
+| Hero status line | `7 projects underway` | index |
+| Current projects + PMs | `Autumn 2026` | index (strip), work (`#autumn-2026`), people |
+| How-to-apply dates | `Fri 25 Sep` (the timeline) | careers |
+| Application form links | `forms.gle` | the three role pages |
+| Headline numbers | `data-count=` (the number animates up to this value) | index, people, DE&I |
+
+Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in progress).
+
+## Other common edits
+
+- **Leadership team** — `people.html#leadership` (one `<li class="leader">` per person: team chip,
+  role, degree, previously, fun fact) and the hero collage on `index.html`. Headshots go in
+  `assets/img/leaders/` as square JPGs on a white background (~500px). The five officers with
+  email links also appear on `contact-us.html`. Last year's team moves into the "Archive".
+- **Project Managers** — headshots in `assets/img/pms/` (square, white background works
+  best: it's tinted pale blue automatically). Each project appears three times: the card
+  strip on `index.html`, the list on `work.html` and the PM grid on `people.html`.
+- **Capabilities (strategy, execution, how we work)** — `capabilities.html` is the one page for clients
+  (how engagements work lives here too; `partnerships.html` is only about partner organisations). In order: hero (jump links to 01–03), **01 Strategy**
+  (two equal panels, `#for-founders` and `#for-funds`, with services as tag rows), the case-study carousel,
+  **02 Execution** (the GTM Track as the blue block, `#gtm-track`: Strategy and Execution bars with three
+  links between them, then three points), **03 How we work** (`#how-we-work`: team roles, the four phases, and the
+  two project cycles at `#timing`), track-record numbers, the client FAQ (`#faq`) and a closing call to
+  action. The home page's blue "What we do" block mirrors the structure. Remove the `<span class="badge">New</span>` labels once it's no longer new.
+- **Impact report** — `impact-report.html` shows the report as swipeable slides with the PDF to
+  download alongside. Each page exists in three sizes: `assets/report/hd/` (2880px, for large and
+  Retina screens), `assets/report/` (1440px, for phones and regular screens) and
+  `assets/report/thumbs/` (480px). The browser picks the right one automatically. For next year's
+  report: export the PDF, put it at `assets/report/castore-impact-report-2025.pdf` (or rename it and
+  update the links), then on a Mac run these from the site folder to regenerate the slide images:
+
+  ```bash
+  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report/hd" 2880 0.8
+  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report" 1440 0.86
+  osascript -l JavaScript tools/render-report.js "$PWD/assets/report/castore-impact-report-2025.pdf" "$PWD/assets/report/thumbs" 480 0.86
+  ```
+
+  Update the page titles in `impact-report.html` if the contents or page count change.
+- **Alumni logos** — the three drifting rows on `index.html` and `careers.html`. Each logo is
+  an `<li class="logo">` with a PNG from `assets/img/logos/` and a display size (`--w`, `--h`)
+  chosen so every logo has roughly the same visual weight. To add one, copy an existing `<li>`
+  into **both** lists of the row (the second list makes the loop seamless; keep its `alt=""`).
+- **Case studies** — full write-ups (photo, three result figures) live at `work.html#case-studies`; the
+  "Selected work" carousels on `index.html` and `capabilities.html` show the same six as slides.
+  Older work sits in `work.html#earlier-engagements` as compact cards (`li.past`: sector chip, anonymised
+  description, title, the client's question, tags and a "Scope" toggle). Copy one `li.past` to add another.
+  Keep every case anonymised: the FAQ promises it.
+- **Photo collage** — the hero collage on `index.html` is a list of
+  `<figure>`s; each sets its position (`--x`, `--y`), width (`--w`), aspect ratio (`--ar`)
+  and parallax speed (`data-speed`). Swap the `src` to change a photo.
+- **Navigation / footer** — repeated at the top and bottom of every page. Use
+  find-and-replace across all `.html` files so they stay identical.
+- **Contact form** — by default it opens the visitor's email app addressed to
+  castoreconsulting@lsesu.org. To receive submissions without that step, create a free form
+  at formspree.io and add `data-endpoint="https://formspree.io/f/your-id"` to the `<form>`
+  in `contact-us.html`.
+
+## Design system (in `style.css`)
+
+Light, editorial layout modelled on sanalabs.com/careers, in Castore's Instagram brand.
+
+- Colours: navy `--navy` (#1a2f54) for headlines and the footer, electric blue `--blue`
+  (#1f47eb) for accents, buttons and one bold "feature" block per page (`class="feature"`),
+  plus the consultant/analyst tints `--blue-2` and `--blue-3` from the recruiting posts.
+- Type: **Georgia** (bold) for headlines, statements and accents — falling back to the
+  look-alike web font Gelasio on devices without Georgia — **Inter** for body text, and
+  **Caveat** for the handwritten dates and notes.
+- Brand touches: `<span class="brush">` is the blue highlighter swipe; `.scribble` is the
+  hand-drawn underline; `.hl` colours a word blue.
+- Layout: a 12-column grid. `class="gc" style="--s:4;--w:6"` means "start at column 4,
+  span 6". Everything stacks to one column on phones.
+- Motion respects the visitor's "reduce motion" setting, and the site still renders in
+  full if JavaScript fails to load.
+
+## Images
+
+- Project Manager headshots and recruiting details come from the Autumn 2026 Instagram posts.
+- Alumni-employer logos come from the "Life after Castore" page of the 2025 Impact Report.
+- Committee and testimonial headshots, LSE building photos and case-study images come
+  from the 2025 Impact Report. The case-study images look like stock photography — check
+  the licence covers web use.
+- The beaver logo, favicon and the older team photos in `assets/img/team/` come from the
+  previous Wix site.
+
+### The GTM Track diagram (`capabilities.html#gtm-track`)
+Two bars (`.lane-bar`) with an example under each, and between them three links (`ul.lane-links`) showing
+how the workstreams feed each other: `li.is-down` (↓) for strategy shaping execution, `li.is-up` (↑) for
+execution feeding back. Keep each link short (under ~45 characters) so the three fit on one row on a
+1280px laptop; below that they stack. Update the two examples each cycle and keep the client anonymous.
+
+### Partnerships (`partnerships.html`)
+Kept brief on purpose: a hero, one card per partner (`ul.partners > li.partner`: logo, one or two sentences,
+link to their site) and an "Open to partnerships" call to action that opens the contact form with
+Partnerships preselected. To add a partner, copy an `li.partner`. Logos live in `assets/img/partners/`
+(from each partner's own website); give a one-line wordmark `class="is-wide"` and a stacked one `class="is-stacked"`.

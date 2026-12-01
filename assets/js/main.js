@@ -1,0 +1,300 @@
+/* Castore Consulting — site behaviour. No dependencies. */
+(() => {
+  window.castoreReady = true; // tells the inline <head> fallback that this script loaded
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Header: hairline once the page scrolls ---------- */
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.getElementById("site-nav");
+  const setMenu = (open) => {
+    if (!toggle || !nav) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    header.classList.toggle("menu-open", open);
+    document.body.classList.toggle("nav-open", open);
+  };
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  window.matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealables = document.querySelectorAll("[data-reveal], .team, .demo");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealables.forEach((el) => io.observe(el));
+  } else {
+    revealables.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- Collage: gentle parallax, each photo at its own speed ---------- */
+  const collage = document.querySelector("[data-collage]");
+  if (collage && !reduceMotion) {
+    const figures = [...collage.querySelectorAll("figure")];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = collage.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      // Zero at the top of the page, so every photo starts in its laid-out position
+      const progress = window.scrollY;
+      figures.forEach((f) => {
+        const speed = parseFloat(f.dataset.speed || "0");
+        f.style.translate = `0 ${(-progress * speed).toFixed(1)}px`;
+      });
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  const counters = document.querySelectorAll("[data-count]");
+  const runCount = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const start = performance.now();
+    const duration = 1400;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      el.firstChild.textContent = Math.round(target * (1 - Math.pow(1 - t, 4))).toLocaleString("en-GB");
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        runCount(entry.target);
+        co.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => {
+      // Keep a text node first so digits update without touching the <sup>
+      if (el.firstChild?.nodeType !== Node.TEXT_NODE) el.prepend(document.createTextNode(""));
+      el.firstChild.textContent = "0";
+      co.observe(el);
+    });
+  }
+
+  /* ---------- Swipe strips: drag, "1 / 7" counters, endless loop, autoplay ----------
+     data-strip     drag/swipe strip with prev/next buttons, a counter and goto buttons
+     data-loop      repeats the slides once so the end is never empty; a copy that reaches
+                    the left edge is quietly swapped for its original
+     data-autoplay  advances every N ms while on screen (the case studies on Capabilities).
+                    Stops once the visitor swipes, drags or uses the arrow keys; the
+                    data-autoplay-toggle button pauses and resumes. Never starts for
+                    visitors who prefer reduced motion. */
+  document.querySelectorAll("[data-strip]").forEach((strip) => {
+    const originals = [...strip.querySelectorAll(":scope > *")];
+    const n = originals.length;
+    const loop = strip.hasAttribute("data-loop") && n > 1;
+    if (loop) {
+      originals.forEach((el) => {
+        const copy = el.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true"); // screen readers and the Tab key skip copies
+        copy.querySelectorAll("a, button, [tabindex]").forEach((x) => x.setAttribute("tabindex", "-1"));
+        strip.appendChild(copy);
+      });
+    }
+    const all = [...strip.querySelectorAll(":scope > *")];
+    const period = () => all[n].offsetLeft - all[0].offsetLeft; // width of one full set (loop only)
+
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startLeft = strip.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) { moved = true; strip.classList.add("is-dragging"); }
+      strip.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      setTimeout(() => strip.classList.remove("is-dragging"), 0);
+    });
+    strip.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+    const counter = document.querySelector(`[data-strip-count="${strip.id}"]`);
+    const prev = document.querySelector(`[data-strip-prev="${strip.id}"]`);
+    const next = document.querySelector(`[data-strip-next="${strip.id}"]`);
+    const gotos = [...document.querySelectorAll(`[data-strip-goto="${strip.id}"]`)];
+    const padLeft = () => parseFloat(getComputedStyle(strip).paddingLeft);
+    const behavior = reduceMotion ? "auto" : "smooth";
+    const raw = () => { // index of the slide (or copy) nearest the left edge
+      const left = strip.getBoundingClientRect().left + padLeft();
+      let idx = 0, best = Infinity;
+      all.forEach((it, i) => {
+        const d = Math.abs(it.getBoundingClientRect().left - left);
+        if (d < best) { best = d; idx = i; }
+      });
+      return idx;
+    };
+    const current = () => raw() % n;
+    const updateCount = () => {
+      const c = current();
+      if (counter) counter.textContent = `${c + 1} / ${n}`;
+      // highlight thumbnails / chapter buttons that cover the visible item
+      gotos.forEach((b) => {
+        const from = +b.dataset.index, to = +(b.dataset.until || b.dataset.index);
+        b.classList.toggle(b.dataset.until ? "is-active" : "is-current", c >= from && c <= to);
+      });
+    };
+    let settle = null;
+    strip.addEventListener("scroll", () => {
+      requestAnimationFrame(updateCount);
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (loop && !down && raw() >= n) strip.scrollLeft -= period(); // copy -> original, invisibly
+        strip.dispatchEvent(new CustomEvent("strip:settle"));
+      }, 160);
+    }, { passive: true });
+    updateCount();
+    const scrollToItem = (el) => strip.scrollTo({ left: el.offsetLeft - padLeft(), behavior });
+    const go = (dir) => {
+      let r = raw();
+      if (loop && dir < 0 && r === 0) { strip.scrollLeft += period(); r = n; } // step back past the first slide
+      scrollToItem(all[Math.max(0, Math.min(all.length - 1, r + dir))]);
+    };
+    const goTo = (i) => scrollToItem(originals[i]);
+    prev?.addEventListener("click", () => go(-1));
+    next?.addEventListener("click", () => go(1));
+    document.querySelectorAll(`[data-strip-prev-alt="${strip.id}"]`).forEach((b) => b.addEventListener("click", () => go(-1)));
+    document.querySelectorAll(`[data-strip-next-alt="${strip.id}"]`).forEach((b) => b.addEventListener("click", () => go(1)));
+    gotos.forEach((b) => b.addEventListener("click", () => {
+      goTo(+b.dataset.index);
+      if (b.dataset.scroll) strip.closest("[data-viewer]")?.scrollIntoView({ behavior, block: "center" });
+    }));
+    strip.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+
+    if (!strip.hasAttribute("data-autoplay")) return;
+    const toggle = document.querySelector(`[data-autoplay-toggle="${strip.id}"]`);
+    const delay = parseFloat(strip.dataset.autoplay) || 6000;
+    strip.parentElement.style.setProperty("--delay", `${delay}ms`);
+    let playing = !reduceMotion, onScreen = false, timer = null, last = -1;
+    const atEnd = () => strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 4;
+    const run = () => {
+      clearTimeout(timer);
+      gotos.forEach((d) => d.classList.remove("is-run"));
+      if (!playing || !onScreen || document.hidden) return;
+      const dot = gotos[current()];
+      if (dot) { void dot.offsetWidth; dot.classList.add("is-run"); } // restart the fill animation
+      timer = setTimeout(advance, delay);
+    };
+    const advance = () => {
+      if (!loop && (current() >= n - 1 || atEnd())) goTo(0); else go(1);
+      timer = setTimeout(run, 1200); // keep going even if the scroll didn't change the slide
+    };
+    const setPlaying = (on) => {
+      playing = on;
+      if (toggle) {
+        toggle.dataset.paused = String(!on);
+        toggle.setAttribute("aria-label", on ? "Pause case studies" : "Play case studies");
+      }
+      run();
+    };
+    strip.addEventListener("strip:settle", () => { const i = current(); if (i !== last) { last = i; run(); } });
+    toggle?.addEventListener("click", () => setPlaying(!playing));
+    strip.addEventListener("pointerdown", () => setPlaying(false));
+    strip.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") setPlaying(false); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; run(); }, { threshold: 0.35 }).observe(strip);
+    } else {
+      onScreen = true;
+    }
+    document.addEventListener("visibilitychange", run);
+    setPlaying(playing);
+  });
+
+  /* ---------- Full-screen button (hidden where the browser can't do it, e.g. iPhone) ---------- */
+  document.querySelectorAll("[data-fullscreen]").forEach((btn) => {
+    const target = document.getElementById(btn.dataset.fullscreen);
+    if (!target || !target.requestFullscreen) { btn.hidden = true; return; }
+    btn.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else target.requestFullscreen();
+    });
+    // In full screen the slides fill the screen, so let the browser pick the sharpest image
+    document.addEventListener("fullscreenchange", () => {
+      const full = document.fullscreenElement === target;
+      target.querySelectorAll("img[sizes]").forEach((img) => {
+        if (!img.dataset.sizes) img.dataset.sizes = img.sizes;
+        img.sizes = full ? "100vw" : img.dataset.sizes;
+      });
+    });
+  });
+
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Contact form ----------
+     If the form has data-endpoint (e.g. a Formspree URL) it posts there.
+     Otherwise it opens the visitor's email app with the message pre-filled. */
+  const form = document.querySelector("[data-contact-form]");
+  if (form) {
+    const status = form.querySelector("[data-form-status]");
+    const show = (type, msg) => {
+      status.className = `form-status is-visible is-${type}`;
+      status.textContent = msg;
+    };
+
+    const type = new URLSearchParams(location.search).get("type");
+    if (type) {
+      const radio = form.querySelector(`input[name="inquiry"][value="${CSS.escape(type)}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      if (data.get("_gotcha")) return; // honeypot
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        const to = form.dataset.mailto;
+        const inquiry = form.querySelector('input[name="inquiry"]:checked')?.dataset.label || data.get("inquiry");
+        const subject = `[${inquiry}] ${data.get("subject")}`;
+        const body = [
+          data.get("message"),
+          "",
+          "—",
+          `Name: ${data.get("name")}`,
+          `Email: ${data.get("email")}`,
+          data.get("organisation") ? `Company / school: ${data.get("organisation")}` : "",
+        ].filter(Boolean).join("\n");
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show("info", `Your email app should open with the message ready to send. If it doesn't, write to ${to}.`);
+        return;
+      }
+
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show("success", "Thank you — a member of our team will review your message and get back to you soon.");
+      } catch (_) {
+        show("error", `Something went wrong sending your message. Please email us at ${form.dataset.mailto}.`);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+})();

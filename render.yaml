@@ -1,0 +1,62 @@
+# Render Blueprint for castoreconsulting.com — a static site with no build step.
+# The "build" only copies the public files into ./public, so README.md, tools/ and this file
+# are never served. Render redeploys automatically on every push to the connected branch.
+services:
+  - type: web
+    name: castore-consulting
+    runtime: static
+    buildCommand: rm -rf public && mkdir public && cp -R *.html robots.txt sitemap.xml assets public/
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+    # Clean URLs: /about serves about.html, so old Wix-style links keep working.
+    # Render skips a rule when a file exists at that path, so about.html, assets etc. are served as normal.
+    routes:
+      - type: rewrite
+        source: /work
+        destination: /work.html
+      - type: rewrite
+        source: /capabilities
+        destination: /capabilities.html
+      - type: rewrite
+        source: /partnerships
+        destination: /partnerships.html
+      - type: rewrite
+        source: /people
+        destination: /people.html
+      - type: rewrite
+        source: /careers
+        destination: /careers.html
+      - type: rewrite
+        source: /venture-capital-analyst
+        destination: /venture-capital-analyst.html
+      - type: rewrite
+        source: /associate
+        destination: /associate.html
+      - type: rewrite
+        source: /project-manager
+        destination: /project-manager.html
+      - type: rewrite
+        source: /about
+        destination: /about.html
+      - type: rewrite
+        source: /impact-report
+        destination: /impact-report.html
+      - type: rewrite
+        source: /diversity-and-inclusion
+        destination: /diversity-and-inclusion.html
+      - type: rewrite
+        source: /contact-us
+        destination: /contact-us.html
+      # Anything else that doesn't exist shows the site's own not-found page (it carries noindex).
+      - type: rewrite
+        source: /*
+        destination: /404.html

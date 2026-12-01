@@ -1,0 +1,6 @@
+# Local tooling and previews (not part of the website)
+.claude/
+share/
+public/
+*.zip
+.DS_Store
