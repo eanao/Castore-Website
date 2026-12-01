@@ -106,10 +106,13 @@ Status dots: `dot--off` (grey, closed), `dot` (green, open), `dot--blue` (in pro
   and parallax speed (`data-speed`). Swap the `src` to change a photo.
 - **Navigation / footer** — repeated at the top and bottom of every page. Use
   find-and-replace across all `.html` files so they stay identical.
-- **Contact form** — by default it opens the visitor's email app addressed to
-  castoreconsulting@lsesu.org. To receive submissions without that step, create a free form
-  at formspree.io and add `data-endpoint="https://formspree.io/f/your-id"` to the `<form>`
-  in `contact-us.html`.
+- **Contact form** — without a form service it opens the visitor's email app addressed to
+  castoreconsulting@lsesu.org. With Formspree (free: 50 submissions a month) it sends from the page:
+  put the form's endpoint in both `data-endpoint` and `action` on the `<form>` in `contact-us.html`,
+  and remove `enctype="text/plain"`. The script sends the visitor's address as `email` (Formspree's
+  reply-to), fills `_subject` as "[Enquiry type] Subject", and keeps the `_gotcha` spam trap. If test
+  messages don't arrive, turn off reCAPTCHA in the form's Formspree settings, and keep the
+  Referrer-Policy in render.yaml (Formspree marks submissions without a referrer as spam).
 
 ## Design system (in `style.css`)
 
@@ -149,3 +152,9 @@ Kept brief on purpose: a hero, one card per partner (`ul.partners > li.partner`:
 link to their site) and an "Open to partnerships" call to action that opens the contact form with
 Partnerships preselected. To add a partner, copy an `li.partner`. Logos live in `assets/img/partners/`
 (from each partner's own website); give a one-line wordmark `class="is-wide"` and a stacked one `class="is-stacked"`.
+
+### Opening and closing applications (role pages)
+`venture-capital-analyst.html`, `associate.html` and `project-manager.html` each end with an apply block.
+While recruiting is closed it shows "Application form opens in February" (`span.btn--closed`), and the
+Google Form link sits in the HTML comment right before it. To open applications, swap the span for that
+link, and update the status line above it ("Winter-cycle applications open early February").

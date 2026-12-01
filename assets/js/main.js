@@ -283,6 +283,10 @@
         return;
       }
 
+      // Formspree uses _subject as the notification email's subject line
+      const kind = form.querySelector('input[name="inquiry"]:checked')?.dataset.label || data.get("inquiry");
+      data.set("_subject", `[${kind}] ${data.get("subject")}`);
+
       const button = form.querySelector("button[type=submit]");
       button.disabled = true;
       try {
