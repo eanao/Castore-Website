@@ -125,6 +125,10 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   opacity (`.fl` in `style.css`) and come forward in colour on hover. The hero, cards and logo row
   are sized to fit one screen so the logos show on landing; short screens get smaller cards (`--s`).
   Phones show the hero without the cards.
+- **Back-to-top ring** — added to every page by `main.js` ("Back to top: a reading ring"; styles under `.to-top`).
+  It appears bottom-right once you're a screen down, its blue ring fills with reading progress and the arrow turns
+  into the beaver at the end of the page. It bounces in and springs a little as you scroll (as on sanalabs.com);
+  reduced-motion settings switch the movement off.
 - **Beaver cursor and paw prints** — the cursor images are `assets/img/cursor-beaver*.png` (rules at the
   end of `style.css`). On computers with a mouse or trackpad the beaver leaves faint paw prints
   (`main.js`, "Paw-print trail"): grey at 15% opacity (white over dark areas), one every 26px, each

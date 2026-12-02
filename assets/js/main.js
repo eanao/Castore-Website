@@ -531,6 +531,58 @@
     document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) px = null; });
   }
 
+  /* ---------- Back to top: a reading ring in the bottom-right corner. The blue ring fills as you read down the page and,
+     at the end, the arrow turns into the beaver. It bounces in once you're a screen down and springs as you scroll
+     (as on sanalabs.com); click to glide back up. ---------- */
+  (() => {
+    const brandImg = document.querySelector(".brand img");
+    if (!brandImg) return;
+    const ring = document.createElement("a");
+    ring.className = "to-top";
+    ring.href = "#top";
+    ring.tabIndex = -1;
+    ring.setAttribute("aria-label", "Back to top");
+    ring.innerHTML =
+      '<svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="to-top-track" cx="24" cy="24" r="21"/><circle class="to-top-fill" cx="24" cy="24" r="21"/></svg>' +
+      '<svg class="to-top-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<img class="to-top-beaver" src="' + brandImg.getAttribute("src") + '" alt="" aria-hidden="true">' +
+      '<span class="to-top-label" aria-hidden="true">Back to top</span>';
+    document.body.appendChild(ring);
+    const fill = ring.querySelector(".to-top-fill");
+    const LEN = 2 * Math.PI * 21;
+    let raf = 0, shown = false, lastY = window.scrollY, settle = null;
+    const place = () => {
+      raf = 0;
+      // springy lag, as on sanalabs.com: trail a few px behind the scroll, then spring back when it stops
+      if (!reduceMotion && shown) {
+        const kick = Math.max(-12, Math.min(12, (lastY - window.scrollY) * 0.35));
+        ring.style.setProperty("--kick", `${kick.toFixed(1)}px`);
+        clearTimeout(settle);
+        settle = setTimeout(() => ring.style.setProperty("--kick", "0px"), 90);
+      }
+      lastY = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      fill.style.strokeDashoffset = (LEN * (1 - progress)).toFixed(2);
+      ring.classList.toggle("is-done", progress > 0.985);                 // the end of the page: the beaver says hi
+      const show = window.scrollY > window.innerHeight * 0.9;
+      if (show !== shown) {
+        shown = show;
+        ring.classList.toggle("is-shown", show);
+        ring.tabIndex = show ? 0 : -1;
+      }
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    ring.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      document.querySelector(".brand")?.focus({ preventScroll: true });
+    });
+    place();
+  })();
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 

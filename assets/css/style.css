@@ -1144,3 +1144,46 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 /* Paw-print trail (drawn by main.js): above everything, never catches clicks */
 .paw-trail { position: fixed; inset: 0; z-index: 250; width: 100%; height: 100%; pointer-events: none; }
 @media print { .paw-trail { display: none; } }
+
+/* ---------- Back to top: a reading ring (added by main.js) ----------
+   Bottom-right. The blue ring fills as you read down the page; at the end the arrow turns into the beaver. Springs in
+   (Sana-style overshoot) once you're a screen down; on hover it lifts, turns navy and shows a "Back to top" tag. */
+.to-top {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 90;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--navy); text-decoration: none;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -12px rgba(18, 26, 46, 0.35);
+  opacity: 0; scale: 0.6; translate: 0 16px; pointer-events: none;
+  transform: translateY(var(--kick, 0px));   /* main.js nudges this while you scroll; the spring brings it back */
+  transition: opacity 0.25s, scale 0.6s var(--spring), translate 0.6s var(--spring), transform 0.8s var(--spring), background-color 0.25s, color 0.25s;
+}
+.to-top.is-shown { opacity: 1; scale: 1; translate: 0 0; pointer-events: auto; animation: to-top-in 0.9s backwards; }
+@keyframes to-top-in {   /* a Sana-style bounce: overshoot, dip, settle */
+  0% { opacity: 0; scale: 0.4; translate: 0 34px; }
+  40% { opacity: 1; scale: 1.14; translate: 0 -8px; }
+  60% { scale: 0.93; translate: 0 3px; }
+  78% { scale: 1.04; translate: 0 -1px; }
+  100% { scale: 1; translate: 0 0; }
+}
+.to-top.is-shown:hover { translate: 0 -3px; background: var(--navy); color: #fff; }
+.to-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.to-top-ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.to-top-ring circle { fill: none; stroke-width: 2.5; transition: stroke 0.25s; }
+.to-top-track { stroke: rgba(18, 26, 46, 0.1); }
+.to-top-fill { stroke: var(--blue); stroke-linecap: round; stroke-dasharray: 131.95; stroke-dashoffset: 131.95; }
+.to-top:hover .to-top-track { stroke: rgba(255, 255, 255, 0.2); }
+.to-top:hover .to-top-fill { stroke: #8fa6ff; }
+.to-top-arrow { width: 17px; height: 17px; transition: opacity 0.3s, transform 0.45s var(--spring); }
+.to-top:hover .to-top-arrow { transform: translateY(-2px); }
+.to-top-beaver { position: absolute; width: 24px; height: auto; opacity: 0; transform: translateY(8px) rotate(-20deg) scale(0.7); transition: opacity 0.3s, transform 0.55s var(--spring); }
+.to-top.is-done .to-top-arrow { opacity: 0; transform: translateY(-8px); }
+.to-top.is-done .to-top-beaver { opacity: 1; transform: rotate(-20deg); }
+.to-top:hover .to-top-beaver { filter: brightness(0) invert(1); }
+.to-top-label {
+  position: absolute; right: calc(100% + 10px); top: 50%; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; pointer-events: none;
+  opacity: 0; scale: 0.85; translate: 6px -50%; transform-origin: right center; transition: opacity 0.2s, scale 0.45s var(--spring), translate 0.45s var(--spring);
+}
+.to-top.is-shown:hover .to-top-label, .to-top.is-shown:focus-visible .to-top-label { opacity: 1; scale: 1; translate: 0 -50%; }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top * { transition: none; animation: none; } }
+@media print { .to-top { display: none; } }
