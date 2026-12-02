@@ -145,8 +145,9 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
     Project Manager; a tie goes to the answer about which part of a project sounds most like you.
   - *Scroll-lit statement*: the home statement (`data-scroll-words`) starts faded and lights up word by word as it
-    scrolls up the screen, then the "clarity to act" underline draws in. It is pure CSS (scroll-driven animations);
-    browsers without them, and visitors who prefer reduced motion, see the statement fully lit as before. Any other
+    scrolls up the screen, then the "clarity to act" underline draws in. It is pure CSS (scroll-driven animations)
+    and runs on screens wider than 860px; phones, browsers without it, and visitors who prefer reduced motion get the
+    statement's usual fade-in. Any other
     paragraph can do the same by adding `data-scroll-words` and the `.statement` class.
   All of them calm down or switch off for visitors who prefer reduced motion.
 - **Applications countdown** — each "Winter cycle" pill (careers, home, the three role pages) carries
