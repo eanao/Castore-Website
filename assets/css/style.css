@@ -1309,11 +1309,11 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 .brand:hover .brand-mark { transform: rotate(-8deg); }
 .brand-outfit { position: absolute; pointer-events: none; }
 .brand-outfit svg { display: block; width: 100%; height: auto; }
-.brand-outfit--santa { left: 17px; top: -9px; width: 16px; transform: scaleX(-1); rotate: 6deg; }   /* flipped: the tip flops back, behind the head */
+.brand-outfit--santa { left: 18px; top: -11px; width: 15px; transform: scaleX(-1); rotate: 6deg; }   /* flipped so the tip flops back; the brim rests on the crown */
 .brand-outfit--grad { left: 18px; top: -8px; width: 15px; rotate: 8deg; }
 .brand-outfit--scarf { left: 17px; top: 5px; width: 13px; rotate: -8deg; }
 @media (max-width: 480px) {
-  .brand-outfit--santa { left: 14px; top: -8px; width: 14px; }   /* phones: a smaller beaver */
+  .brand-outfit--santa { left: 14px; top: -9px; width: 13px; }   /* phones: a smaller beaver */
   .brand-outfit--grad { left: 15px; top: -7px; width: 13px; }
   .brand-outfit--scarf { left: 14px; top: 4px; width: 11px; }
 }
