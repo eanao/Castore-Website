@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Caveat:wght@500&family=Gelasio:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-02i">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-02k">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000)</script>
 </head>
 <body id="top">
@@ -189,14 +189,23 @@
           <h2 class="h2" data-reveal>Two to three stages, <span class="hl">depending on your role</span></h2>
           <p class="lead fade" data-reveal>Here's how the Autumn 2026 round ran. The winter round follows the same steps from early February.</p>
         </div>
-        <ol class="timeline" data-reveal>
-          <li><span class="when hand">Fri 25 Sep</span><div class="what"><h3>1. Applications open</h3><p>Upload your CV and answer a few questions on why Castore.</p></div></li>
-          <li class="closes"><span class="when hand">Wed 30 Sep</span><div class="what"><h3>Applications close</h3><p>11:59pm, UK time</p></div></li>
-          <li><span class="when hand">Sat 3 Oct</span><div class="what"><h3>2. Online assessment</h3><p>Recorded video questions and a short case on Hireflix.</p></div></li>
-          <li><span class="when hand">Sat 3 Oct</span><div class="what"><h3>3. Interview</h3><p>With the leadership team — Project Manager applications only.</p></div></li>
-          <li><span class="when hand">Sat 10 Oct</span><div class="what"><h3>Offers sent</h3></div></li>
-          <li><span class="when hand">Thu 15 Oct</span><div class="what"><h3>Project kick-off</h3><p>Eight weeks with your client.</p></div></li>
-        </ol>
+        <!-- Steps as tabs, after Sana's product rows: the current tab's line fills over data-tabs ms, then the next
+             step takes over; a click or arrow key stops the rotation. Phones (and browsers without JavaScript) show
+             every step stacked. To update a round, change each tab's date and the matching panel's day and month. -->
+        <div class="apply-tabs" data-tabs="5000" data-reveal>
+          <div class="apply-tabs-row" role="tablist" aria-label="Application steps">
+            <button class="apply-tab" type="button" role="tab" id="apply-tab-1" aria-controls="apply-panel-1" aria-selected="true"><span class="apply-tab-date">Fri 25 Sep</span><span class="apply-tab-title">Applications open</span></button>
+            <button class="apply-tab" type="button" role="tab" id="apply-tab-2" aria-controls="apply-panel-2" aria-selected="false" tabindex="-1"><span class="apply-tab-date">Sat 3 Oct</span><span class="apply-tab-title">Online assessment</span></button>
+            <button class="apply-tab" type="button" role="tab" id="apply-tab-3" aria-controls="apply-panel-3" aria-selected="false" tabindex="-1"><span class="apply-tab-date">Sat 3 Oct</span><span class="apply-tab-title">Interview</span></button>
+            <button class="apply-tab" type="button" role="tab" id="apply-tab-4" aria-controls="apply-panel-4" aria-selected="false" tabindex="-1"><span class="apply-tab-date">Sat 10 Oct</span><span class="apply-tab-title">Offers sent</span></button>
+            <button class="apply-tab" type="button" role="tab" id="apply-tab-5" aria-controls="apply-panel-5" aria-selected="false" tabindex="-1"><span class="apply-tab-date">Thu 15 Oct</span><span class="apply-tab-title">Project kick-off</span></button>
+          </div>
+          <div class="apply-panel is-current" id="apply-panel-1" role="tabpanel" aria-labelledby="apply-tab-1" tabindex="0"><div class="apply-big"><span class="apply-day">25</span><span class="apply-mon">Friday<br>September</span></div><div><h3>Applications open</h3><p>Upload your CV and answer a few questions on why Castore. No cover letter needed.</p><p class="status"><span class="st-label">Closes</span> Wed 30 Sep, 11:59pm UK time</p></div></div>
+          <div class="apply-panel" id="apply-panel-2" role="tabpanel" aria-labelledby="apply-tab-2" tabindex="0"><div class="apply-big"><span class="apply-day">3</span><span class="apply-mon">Saturday<br>October</span></div><div><h3>Online assessment</h3><p>Recorded video questions and a short case on Hireflix. Every role takes it.</p></div></div>
+          <div class="apply-panel" id="apply-panel-3" role="tabpanel" aria-labelledby="apply-tab-3" tabindex="0"><div class="apply-big"><span class="apply-day">3</span><span class="apply-mon">Saturday<br>October</span></div><div><h3>Interview</h3><p>With the leadership team, for Project Manager applications only.</p></div></div>
+          <div class="apply-panel" id="apply-panel-4" role="tabpanel" aria-labelledby="apply-tab-4" tabindex="0"><div class="apply-big"><span class="apply-day">10</span><span class="apply-mon">Saturday<br>October</span></div><div><h3>Offers sent</h3><p>A week after the assessment.</p></div></div>
+          <div class="apply-panel" id="apply-panel-5" role="tabpanel" aria-labelledby="apply-tab-5" tabindex="0"><div class="apply-big"><span class="apply-day">15</span><span class="apply-mon">Thursday<br>October</span></div><div><h3>Project kick-off</h3><p>Eight weeks with your client.</p></div></div>
+        </div>
       </div>
     </section>
 
@@ -324,7 +333,7 @@
       </div>
       <div class="footer-mark">
         <div class="footer-id">
-          <a class="footer-endorse" href="https://www.lsesu.com/" target="_blank" rel="noopener"><img src="assets/img/lse/lse-mark-white.png" alt="" width="28" height="28"><span>An LSE Students' Union society</span></a>
+          <a class="footer-endorse" href="https://www.lsesu.com/organisation/15026/" target="_blank" rel="noopener"><img src="assets/img/lse/lse-mark-white.png" alt="" width="28" height="28"><span>An LSE Students' Union society</span></a>
         </div>
         <p class="meta">© <span data-year>2026</span> Castore Consulting | <a href="mailto:castoreconsulting@lsesu.org">castoreconsulting@lsesu.org</a><br><a href="#top">Back to top ↑</a></p>
       </div>
@@ -332,6 +341,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026-12-02h" defer></script>
+  <script src="assets/js/main.js?v=2026-12-02k" defer></script>
 </body>
 </html>

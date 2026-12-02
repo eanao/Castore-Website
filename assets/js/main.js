@@ -265,6 +265,47 @@
     setPlaying(playing);
   });
 
+  /* ---------- How to apply: Sana-style tabs. While the row is on screen, the current tab's line fills over
+     data-tabs ms and then the next step takes over (hovering holds it). A click or arrow key picks a step and stops
+     the rotation. Phones hide the tabs and show every step stacked, so nothing runs there. ---------- */
+  document.querySelectorAll("[data-tabs]").forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    if (!tabs.length || panels.includes(null)) return;
+    box.style.setProperty("--delay", `${parseFloat(box.dataset.tabs) || 5000}ms`);
+    let cur = 0, playing = !reduceMotion, onScreen = !("IntersectionObserver" in window);
+    const run = () => {
+      tabs.forEach((t) => t.classList.remove("is-run"));
+      if (!playing || !onScreen) return;
+      void tabs[cur].offsetWidth; // restart the fill
+      tabs[cur].classList.add("is-run");
+    };
+    const show = (n, focus) => {
+      cur = n;
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+        t.classList.toggle("is-done", i < n);
+        panels[i].classList.toggle("is-current", i === n);
+      });
+      if (focus) tabs[n].focus();
+      run();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => { playing = false; show(i); });
+      t.addEventListener("animationend", () => { if (playing && t.classList.contains("is-run")) show((cur + 1) % tabs.length); });
+    });
+    box.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step || !e.target.matches('[role="tab"]')) return;
+      e.preventDefault();
+      playing = false;
+      show((cur + step + tabs.length) % tabs.length, true);
+    });
+    if (!onScreen) new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; run(); }, { threshold: 0.35 }).observe(box);
+    run();
+  });
+
   /* ---------- Full-screen button (hidden where the browser can't do it, e.g. iPhone) ---------- */
   document.querySelectorAll("[data-fullscreen]").forEach((btn) => {
     const target = document.getElementById(btn.dataset.fullscreen);

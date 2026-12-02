@@ -445,18 +445,35 @@ a.role:hover::after { transform: scale(1.15); }
 .role .link { margin-top: 16px; }
 
 /* ---------- Timeline (how to apply) ---------- */
-.timeline { list-style: none; max-width: 760px; margin-inline: auto; }
-.timeline li { display: grid; grid-template-columns: 140px 1fr; gap: 28px; position: relative; padding-bottom: 30px; }
-.timeline li::before { content: ""; position: absolute; left: 154px; top: 6px; bottom: -6px; width: 3px; background: var(--blue); border-radius: 2px; }
-.timeline li:last-child::before { bottom: 18px; }
-.timeline li:last-child::after { content: ""; position: absolute; left: 150px; bottom: 8px; border: 5.5px solid transparent; border-top: 8px solid var(--blue); }
-.timeline .when { text-align: right; padding-top: 2px; }
-.timeline .what { padding-left: 14px; }
-.timeline h3 { font-weight: 700; font-size: 19px; color: var(--blue); line-height: 1.3; }
-.timeline p { margin-top: 2px; font-size: 16px; opacity: 0.75; }
-.timeline .closes .what { padding: 12px 18px; margin-left: 14px; border-radius: 14px; background: var(--blue); color: #fff; }
-.timeline .closes h3 { color: #fff; }
-.timeline .closes p { opacity: 0.88; }
+/* How to apply (careers): tabs, after Sana's product rows. Each tab sits under a thin grey track; the current tab's
+   navy fill runs over --delay, then the next step takes over (main.js). The panel below shows the current step large. */
+.apply-tabs-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: clamp(16px, 2vw, 24px); }
+.apply-tab { position: relative; padding: 18px 0 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; opacity: 0.5; transition: opacity 0.3s; }
+.apply-tab:hover, .apply-tab[aria-selected="true"] { opacity: 1; }
+.apply-tab::before, .apply-tab::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px; background: rgba(18, 26, 46, 0.12); }
+.apply-tab::after { background: var(--navy); transform: scaleX(0); transform-origin: left; }
+.apply-tab[aria-selected="true"]::after, .apply-tab.is-done::after { transform: none; }
+.apply-tab.is-run::after { animation: apply-fill var(--delay, 5s) linear both; }
+.apply-tabs:hover .apply-tab.is-run::after { animation-play-state: paused; }   /* hold while someone reads */
+@keyframes apply-fill { from { transform: scaleX(0); } to { transform: none; } }
+.apply-tab-date { display: block; font-size: 14px; font-weight: 600; color: var(--blue); }
+.apply-tab-title { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.apply-panel { display: none; grid-template-columns: 280px 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; min-height: 260px; margin-top: 32px; padding: clamp(32px, 4vw, 56px); border-radius: 24px; background: #fff; }
+.apply-panel.is-current, html:not(.js) .apply-panel { display: grid; }
+html:not(.js) .apply-tabs-row { display: none; }
+.apply-big { display: flex; align-items: center; gap: 14px; }
+.apply-day { font-family: var(--serif); font-weight: 700; font-size: 112px; line-height: 0.9; letter-spacing: -0.03em; color: var(--blue); }
+.apply-mon { font-size: 16px; line-height: 1.35; opacity: var(--fade); }
+.apply-panel h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); line-height: 1.1; color: var(--navy); }
+.apply-panel p { max-width: 30em; margin-top: 12px; font-size: 18px; line-height: 1.5; opacity: var(--fade); }
+.apply-panel .status { margin: 20px 0 0; font-size: 14.5px; opacity: 1; }
+@media (max-width: 1000px) { .apply-panel { grid-template-columns: 190px 1fr; } .apply-day { font-size: 84px; } }
+@media (max-width: 700px) {
+  .apply-tabs-row { display: none; }
+  .apply-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 0; margin-top: 16px; padding: 28px; }
+  .apply-day { font-size: 64px; }
+  .apply-panel p { font-size: 16px; }
+}
 
 /* ---------- Voices (testimonials) ---------- */
 .voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gutter); list-style: none; }
@@ -893,11 +910,6 @@ a.role:hover::after { transform: scale(1.15); }
   .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-row { grid-template-columns: 1fr; }
   .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .timeline li { grid-template-columns: 84px 1fr; gap: 16px; }
-  .timeline li::before { left: 94px; }
-  .timeline li:last-child::after { left: 90px; }
-  .timeline .what { padding-left: 10px; }
-  .timeline .closes .what { margin-left: 8px; }
   .archive-list { grid-template-columns: 1fr; }
   .brand span { font-size: 17px; }
   .logo { height: 68px; padding: 0 20px; margin-right: 12px; border-radius: 14px; }
