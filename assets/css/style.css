@@ -1287,3 +1287,89 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 .pm-peek-prev { font-size: 13px; color: var(--ink); opacity: var(--fade); }
 @media (prefers-reduced-motion: reduce) { .pm-peek { transition: none; } }
 .pm-peek .pm-peek-promo { align-self: flex-start; margin: 4px 0 0; }
+
+/* ---------- More small delights (main.js) ---------- */
+/* Selected text: white on Castore blue (and blue on white where the background is already blue) */
+::selection { background: var(--blue); color: #fff; }
+.apply-block ::selection, .brush::selection, .fl-blue ::selection, .btn::selection { background: #fff; color: var(--blue); }
+
+/* "Email copied" note */
+.copied-note { position: fixed; z-index: 270; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 8px; border-radius: 999px;
+  background: var(--navy); color: #fff; font: 600 12.5px/1 Inter, system-ui, sans-serif; pointer-events: none; translate: -50% -100%;
+  animation: copied-note 1.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.copied-note svg { width: 13px; height: 13px; color: #8fa6ff; }
+@keyframes copied-note { 0% { opacity: 0; scale: 0.6; } 14% { opacity: 1; scale: 1; } 78% { opacity: 1; } 100% { opacity: 0; translate: -50% -140%; } }
+
+/* Footer: London time and what the beavers are up to */
+.beaver-clock { display: inline-block; margin-top: 8px; font-size: 13px; opacity: 0.75; }
+
+/* The logo beaver's seasonal outfit (the beaver is wrapped so the outfit tilts with it on hover) */
+.brand-mark { position: relative; display: inline-flex; flex: none; transition: transform 0.6s var(--ease); }
+.brand-mark img { transform: none !important; }
+.brand:hover .brand-mark { transform: rotate(-8deg); }
+.brand-outfit { position: absolute; pointer-events: none; }
+.brand-outfit svg { display: block; width: 100%; height: auto; }
+.brand-outfit--santa { left: 17px; top: -9px; width: 16px; transform: scaleX(-1); rotate: 6deg; }   /* flipped: the tip flops back, behind the head */
+.brand-outfit--grad { left: 18px; top: -8px; width: 15px; rotate: 8deg; }
+.brand-outfit--scarf { left: 17px; top: 5px; width: 13px; rotate: -8deg; }
+@media (max-width: 480px) {
+  .brand-outfit--santa { left: 14px; top: -8px; width: 14px; }   /* phones: a smaller beaver */
+  .brand-outfit--grad { left: 15px; top: -7px; width: 13px; }
+  .brand-outfit--scarf { left: 14px; top: 4px; width: 11px; }
+}
+
+/* Stats: a springy bounce when re-counted on hover, and five stars that fill one by one */
+.stat .n.is-bounce { animation: stat-bounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes stat-bounce { 0% { scale: 1; } 30% { scale: 1.08; } 100% { scale: 1; } }
+.stat-stars { display: flex; gap: 3px; margin-top: 10px; font-size: 17px; line-height: 1; }
+.stat-stars i { font-style: normal; color: rgba(18, 26, 46, 0.14); transition: color 0.2s; }
+.stat-stars.is-lit i { color: var(--blue); animation: star-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i) * 110ms); transition-delay: calc(var(--i) * 110ms); }
+@keyframes star-pop { 0% { scale: 0.4; } 60% { scale: 1.25; } 100% { scale: 1; } }
+
+/* "Which role fits you?" quiz on Careers, after Sana's feature rows: progress lines across the top, a big question,
+   and the answers as tiles (bold title, one line, an arrow that slides on hover). The result sits on a white panel. */
+.role-quiz { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); margin-top: clamp(56px, 7vw, 96px); padding: clamp(28px, 4vw, 56px); border-radius: 28px; background: var(--wash); text-align: left; }
+.role-quiz[hidden] { display: none; }
+.rq-title { margin-top: 6px; font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-weight: 700; line-height: 1.1; color: var(--navy); }
+.rq-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(24px, 3vw, 36px); list-style: none; }
+.rq-steps li { position: relative; padding-top: 12px; font-size: 13px; font-weight: 600; color: rgba(18, 26, 46, 0.4); transition: color 0.3s; }
+.rq-steps li::before, .rq-steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgba(18, 26, 46, 0.12); }
+.rq-steps li::after { background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+.rq-steps li.is-done { color: var(--navy); }
+.rq-steps li.is-done::after { transform: none; }
+.rq-steps li.is-current { color: var(--blue); }
+.rq-steps li.is-current::after { background: var(--blue); transform: scaleX(0.35); }
+.rq-stage { margin-top: clamp(26px, 3vw, 40px); animation: rq-in 0.5s var(--spring); }
+@keyframes rq-in { from { opacity: 0; translate: 0 12px; } }
+.rq-q { font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); font-weight: 700; line-height: 1.2; color: var(--navy); }
+.rq-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: 22px; }
+.rq-option { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 128px; padding: 22px 22px 20px; border: 0; border-radius: 20px;
+  background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-align: left; font: inherit; cursor: pointer;
+  transition: transform 0.45s var(--spring), box-shadow 0.3s; }
+.rq-option:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(31, 71, 235, 0.3), 0 18px 34px -18px rgba(18, 26, 46, 0.45); }
+.rq-option:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.rq-option-title { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); font-weight: 600; color: var(--navy); }
+.rq-option-sub { font-size: 15px; line-height: 1.45; opacity: var(--fade); }
+.rq-option-arrow { margin-top: auto; padding-top: 14px; color: var(--blue); font-size: 18px; transition: translate 0.45s var(--spring); }
+.rq-option:hover .rq-option-arrow { translate: 6px 0; }
+.rq-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 56px); align-items: end; padding: clamp(26px, 3.5vw, 44px); border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.rq-label { font-size: 13px; font-weight: 600; color: var(--blue); }
+.rq-role { margin-top: 4px; font-family: var(--serif); font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem); font-weight: 700; line-height: 1.02; color: var(--navy); }
+.rq-line { max-width: 34em; margin-top: 12px; font-size: 17px; line-height: 1.5; opacity: var(--fade); }
+.rq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.rq-chip { padding: 6px 12px; border-radius: 999px; background: #f1f1ee; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.rq-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.rq-again { padding: 4px 2px; border: 0; background: none; color: var(--ink); font: 500 15px/1.2 Inter, system-ui, sans-serif; text-decoration: underline; text-decoration-color: rgba(18, 26, 46, 0.3); text-underline-offset: 4px; cursor: pointer; opacity: 0.75; }
+.rq-again:hover { opacity: 1; text-decoration-color: currentColor; }
+@media (max-width: 860px) {
+  .rq-options { grid-template-columns: minmax(0, 1fr); }
+  .rq-option { min-height: 0; }
+  .rq-option-arrow { position: absolute; right: 20px; top: 50%; margin: 0; padding: 0; translate: 0 -50%; }
+  .rq-option:hover .rq-option-arrow { translate: 6px -50%; }
+  .rq-result { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .rq-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copied-note, .stat .n.is-bounce, .stat-stars.is-lit i, .rq-stage { animation: none; }
+  .brand-mark, .rq-option, .rq-option-arrow, .rq-steps li::after { transition: none; }
+}

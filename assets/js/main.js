@@ -696,6 +696,177 @@
     body.appendChild(btn);
   });
 
+  // Switch tabs and the page title calls you back
+  const pageTitle = document.title;
+  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "Come back, the beavers miss you 🦫" : pageTitle; });
+
+  // Click an email address: it's copied too, with a small "Copied" note (the mail app still opens if there is one)
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    a.addEventListener("click", async (e) => {
+      const address = a.getAttribute("href").replace(/^mailto:/, "").split("?")[0];
+      try { await navigator.clipboard.writeText(address); } catch (err) { return; }
+      const note = document.createElement("span");
+      note.className = "copied-note";
+      note.innerHTML = PAW_SVG + "<span>Email copied</span>";
+      note.style.cssText = `left:${e.clientX}px;top:${e.clientY - 14}px`;
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 1700);
+    });
+  });
+
+  // Footer: London time and what the beavers are probably up to, or a note for the moment in the LSE year.
+  // MOMENTS are month-day windows, every year; LSE's 2026/27 term dates weren't published yet, so they're broad. Edit freely.
+  const MOMENTS = [
+    { from: "12-12", to: "01-04", say: "Happy holidays from the beavers!" },
+    { from: "01-17", to: "01-24", say: "Welcome back for Winter term!" },
+    { from: "05-10", to: "06-12", say: "It's exam season. Good luck from the beavers!" },
+    { from: "09-26", to: "10-04", say: "Welcome (back) to LSE!" },
+  ];
+  const footerMeta = document.querySelector(".site-footer .meta");
+  if (footerMeta) {
+    const line = document.createElement("span");
+    line.className = "beaver-clock";
+    footerMeta.append(document.createElement("br"), line);   // inside the copyright block, under "Back to top"
+    const tell = () => {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", month: "2-digit", day: "2-digit", weekday: "short", hourCycle: "h23" })
+        .formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const hour = +parts.hour, md = `${parts.month}-${parts.day}`, weekend = parts.weekday === "Sat" || parts.weekday === "Sun";
+      const moment = MOMENTS.find((m) => (m.from <= m.to ? md >= m.from && md <= m.to : md >= m.from || md <= m.to));
+      let doing;
+      if (weekend) doing = hour < 9 ? "are asleep" : hour < 18 ? "are out enjoying London" : "are probably in the library anyway";
+      else doing = hour < 6 ? "are asleep (mostly)" : hour < 9 ? "are grabbing coffee" : hour < 13 ? "are in lectures" : hour < 14 ? "are at lunch"
+        : hour < 18 ? "are in the library" : hour < 21 ? "are in team meetings" : "are still in the library";
+      line.textContent = `It's ${parts.hour}:${parts.minute} in London. ${moment ? moment.say : `The beavers ${doing}.`}`;
+    };
+    tell();
+    setInterval(tell, 60000);
+  }
+
+  // The logo beaver dresses for the season: a Santa hat in December, a mortarboard in July (graduation), a scarf in autumn
+  const brandImg = document.querySelector(".brand img");
+  const month = new Date().getMonth() + 1;
+  const outfit = month === 12 ? "santa" : month === 7 ? "grad" : month === 10 || month === 11 ? "scarf" : "";
+  if (brandImg && outfit) {
+    const OUTFITS = {
+      santa: '<svg viewBox="0 0 24 20"><path d="M3.5 15.5C5 8.5 11 3 17.5 3c2.8 0 4.2 2.6 3.4 5.6L19 8.2c-2.3-.4-4 1.6-4.6 7.3z" fill="#1f47eb"/><circle cx="20.6" cy="9.6" r="2.6" fill="#eef2fb" stroke="#1a2f54" stroke-width=".7"/><rect x="2" y="13.4" width="14.6" height="4.8" rx="2.4" fill="#eef2fb" stroke="#1a2f54" stroke-width=".7"/></svg>',
+      grad: '<svg viewBox="0 0 24 20"><path d="M2 8 12 3.5 22 8 12 12.5z" fill="#1a2f54"/><path d="M6.5 10.2v4.3c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.3L12 12.6z" fill="#1a2f54"/><path d="M19.5 9.2v6" stroke="#1f47eb" stroke-width="1.2" stroke-linecap="round"/><circle cx="19.5" cy="16" r="1.4" fill="#1f47eb"/></svg>',
+      scarf: '<svg viewBox="0 0 24 20"><path d="M3 6c4 2.4 13 2.4 18 0v4.6c-5 2.4-14 2.4-18 0z" fill="#1f47eb"/><path d="M15.5 9.8l1.6 8.2 3.4-.8-1.9-8z" fill="#1f47eb"/><path d="M8 7.4v4M12 7.9v4" stroke="#8fa6ff" stroke-width="1.1"/></svg>',
+    };
+    const mark = document.createElement("span");
+    mark.className = "brand-mark";
+    brandImg.replaceWith(mark);
+    mark.append(brandImg);
+    const hat = document.createElement("span");
+    hat.className = `brand-outfit brand-outfit--${outfit}`;
+    hat.setAttribute("aria-hidden", "true");
+    hat.innerHTML = OUTFITS[outfit];
+    mark.append(hat);
+  }
+
+  // Stats bounce: hover a number and it counts up again; the five-star stat fills its stars one by one
+  document.querySelectorAll("[data-stars]").forEach((stat) => {
+    const stars = document.createElement("span");
+    stars.className = "stat-stars";
+    stars.setAttribute("aria-hidden", "true");
+    stars.innerHTML = [0, 1, 2, 3, 4].map((i) => `<i style="--i:${i}">★</i>`).join("");
+    stat.append(stars);
+    const light = () => { stars.classList.remove("is-lit"); void stars.offsetWidth; stars.classList.add("is-lit"); };
+    if ("IntersectionObserver" in window) {
+      const so = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { light(); so.disconnect(); } }, { threshold: 0.6 });
+      so.observe(stat);
+    } else light();
+    stat.addEventListener("mouseenter", light);
+  });
+  if (!reduceMotion) {
+    document.querySelectorAll(".stat").forEach((stat) => {
+      const n = stat.querySelector("[data-count]");
+      if (!n) return;
+      let busy = false;
+      stat.addEventListener("mouseenter", () => {
+        if (busy) return;
+        busy = true;
+        n.classList.remove("is-bounce"); void n.offsetWidth; n.classList.add("is-bounce");
+        runCount(n);
+        setTimeout(() => { busy = false; }, 1400);
+      });
+    });
+  }
+
+  // "Which role fits you?": three questions on Careers that point to Analyst, Consultant or Project Manager.
+  // Laid out like Sana's feature rows: progress lines on top, a big question, answers as tiles (bold title, one line).
+  const quiz = document.querySelector("[data-role-quiz]");
+  if (quiz) {
+    const ROLES = {
+      ana: { name: "Analyst", href: "venture-capital-analyst.html", hours: "4–6 hours a week", line: "Empowering decisions through detail: the research, data and analysis behind every recommendation." },
+      con: { name: "Consultant", href: "associate.html", hours: "6–8 hours a week", line: "Turning insight into action: you run a workstream and shape what the client hears." },
+      pm: { name: "Project Manager", href: "project-manager.html", hours: "8–10 hours a week", line: "Direct from complexity to impact: you lead a team of up to ten and own the client relationship." },
+    };
+    const QUESTIONS = [
+      { step: "Time", q: "How much time can you give each week?", a: [["4–6 hours", "Alongside a full timetable", "ana"], ["6–8 hours", "A steady weekly commitment", "con"], ["8–10 hours", "Ready to lead from the front", "pm"]] },
+      { step: "Work", q: "Which part of a project sounds most like you?", a: [["Research and data", "Digging into the numbers", "ana"], ["Recommendations", "Turning analysis into advice", "con"], ["Leading", "Running the team and the client", "pm"]] },
+      { step: "Experience", q: "Have you done consulting or project work before?", a: [["Not yet", "But I love a hard problem", "ana"], ["Some", "An internship, a club or a project", "con"], ["Yes", "And I've led a team or a project", "pm"]] },
+    ];
+    let answers = [];
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const render = (focus) => {
+      quiz.replaceChildren();
+      const top = el("div", "rq-top");
+      const titles = el("div");
+      titles.append(el("p", "kicker", "Not sure which role?"), el("h3", "rq-title", "Find your fit in three questions"));
+      top.append(titles);
+      quiz.append(top);
+      const steps = el("ol", "rq-steps");
+      steps.setAttribute("aria-hidden", "true");
+      QUESTIONS.forEach((q, i) => {
+        const li = el("li", i < answers.length ? "is-done" : i === answers.length ? "is-current" : "", q.step);
+        steps.append(li);
+      });
+      quiz.append(steps);
+      const stage = el("div", "rq-stage");
+      stage.setAttribute("aria-live", "polite");
+      quiz.append(stage);
+      if (answers.length < QUESTIONS.length) {
+        const step = QUESTIONS[answers.length];
+        stage.append(el("p", "rq-q", step.q));
+        const options = el("div", "rq-options");
+        step.a.forEach(([title, sub, role]) => {
+          const b = el("button", "rq-option");
+          b.type = "button";
+          b.append(el("span", "rq-option-title", title), el("span", "rq-option-sub", sub), el("span", "rq-option-arrow", "→"));
+          b.querySelector(".rq-option-arrow").setAttribute("aria-hidden", "true");
+          b.addEventListener("click", () => { answers.push(role); render(true); });
+          options.append(b);
+        });
+        stage.append(options);
+      } else {
+        const tally = { ana: 0, con: 0, pm: 0 };
+        answers.forEach((r) => { tally[r] += 1; });
+        const best = Math.max(...Object.values(tally));
+        const leaders = Object.keys(tally).filter((r) => tally[r] === best);
+        const role = ROLES[leaders.length === 1 ? leaders[0] : answers[1]];   // a tie goes to what sounded most like you
+        const result = el("div", "rq-result");
+        const text = el("div", "rq-result-text");
+        text.append(el("p", "rq-label", "Your fit"), el("p", "rq-role", role.name), el("p", "rq-line", role.line));
+        const chips = el("div", "rq-chips");
+        chips.append(el("span", "rq-chip", role.hours), el("span", "rq-chip", "8-week projects"));
+        text.append(chips);
+        const actions = el("div", "rq-actions");
+        const go = el("a", "btn", `See the ${role.name} role →`);
+        go.href = role.href;
+        const again = el("button", "rq-again", "Start again");
+        again.type = "button";
+        again.addEventListener("click", () => { answers = []; render(true); });
+        actions.append(go, again);
+        result.append(text, actions);
+        stage.append(result);
+        requestAnimationFrame(() => { const [x, y] = centre(result.querySelector(".rq-role")); burst(x, y, 10); });
+      }
+      if (focus) quiz.querySelector(".rq-option, .rq-result a")?.focus({ preventScroll: true });
+    };
+    quiz.hidden = false;
+    render(false);
+  }
+
   // Exposed for the contact form below
   window.castoreBurst = (el) => { const [x, y] = centre(el); burst(x, y, 12); };
 

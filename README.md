@@ -133,6 +133,17 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   - *Page transitions*: pages cross-fade with the header held still, in browsers that support it.
   - *Who leads it*: hover (or tab to) the home hero's "Now advising" pill for a small card with that project's
     Project Manager, taken from the project cards lower down the home page. The pill pauses its rotation meanwhile.
+  - *Selected text* is white on Castore blue.
+  - *Tab title*: switch tabs and the title reads "Come back, the beavers miss you".
+  - *Email links* also copy the address, with a small "Email copied" note.
+  - *Footer clock*: London time and what the beavers are probably doing (lectures, library, asleep…). Around key
+    moments it says something else instead: edit `MOMENTS` in `main.js` (month-day windows, every year). LSE's 2026/27
+    term dates weren't published when this was written, so check them against info.lse.ac.uk/current-students/term-dates.
+  - *Seasonal beaver*: the logo beaver wears a Santa hat in December, a mortarboard in July and a scarf in October and
+    November (`OUTFITS` in `main.js`; positions under `.brand-outfit` in `style.css`).
+  - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars.
+  - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
+    Project Manager; a tie goes to the answer about which part of a project sounds most like you.
   All of them calm down or switch off for visitors who prefer reduced motion.
 - **Applications countdown** — each "Winter cycle" pill (careers, home, the three role pages) carries
   `data-opens="YYYY-MM"` and counts down in months ("Applications open in 2 months", then "next month"). From the
