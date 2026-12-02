@@ -141,6 +141,8 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     term dates weren't published when this was written, so check them against info.lse.ac.uk/current-students/term-dates.
   - *Seasonal beaver*: the logo beaver wears a Santa hat in December, a mortarboard in July and a scarf in October and
     November (`OUTFITS` in `main.js`; positions under `.brand-outfit` in `style.css`).
+  - *Tip of the hat*: hover the LSE mark beside the logo and it turns LSE red (#E0112B, taken from the logo on
+    lse.ac.uk) while the beaver bows towards it and lifts its hat (`brand-bow` and `brand-doff` in `style.css`).
   - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars.
   - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
     Project Manager; a tie goes to the answer about which part of a project sounds most like you.

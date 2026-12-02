@@ -133,8 +133,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .brand-lse { display: flex; align-items: center; padding-left: 14px; border-left: 1px solid var(--line); text-decoration: none; }
 .lse-mark { display: block; width: 23px; height: 23px; background: var(--navy);   /* same height as the beaver */
   -webkit-mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat; mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat;
-  transition: opacity 0.3s; }
-.brand-lse:hover .lse-mark { opacity: 0.75; }
+  transition: background-color 0.25s ease; }
+/* Hover: the square takes LSE's own red (#E0112B, from the logo on lse.ac.uk) and the beaver tips its hat to it (below) */
+.brand-lse:hover .lse-mark, .brand-lse:focus-visible .lse-mark { background: #E0112B; }
 @media (max-width: 480px) {   /* phones: keep the logo pair and the Menu button on one line */
   .header-inner { gap: 12px; }
   .brand-group { gap: 9px; }
@@ -1312,6 +1313,17 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 .brand-outfit--santa { left: 18px; top: -11px; width: 15px; transform: scaleX(-1); rotate: 6deg; }   /* flipped so the tip flops back; the brim rests on the crown */
 .brand-outfit--grad { left: 18px; top: -8px; width: 15px; rotate: 8deg; }
 .brand-outfit--scarf { left: 17px; top: 5px; width: 13px; rotate: -8deg; }
+/* Hover the LSE mark and the beaver bows towards it, lifting its hat if it has one (the scarf stays put) */
+.brand-outfit--santa { --hat-rot: 6deg; }
+.brand-outfit--grad { --hat-rot: 8deg; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand-group:has(.brand-lse:hover) .brand > img,
+  .brand-group:has(.brand-lse:hover) .brand-mark { animation: brand-bow 1.1s var(--ease) both; }
+  .brand-group:has(.brand-lse:hover) .brand-outfit--santa,
+  .brand-group:has(.brand-lse:hover) .brand-outfit--grad { animation: brand-doff 1.1s var(--ease) both; }
+}
+@keyframes brand-bow { 0% { rotate: 0deg; } 30%, 55% { rotate: 14deg; translate: 2px 2px; } 100% { rotate: 0deg; } }
+@keyframes brand-doff { 0% { translate: 0 0; rotate: var(--hat-rot); } 30%, 55% { translate: 5px -9px; rotate: calc(var(--hat-rot) + 28deg); } 100% { translate: 0 0; rotate: var(--hat-rot); } }
 @media (max-width: 480px) {
   .brand-outfit--santa { left: 14px; top: -9px; width: 13px; }   /* phones: a smaller beaver */
   .brand-outfit--grad { left: 15px; top: -7px; width: 13px; }
