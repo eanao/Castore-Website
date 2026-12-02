@@ -235,7 +235,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 /* People: the leadership faces sit in a narrower band (84% of the screen, same proportions) so the edge faces and their
    name tags keep clear of the screen edges. Phones keep the full-width, scaled-up collage. */
 @media (min-width: 861px) {
-  .collage--team { width: 84%; max-width: 1480px; height: calc(44vw * 0.84); max-height: 655px; }
+  .collage--team { width: 84%; max-width: 1480px; height: calc(44vw * 0.84); max-height: 655px;
+    margin-bottom: max(calc(8px - 5vw), -84px); }   /* the faces end above the box's bottom edge: close up the empty strip */
 }
 .collage figure {
   position: absolute; margin: 0;
