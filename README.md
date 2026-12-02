@@ -56,7 +56,7 @@ Search the HTML files for these phrases and edit them in place:
 | Recruiting status | `open early February` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
 | Hero status line | `7 projects underway` | index |
 | Current projects + PMs | `Autumn 2026` | index (strip), work (`#autumn-2026`), people |
-| How-to-apply dates | `Fri 25 Sep` (the tabs: each tab's date, plus the matching panel's day and month; the first panel carries the closing date) | careers |
+| How-to-apply timings | `to kick-off` (the tabs count down in weeks to project kick-off, not dates, so they only change if the round's shape does) | careers |
 | Application form links | `forms.gle` | the three role pages |
 | Headline numbers | `data-count=` (the number animates up to this value) | index, people, DE&I |
 
