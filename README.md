@@ -110,7 +110,7 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   Case studies ⌄ | About ⌄ | Careers ⌄: each ⌄ item (`li.has-panel`) opens a full-width panel with one
   list of links and a picture card (`a.nav-featured`); on phones the panels become expandable lists.
   Keep each list to one logic, with every page in exactly one menu: Capabilities = what clients hire
-  us for, then how we work; Case studies = what we're working on now (`work.html#autumn-2026`), then
+  us for, then how we work; Case studies = current projects (`work.html#autumn-2026`), then
   past work (`work.html#case-studies`); About = who we are, what we run and who we work with (Events and Partnerships live here);
   Careers = why join, the three roles, how to apply. The menu for the page you're on carries
   `is-current` (shown in blue) and its link carries `aria-current="page"`.
