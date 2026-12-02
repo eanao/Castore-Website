@@ -232,10 +232,14 @@ LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refres
 castoreconsulting.com is registered at Squarespace Domains (renews 13 March 2027), using Squarespace's
 nameservers: an A record `@` → `216.24.57.1` and a CNAME `www` → `castore-consulting.onrender.com`.
 Render serves `www.castoreconsulting.com` as the main address and redirects the bare domain to it.
-Render's own address, castore-consulting.onrender.com, stays live; a one-line script at the top of every
-page's `<head>` forwards anyone who opens it to the same page on www.castoreconsulting.com. It first loads a
-small test image from the domain and only forwards if that works, so a visitor whose network still has an
-old address for the domain stays on the onrender page instead of hitting an error.
+Render's own address, castore-consulting.onrender.com, stays live and shows the same site. It does not
+forward to the domain for now (turned off on 2 December 2026, while some networks still had the old Wix
+address). To forward it again, put this line straight after `<meta charset="utf-8">` on every page; it only
+forwards once the domain loads for that visitor:
+
+```html
+<script>(function(){if(!/\.onrender\.com$/.test(location.hostname))return;var t=new Image();t.onload=function(){location.replace("https://www.castoreconsulting.com"+location.pathname+location.search+location.hash)};t.src="https://www.castoreconsulting.com/assets/img/favicon.jpg?check="+Date.now()})()</script>
+```
 
 ### Home hero (rotating sector word)
 `index.html` opens with "Catalysing the next generation of unicorns in [EdTech]". The highlighted word
