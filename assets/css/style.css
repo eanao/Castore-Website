@@ -1373,3 +1373,19 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
   .copied-note, .stat .n.is-bounce, .stat-stars.is-lit i, .rq-stage { animation: none; }
   .brand-mark, .rq-option, .rq-option-arrow, .rq-steps li::after { transition: none; }
 }
+
+/* ---------- Statements that light up word by word as you scroll (data-scroll-words; main.js wraps the words) ----------
+   Each word fades from faint to full as the paragraph scrolls up the screen, then the hand-drawn underline draws itself.
+   Browsers without scroll-driven animations, and visitors who prefer reduced motion, see the statement in full. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement.is-split { view-timeline-name: --statement; opacity: 1 !important; transform: none !important; }
+    .statement.is-split .sw {
+      animation: sw-light linear both; animation-timeline: --statement;
+      animation-range: cover calc(16% + var(--i) / var(--n) * 30%) cover calc(22% + var(--i) / var(--n) * 30%);
+    }
+    .statement.is-split .scribble { animation: sw-scribble linear both; animation-timeline: --statement; animation-range: cover 46% cover 54%; }
+  }
+}
+@keyframes sw-light { from { opacity: 0.16; } to { opacity: 1; } }
+@keyframes sw-scribble { from { background-size: 0% 0.32em; } to { background-size: 100% 0.32em; } }

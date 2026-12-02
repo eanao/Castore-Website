@@ -66,6 +66,32 @@
   });
   wide.addEventListener("change", () => closePanels());
 
+  /* ---------- Statements that light up word by word as you scroll (data-scroll-words). This only wraps each word in a
+     span with its index; CSS (scroll-driven animation) does the lighting, and browsers without it show the text in full. */
+  document.querySelectorAll("[data-scroll-words]").forEach((p) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === Node.ELEMENT_NODE) { walk(child); return; }
+        if (child.nodeType !== Node.TEXT_NODE) return;
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement("span");
+          w.className = "sw";
+          w.style.setProperty("--i", i++);
+          w.textContent = part;
+          frag.append(w);
+        });
+        child.replaceWith(frag);
+      });
+    };
+    walk(p);
+    p.style.setProperty("--n", Math.max(1, i - 1));
+    p.classList.add("is-split");
+  });
+
   /* ---------- Reveal on scroll ---------- */
   const revealables = document.querySelectorAll("[data-reveal], .team, .demo");
   if ("IntersectionObserver" in window && !reduceMotion) {
