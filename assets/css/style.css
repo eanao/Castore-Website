@@ -130,7 +130,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 /* LSE mark beside the Castore logo, after a thin rule. The file is a white square with "LSE" cut out, so it's used as
    a mask: the square takes the navy and the letters show the header behind. Links to Castore's LSE SU page. */
 .brand-group { display: flex; align-items: center; gap: 14px; flex: none; }
-.brand-lse { display: flex; align-items: center; padding-left: 14px; border-left: 1px solid var(--line); text-decoration: none; }
+.brand-lse { position: relative; display: flex; align-items: center; padding-left: 14px; border-left: 1px solid var(--line); text-decoration: none; }
+.brand-lse::after { content: ""; position: absolute; inset: -12px -12px -12px 0; }   /* a bigger hover/tap area than the 23px square */
 .lse-mark { display: block; width: 23px; height: 23px; background: var(--navy);   /* same height as the beaver */
   -webkit-mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat; mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat;
   transition: background-color 0.25s ease; }
@@ -1316,12 +1317,11 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 /* Hover the LSE mark and the beaver bows towards it, lifting its hat if it has one (the scarf stays put) */
 .brand-outfit--santa { --hat-rot: 6deg; }
 .brand-outfit--grad { --hat-rot: 8deg; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .brand-group:has(.brand-lse:hover) .brand > img,
-  .brand-group:has(.brand-lse:hover) .brand-mark { animation: brand-bow 1.1s var(--ease) both; }
-  .brand-group:has(.brand-lse:hover) .brand-outfit--santa,
-  .brand-group:has(.brand-lse:hover) .brand-outfit--grad { animation: brand-doff 1.1s var(--ease) both; }
-}
+/* main.js adds .is-tipping on hover (not on phones or with reduced motion) and removes it when the bow is done */
+.brand-group.is-tipping .brand > img,
+.brand-group.is-tipping .brand-mark { animation: brand-bow 1.1s var(--ease) both; }
+.brand-group.is-tipping .brand-outfit--santa,
+.brand-group.is-tipping .brand-outfit--grad { animation: brand-doff 1.1s var(--ease) both; }
 @keyframes brand-bow { 0% { rotate: 0deg; } 30%, 55% { rotate: 14deg; translate: 2px 2px; } 100% { rotate: 0deg; } }
 @keyframes brand-doff { 0% { translate: 0 0; rotate: var(--hat-rot); } 30%, 55% { translate: 5px -9px; rotate: calc(var(--hat-rot) + 28deg); } 100% { translate: 0 0; rotate: var(--hat-rot); } }
 @media (max-width: 480px) {

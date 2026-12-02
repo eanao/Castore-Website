@@ -789,6 +789,18 @@
     mark.append(hat);
   }
 
+  // Hover the LSE mark and the beaver tips its hat (CSS: .brand-group.is-tipping). The bow always plays in full, even if
+  // the pointer moves away straight after, and plays again on the next hover once it has finished.
+  const lseLink = document.querySelector(".brand-lse");
+  const brandGroup = lseLink && lseLink.closest(".brand-group");
+  if (brandGroup && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    lseLink.addEventListener("mouseenter", () => {
+      if (brandGroup.classList.contains("is-tipping")) return;
+      brandGroup.classList.add("is-tipping");
+      setTimeout(() => brandGroup.classList.remove("is-tipping"), 1150);
+    });
+  }
+
   // Stats bounce: hover a number and it counts up again; the five-star stat fills its stars one by one
   document.querySelectorAll("[data-stars]").forEach((stat) => {
     const stars = document.createElement("span");
