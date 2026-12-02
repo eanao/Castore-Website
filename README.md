@@ -53,7 +53,7 @@ Search the HTML files for these phrases and edit them in place:
 
 | What | Search for | Files |
 |---|---|---|
-| Recruiting status | `open early February` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
+| Recruiting status | `open late January` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
 | Hero status line | `7 projects underway` | index |
 | Current projects + PMs | `Autumn 2026` | index (strip), work (`#autumn-2026`), people |
 | How-to-apply timings | `to kick-off` (the tabs count down in weeks to project kick-off, not dates, so they only change if the round's shape does) | careers |
@@ -221,9 +221,9 @@ Partnerships preselected. To add a partner, copy an `li.partner`. Logos live in 
 
 ### Opening and closing applications (role pages)
 `venture-capital-analyst.html`, `associate.html` and `project-manager.html` each end with an apply block.
-While recruiting is closed it shows "Application form opens in February" (`span.btn--closed`), and the
+While recruiting is closed it shows "Application form opens in late January" (`span.btn--closed`), and the
 Google Form link sits in the HTML comment right before it. To open applications, swap the span for that
-link, and update the status pill above it ("Winter cycle | Applications open early February").
+link, and update the status pill above it ("Winter cycle | Applications open late January").
 
 ### Link previews (LinkedIn, WhatsApp, iMessage…)
 Every page's `og:image` is `assets/img/share-logo.png` (1200×630: white beaver and wordmark on
