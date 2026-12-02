@@ -323,6 +323,25 @@
     });
   });
 
+  /* ---------- Home hero: the floating cards drift a little away from the pointer, each by its depth (--z) ---------- */
+  const floatLayer = document.querySelector("[data-float]");
+  if (floatLayer && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const stage = floatLayer.parentElement;
+    const floaters = [...floatLayer.querySelectorAll(".fl")].map((el) => [el, parseFloat(el.style.getPropertyValue("--z")) || 1]);
+    let fx = 0, fy = 0, fraf = 0;
+    const drift = () => {
+      fraf = 0;
+      floaters.forEach(([el, z]) => { el.style.translate = `${(-fx * 18 * z).toFixed(1)}px ${(-fy * 14 * z).toFixed(1)}px`; });
+    };
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      fx = (e.clientX - r.left) / r.width - 0.5;
+      fy = (e.clientY - r.top) / r.height - 0.5;
+      if (!fraf) fraf = requestAnimationFrame(drift);
+    });
+    stage.addEventListener("pointerleave", () => { fx = fy = 0; if (!fraf) fraf = requestAnimationFrame(drift); });
+  }
+
   /* ---------- Home hero: rotate the sector word and the matching live project ---------- */
   const rot = document.querySelector("[data-rot]");
   const rotItems = [...document.querySelectorAll("[data-rot-items] li")];

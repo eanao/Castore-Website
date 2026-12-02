@@ -117,6 +117,13 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   `<!-- events:start -->` and `<!-- events:end -->` markers, newest first. To add one: save the first
   slide of the Instagram post (the Canva export, 4:5) as `assets/img/events/<name>.jpg` at 800px wide,
   copy an `li.event`, and change the image, date, title, one-line summary and the link to the post.
+- **Home hero cards** — on screens 1200px and wider, nine tilted cards float around the headline
+  (`index.html`, `nav.float-layer`), one per page in the top bar (Diversity & inclusion aside) plus SU
+  membership. Each card's inline style places it: `--l` or `--rt` (left or right edge) and `--t` (top),
+  both as % of the hero; `--r` = tilt; `--z` = how far it drifts with the pointer. They rest grey at 30%
+  opacity (`.fl` in `style.css`) and come forward in colour on hover. The hero, cards and logo row
+  are sized to fit one screen so the logos show on landing; short screens get smaller cards (`--s`).
+  Phones show the hero without the cards.
 - **Beaver cursor and paw prints** — the cursor images are `assets/img/cursor-beaver*.png` (rules at the
   end of `style.css`). On computers with a mouse or trackpad the beaver leaves faint paw prints
   (`main.js`, "Paw-print trail"): grey at 15% opacity (white over dark areas), one every 26px, each
