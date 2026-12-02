@@ -101,6 +101,27 @@
     update();
   }
 
+  /* ---------- Collage: keep a face's name tag on screen. Tags sit centred under the face, so faces at the edges
+     (e.g. Lucas, Angela) would push half the tag out of view; nudge it back in, 12px from the edge. ---------- */
+  document.querySelectorAll(".collage figure").forEach((fig) => {
+    const cap = fig.querySelector("figcaption");
+    const wrap = fig.closest(".collage-wrap");
+    const box = fig.closest(".collage");
+    if (!cap || !wrap || !box) return;
+    const fit = () => {
+      cap.style.translate = "";
+      const edge = wrap.getBoundingClientRect();
+      const r = cap.getBoundingClientRect();
+      const scale = box.getBoundingClientRect().width / box.offsetWidth || 1;   // phones scale the collage up
+      let dx = 0;
+      if (r.left < edge.left + 12) dx = edge.left + 12 - r.left;
+      else if (r.right > edge.right - 12) dx = edge.right - 12 - r.right;
+      if (dx) cap.style.translate = `${(dx / scale).toFixed(1)}px 0`;
+    };
+    fig.addEventListener("mouseenter", fit);
+    fig.addEventListener("focusin", fit);
+  });
+
   /* ---------- Count-up numbers ---------- */
   const counters = document.querySelectorAll("[data-count]");
   const runCount = (el) => {

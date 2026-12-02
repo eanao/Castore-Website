@@ -232,6 +232,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 /* ---------- Photo collage (hero) ---------- */
 .collage-wrap { overflow: hidden; padding-top: 48px; margin-top: -24px; padding-bottom: clamp(24px, 4vw, 48px); }
 .collage { position: relative; width: 100%; max-width: 1760px; height: 44vw; max-height: 780px; margin-inline: auto; }
+/* People: the leadership faces sit in a narrower band (84% of the screen, same proportions) so the edge faces and their
+   name tags keep clear of the screen edges. Phones keep the full-width, scaled-up collage. */
+@media (min-width: 861px) {
+  .collage--team { width: 84%; max-width: 1480px; height: calc(44vw * 0.84); max-height: 655px; }
+}
 .collage figure {
   position: absolute; margin: 0;
   left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--ar, 1);
@@ -582,6 +587,10 @@ html:not(.js) .apply-tabs-row { display: none; }
 
 .badge { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; vertical-align: 1px; }
 .badge--blue { background: var(--blue); color: #fff; }
+/* Project Managers promoted after being named Best Consultant */
+.promo { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--blue); font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+.promo-line { margin-top: 8px; }
+.promo-line .promo { margin-left: 0; }
 
 /* ---------- GTM Track: strategy and execution lanes (Capabilities) ----------
    Two bars, with the links between the workstreams in .lane-links: is-down = strategy shapes
