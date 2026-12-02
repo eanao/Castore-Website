@@ -225,10 +225,15 @@ link, and update the status pill above it ("Winter cycle | Applications open ear
 
 ### Link previews (LinkedIn, WhatsApp, iMessage…)
 Every page's `og:image` is `assets/img/share-logo.png` (1200×630: white beaver and wordmark on
-navy), with `og:url`/`og:image` on https://castore-consulting.onrender.com while castoreconsulting.com
-isn't connected. Once the domain points at Render, replace `https://castore-consulting.onrender.com/` with
-`https://www.castoreconsulting.com/` in those two tags on every page (the canonical tags already use the
-.com). LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refresh it.
+navy). `og:url`, `og:image` and the canonical tags all use https://www.castoreconsulting.com/.
+LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refresh it.
+
+### Domain
+castoreconsulting.com is registered at Squarespace Domains (renews 13 March 2027), using Squarespace's
+nameservers: an A record `@` → `216.24.57.1` and a CNAME `www` → `castore-consulting.onrender.com`.
+Render serves `www.castoreconsulting.com` as the main address and redirects the bare domain to it.
+Render's own address, castore-consulting.onrender.com, stays live; a one-line script at the top of every
+page's `<head>` forwards anyone who opens it to the same page on www.castoreconsulting.com.
 
 ### Home hero (rotating sector word)
 `index.html` opens with "Catalysing the next generation of unicorns in [EdTech]". The highlighted word
