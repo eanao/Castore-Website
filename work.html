@@ -2,7 +2,9 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <script>if(/\.onrender\.com$/.test(location.hostname))location.replace("https://www.castoreconsulting.com"+location.pathname+location.search+location.hash)</script>
+  <!-- On Render's own address, forward to the same page on www.castoreconsulting.com, but only once the domain loads for
+       this visitor (a test image), so anyone whose network still has the old address stays here. -->
+  <script>(function(){if(!/\.onrender\.com$/.test(location.hostname))return;var t=new Image();t.onload=function(){location.replace("https://www.castoreconsulting.com"+location.pathname+location.search+location.hash)};t.src="https://www.castoreconsulting.com/assets/img/favicon.jpg?check="+Date.now()})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Case studies — Castore Consulting</title>
   <meta name="description" content="What Castore Consulting is working on now, and selected case studies: venture capital funds, AI EdTechs, fintechs and consumer brands across the UK, Europe, Africa and beyond.">
