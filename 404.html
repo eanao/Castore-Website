@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Caveat:wght@500&family=Gelasio:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026-12-03u">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000)</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-12-04d">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000);["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})})</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,12 +94,33 @@
   </header>
 
   <main id="main">
-    <section class="hero center" style="min-height:62vh">
-      <div class="wrap">
-        <p class="kicker">Error 404</p>
-        <h1 class="display">No dam <span class="brush">here</span></h1>
-        <p class="lead fade">Even beavers take a wrong turn. The page you're looking for has moved or never existed.</p>
-        <div class="btn-row"><a class="btn" href="/index.html">Back home</a><a class="btn btn--light" href="/contact-us.html">Contact us</a></div>
+    <!-- 404: a page the beavers have gnawed. The bitten sheet holds links to the pages that are still standing. -->
+    <section class="hero gnawed">
+      <div class="wrap gnawed-grid">
+        <div>
+          <p class="kicker">Error 404</p>
+          <h1 class="display">This page got <span class="brush">gnawed</span></h1>
+          <p class="lead fade">Looks like the beavers chewed straight through it. The page may have moved, or it never existed.</p>
+          <div class="btn-row"><a class="btn" href="/index.html">Back home</a><a class="btn btn--light" href="/contact-us.html">Contact us</a></div>
+        </div>
+        <div class="gnawed-scene">
+          <div class="gnawed-shadow">
+            <nav class="gnawed-sheet" aria-label="Pages that are still standing">
+              <p class="gnawed-title">Still standing</p>
+              <ul>
+                <li><a href="/work.html">Case studies <span aria-hidden="true">→</span></a></li>
+                <li><a href="/capabilities.html">Capabilities <span aria-hidden="true">→</span></a></li>
+                <li><a href="/people.html">People <span aria-hidden="true">→</span></a></li>
+                <li><a href="/careers.html">Careers <span aria-hidden="true">→</span></a></li>
+              </ul>
+            </nav>
+          </div>
+          <img class="gnawed-beaver" src="/assets/img/beaver-navy.png" alt="" width="96" height="69">
+          <span class="gnawed-chip" style="--x:-14px;--y:132px;--r:24deg" aria-hidden="true"></span>
+          <span class="gnawed-chip" style="--x:-34px;--y:156px;--r:-18deg" aria-hidden="true"></span>
+          <span class="gnawed-chip" style="--x:-6px;--y:176px;--r:62deg" aria-hidden="true"></span>
+          <span class="gnawed-chip" style="--x:-40px;--y:198px;--r:8deg" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
   </main>
@@ -153,6 +174,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=2026-12-03u" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-04c" defer></script>
 </body>
 </html>

@@ -387,6 +387,7 @@
     fit();
     window.addEventListener("resize", fit);
     const show = () => {
+      if (link.matches(":hover, :focus-visible")) return;   // hold still while someone is reading it (or its preview)
       i = (i + 1) % rotItems.length;
       const it = rotItems[i];
       link.classList.add("is-swapping");
@@ -408,6 +409,38 @@
       clearInterval(timer);
       if (!document.hidden) timer = setInterval(show, 2600);
     });
+  }
+
+  /* ---------- Home hero: hover (or tab to) the "Now advising" pill to see who leads that project: their photo, name and
+     where they were before, taken from the project cards further down the home page. Past projects have no card, so
+     no preview. ---------- */
+  const livePill = document.querySelector("[data-rot-link]");
+  if (livePill) {
+    const cards = new Map([...document.querySelectorAll(".proj[href]")].map((c) => [c.getAttribute("href"), c]));
+    const peek = document.createElement("span");
+    peek.className = "pm-peek";
+    peek.setAttribute("aria-hidden", "true");
+    livePill.appendChild(peek);
+    const fill = () => {
+      const card = cards.get(livePill.getAttribute("href"));
+      livePill.classList.toggle("has-peek", !!card);
+      peek.replaceChildren();
+      if (!card) return;
+      const img = document.createElement("img");
+      img.src = card.querySelector(".ph img")?.getAttribute("src") || "";
+      img.alt = "";
+      const text = document.createElement("span");
+      const label = Object.assign(document.createElement("span"), { className: "pm-peek-label", textContent: "Led by" });
+      const name = Object.assign(document.createElement("strong"), { textContent: card.querySelector(".by strong")?.textContent || "" });
+      text.append(label, name);
+      const prev = card.querySelector(".by .prev");
+      if (prev) text.append(Object.assign(document.createElement("span"), { className: "pm-peek-prev", textContent: prev.textContent }));
+      const promo = card.querySelector(".by .promo");
+      if (promo) text.append(Object.assign(document.createElement("span"), { className: "promo pm-peek-promo", textContent: promo.textContent }));
+      peek.append(img, text);
+    };
+    fill();
+    new MutationObserver(fill).observe(livePill, { attributes: true, attributeFilter: ["href"] });
   }
 
   /* ---------- People: a collage face briefly highlights its card ---------- */
@@ -583,6 +616,89 @@
     place();
   })();
 
+  /* ---------- A note for anyone who opens the browser's developer tools ---------- */
+  try {
+    console.log("%c🦫", "font-size: 44px; line-height: 1.3;");
+    console.log(
+      "%cLike poking around under the hood?%c\nThe beavers built this site by hand. If you like building things too, come and join us:\n" + location.origin + "/careers.html",
+      "font: 700 15px Georgia, serif; color: #1a2f54;",
+      "font: 13px Inter, system-ui, sans-serif; color: #121a2e; line-height: 1.6;"
+    );
+  } catch (e) { /* no console, no note */ }
+
+  /* ---------- Applications countdown, in months (the exact day isn't fixed yet): a "Winter cycle" pill with
+     data-opens="YYYY-MM" reads "Applications open in 2 months", then "next month". From the opening month on it shows
+     its own written text again, so update the HTML when applications open, and set next cycle's month. ---------- */
+  document.querySelectorAll("[data-opens]").forEach((pill) => {
+    const out = pill.querySelector("[data-countdown]");
+    const [y, m] = (pill.dataset.opens || "").split("-").map(Number);
+    if (!out || !y || !m) return;
+    const now = new Date();
+    const months = (y * 12 + m) - (now.getFullYear() * 12 + now.getMonth() + 1);
+    if (months < 1) return;
+    const noun = pill.dataset.countdownNoun || "Applications open";
+    out.innerHTML = months === 1 ? `${noun} <strong>next month</strong>` : `${noun} in <strong>${months} months</strong>`;
+    pill.title = `${noun} in ${new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}`;
+  });
+
+  /* ---------- Small delights (see README, "Small delights") ---------- */
+  const PAW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.3" fill="currentColor"/><circle cx="5.2" cy="10" r="2.1" fill="currentColor"/><circle cx="9.4" cy="6.2" r="2.1" fill="currentColor"/><circle cx="14.6" cy="6.2" r="2.1" fill="currentColor"/><circle cx="18.8" cy="10" r="2.1" fill="currentColor"/></svg>';
+
+  // A little burst of paw prints and twigs from a point on screen (the contact form and high-five button use it)
+  const burst = (x, y, count = 10) => {
+    if (reduceMotion) return;
+    for (let i = 0; i < count; i++) {
+      const bit = document.createElement("span");
+      const paw = i % 3 !== 2;
+      bit.className = paw ? "delight-bit delight-bit--paw" : "delight-bit delight-bit--twig";
+      if (paw) bit.innerHTML = PAW_SVG;
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+      const dist = 46 + Math.random() * 46;
+      bit.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.cos(angle) * dist).toFixed(0)}px;--dy:${(Math.sin(angle) * dist - 18).toFixed(0)}px;--r:${(Math.random() * 120 - 60).toFixed(0)}deg`;
+      document.body.appendChild(bit);
+      bit.addEventListener("animationend", () => bit.remove());
+    }
+  };
+  const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  // High-five the team: a paw button at the end of each case study. Counts are kept on this device only.
+  document.querySelectorAll(".case .case-body").forEach((body) => {
+    const id = body.closest(".case")?.id;
+    if (!id) return;
+    const key = `castore-high-five:${id}`;
+    let count = 0;
+    try { count = +localStorage.getItem(key) || 0; } catch (e) { /* storage off */ }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "high-five";
+    btn.innerHTML = '<span class="high-five-paw">' + PAW_SVG + '</span><span class="high-five-label"></span>';
+    const label = btn.querySelector(".high-five-label");
+    const paint = () => { label.textContent = count ? `High-fived ×${count}` : "High-five the team"; btn.classList.toggle("is-done", count > 0); };
+    paint();
+    btn.addEventListener("click", () => {
+      count += 1;
+      try { localStorage.setItem(key, String(count)); } catch (e) { /* storage off */ }
+      paint();
+      btn.classList.remove("is-pop");
+      void btn.offsetWidth;
+      btn.classList.add("is-pop");
+      const [x, y] = centre(btn.querySelector(".high-five-paw"));
+      burst(x, y, 9);
+      if (!reduceMotion) {
+        const plus = document.createElement("span");
+        plus.className = "high-five-plus";
+        plus.textContent = "+1";
+        plus.style.cssText = `left:${x}px;top:${y - 12}px`;
+        document.body.appendChild(plus);
+        plus.addEventListener("animationend", () => plus.remove());
+      }
+    });
+    body.appendChild(btn);
+  });
+
+  // Exposed for the contact form below
+  window.castoreBurst = (el) => { const [x, y] = centre(el); burst(x, y, 12); };
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
@@ -632,7 +748,8 @@
         const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        show("success", "Thank you — a member of our team will review your message and get back to you soon.");
+        show("success", "Thank you, the beavers are on it. A member of our team will get back to you soon.");
+        window.castoreBurst?.(button);   // a little celebration of paw prints and twigs from the send button
       } catch (_) {
         show("error", `Something went wrong sending your message. Please email us at ${form.dataset.mailto}.`);
       } finally {

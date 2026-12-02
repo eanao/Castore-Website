@@ -125,6 +125,23 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   opacity (`.fl` in `style.css`) and come forward in colour on hover. The hero, cards and logo row
   are sized to fit one screen so the logos show on landing; short screens get smaller cards (`--s`).
   Phones show the hero without the cards.
+- **Small delights** (`main.js`, "Small delights"; styles under "Small delights" in `style.css`):
+  - *High-five the team*: a paw button at the end of each case study on `work.html`. It bounces, shows "+1" and
+    scatters paw prints; the count is kept on the visitor's own device only.
+  - *Contact form*: when a message sends, paw prints and twigs burst from the button and the note reads "the beavers
+    are on it".
+  - *Page transitions*: pages cross-fade with the header held still, in browsers that support it.
+  - *Who leads it*: hover (or tab to) the home hero's "Now advising" pill for a small card with that project's
+    Project Manager, taken from the project cards lower down the home page. The pill pauses its rotation meanwhile.
+  All of them calm down or switch off for visitors who prefer reduced motion.
+- **Applications countdown** — each "Winter cycle" pill (careers, home, the three role pages) carries
+  `data-opens="YYYY-MM"` and counts down in months ("Applications open in 2 months", then "next month"). From the
+  opening month on it shows its own written text again, so when applications open, update the pill text and the
+  apply buttons, and set next cycle's month.
+- **404 page** — "This page got gnawed": a bitten sheet listing the pages that are still standing, with the beaver
+  chewing at it (`404.html`, styles under `.gnawed`). Its links start with `/` because it is served at any address.
+- **Console note** — anyone who opens the browser's developer tools sees a beaver and a "come and join us" link
+  to Careers (`main.js`, "A note for anyone who opens the browser's developer tools").
 - **Back-to-top ring** — added to every page by `main.js` ("Back to top: a reading ring"; styles under `.to-top`).
   It appears bottom-right once you're a screen down, its blue ring fills with reading progress and the arrow turns
   into the beaver at the end of the page. It bounces in and springs a little as you scroll (as on sanalabs.com);

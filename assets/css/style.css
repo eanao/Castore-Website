@@ -1187,3 +1187,103 @@ html body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit
 .to-top.is-shown:hover .to-top-label, .to-top.is-shown:focus-visible .to-top-label { opacity: 1; scale: 1; translate: 0 -50%; }
 @media (prefers-reduced-motion: reduce) { .to-top, .to-top * { transition: none; animation: none; } }
 @media print { .to-top { display: none; } }
+
+/* ---------- 404: a page the beavers have gnawed ----------
+   A sheet with bites taken out of its right edge (mask: each radial-gradient punches one bite), the beaver chewing at
+   it, and a few wood chips falling. The sheet lists the pages that are "still standing". */
+.gnawed { display: flex; align-items: center; min-height: 66vh; overflow: hidden; }
+.gnawed-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.gnawed .display { max-width: 8.5em; margin-inline: 0; }
+.gnawed .lead { max-width: 30em; margin: 24px 0 32px; }
+.gnawed-scene { position: relative; justify-self: center; margin-right: 70px; }
+.gnawed-shadow { filter: drop-shadow(0 18px 28px rgba(18, 26, 46, 0.14)) drop-shadow(0 0 1px rgba(18, 26, 46, 0.3)); rotate: -3deg; }
+.gnawed-sheet {
+  width: min(320px, 72vw); padding: 28px 34px 26px 30px; border-radius: 18px; background: #fff;
+  -webkit-mask:
+    radial-gradient(circle 30px at 100% 54px, #0000 97%, #000),
+    radial-gradient(circle 22px at calc(100% - 2px) 104px, #0000 97%, #000),
+    radial-gradient(circle 17px at calc(100% - 10px) 142px, #0000 97%, #000),
+    radial-gradient(circle 24px at calc(100% - 52px) 0, #0000 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 30px at 100% 54px, #0000 97%, #000),
+    radial-gradient(circle 22px at calc(100% - 2px) 104px, #0000 97%, #000),
+    radial-gradient(circle 17px at calc(100% - 10px) 142px, #0000 97%, #000),
+    radial-gradient(circle 24px at calc(100% - 52px) 0, #0000 97%, #000);
+  mask-composite: intersect;
+}
+.gnawed-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--blue); }
+.gnawed-sheet ul { margin-top: 10px; list-style: none; }
+.gnawed-sheet li + li { border-top: 1px solid var(--line); }
+.gnawed-sheet a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px 12px 0; color: var(--navy); font-size: 17px; font-weight: 600; text-decoration: none; }
+.gnawed-sheet a span { color: var(--blue); transition: translate 0.4s var(--ease); }
+.gnawed-sheet a:hover { color: var(--blue); }
+.gnawed-sheet a:hover span { translate: 4px 0; }
+.gnawed-beaver { position: absolute; top: 36px; right: -86px; width: 96px; height: auto; transform: scaleX(-1); transform-origin: 30% 70%;
+  animation: gnaw 2.4s ease-in-out infinite; }
+@keyframes gnaw {   /* a few quick chomps, then a pause */
+  0%, 46%, 100% { rotate: 0deg; } 8%, 24%, 40% { rotate: -7deg; } 16%, 32% { rotate: 2deg; }
+}
+.gnawed-chip { position: absolute; right: var(--x); top: var(--y); width: 11px; height: 6px; border-radius: 2px; background: #c3cde4; rotate: var(--r);
+  animation: chip-fall 2.4s ease-in infinite; }
+.gnawed-chip:nth-of-type(2) { animation-delay: 0.6s; } .gnawed-chip:nth-of-type(3) { animation-delay: 1.2s; } .gnawed-chip:nth-of-type(4) { animation-delay: 1.8s; }
+@keyframes chip-fall { 0% { opacity: 0; translate: 0 -12px; } 20% { opacity: 1; } 100% { opacity: 0; translate: 6px 26px; } }
+@media (max-width: 860px) {
+  .gnawed-grid { grid-template-columns: minmax(0, 1fr); }
+  .gnawed-scene { justify-self: start; margin: 8px 70px 24px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gnawed-beaver, .gnawed-chip { animation: none; } }
+
+/* ---------- Small delights (main.js, "Small delights") ---------- */
+/* Burst: paw prints and twigs fly out from a point and fade (contact form send, high-five) */
+.delight-bit { position: fixed; z-index: 260; width: 14px; height: 14px; margin: -7px 0 0 -7px; color: #8a96b4; pointer-events: none;
+  animation: delight-fly 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.delight-bit svg { display: block; width: 100%; height: 100%; }
+.delight-bit--twig { width: 16px; height: 4px; margin: -2px 0 0 -8px; border-radius: 2px; background: #b9c6e6; }
+@keyframes delight-fly { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); } }
+
+/* High-five the team: a paw button at the end of each case study */
+.high-five { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; padding: 8px 15px 8px 9px;
+  border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--navy); font: 600 14px/1 Inter, system-ui, sans-serif; cursor: pointer;
+  transition: box-shadow 0.25s, transform 0.45s var(--spring); }
+.high-five:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(31, 71, 235, 0.35), 0 8px 18px -10px rgba(18, 26, 46, 0.35); }
+.high-five:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.high-five-paw { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--tint); color: var(--blue); }
+.high-five-paw svg { width: 15px; height: 15px; }
+.high-five.is-done .high-five-paw { background: var(--blue); color: #fff; }
+.high-five.is-pop .high-five-paw { animation: high-five-pop 0.6s var(--spring); }
+@keyframes high-five-pop { 0% { transform: scale(1); } 30% { transform: scale(1.35) rotate(-14deg); } 100% { transform: scale(1); } }
+.high-five-plus { position: fixed; z-index: 261; translate: -50% -50%; color: var(--blue); font: 700 15px/1 Inter, system-ui, sans-serif; pointer-events: none;
+  animation: high-five-plus 0.9s ease-out forwards; }
+@keyframes high-five-plus { 0% { opacity: 0; transform: translateY(4px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+
+@media (prefers-reduced-motion: reduce) { .high-five, .high-five.is-pop .high-five-paw { transition: none; animation: none; } }
+
+/* Smooth page-to-page transitions (cross-document view transitions; browsers without them load pages as before).
+   The header stays put while the page underneath cross-fades. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: vt-out 0.22s ease both; }
+::view-transition-new(root) { animation: vt-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media print { .high-five { display: none !important; } }
+
+/* Home hero: hover (or tab to) the "Now advising" pill for a small card showing who leads that project (main.js) */
+.status--live { position: relative; }
+.pm-peek {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5;
+  display: flex; align-items: center; gap: 12px; width: max-content; padding: 10px 18px 10px 10px; border-radius: 16px; background: #fff;   /* sized to its content, not to half the pill */
+  box-shadow: 0 0 0 1px var(--line), 0 16px 36px -14px rgba(18, 26, 46, 0.35); white-space: nowrap; text-align: left; pointer-events: none;
+  opacity: 0; visibility: hidden; translate: -50% 6px; scale: 0.92;
+  transition: opacity 0.2s, visibility 0s 0.25s, translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.status--live.has-peek:hover .pm-peek, .status--live.has-peek:focus-visible .pm-peek { opacity: 1; visibility: visible; translate: -50% 0; scale: 1; transition-delay: 0s; }
+.pm-peek img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--tint); }
+.pm-peek > span { display: flex; flex-direction: column; gap: 2px; }
+.pm-peek-label { font-size: 12px; font-weight: 600; color: var(--blue); }
+.pm-peek strong { font-size: 15px; font-weight: 600; color: var(--navy); }
+.pm-peek-prev { font-size: 13px; color: var(--ink); opacity: var(--fade); }
+@media (prefers-reduced-motion: reduce) { .pm-peek { transition: none; } }
+.pm-peek .pm-peek-promo { align-self: flex-start; margin: 4px 0 0; }
