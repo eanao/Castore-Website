@@ -127,6 +127,24 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .brand img { width: 32px; transition: transform 0.6s var(--ease); }
 .brand:hover img { transform: rotate(-8deg); }
 .brand span { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+/* LSE mark beside the Castore logo, after a thin rule. The file is a white square with "LSE" cut out, so it's used as
+   a mask: the square takes the navy and the letters show the header behind. Links to Castore's LSE SU page. */
+.brand-group { display: flex; align-items: center; gap: 14px; flex: none; }
+.brand-lse { display: flex; align-items: center; padding-left: 14px; border-left: 1px solid var(--line); text-decoration: none; }
+.lse-mark { display: block; width: 23px; height: 23px; background: var(--navy);   /* same height as the beaver */
+  -webkit-mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat; mask: url("../img/lse/lse-mark-white.png") center / contain no-repeat;
+  transition: opacity 0.3s; }
+.brand-lse:hover .lse-mark { opacity: 0.75; }
+@media (max-width: 480px) {   /* phones: keep the logo pair and the Menu button on one line */
+  .header-inner { gap: 12px; }
+  .brand-group { gap: 9px; }
+  .brand { gap: 8px; }
+  .brand img { width: 27px; }
+  .brand span { font-size: 15.5px !important; }
+  .brand-lse { padding-left: 9px; }
+  .lse-mark { width: 19px; height: 19px; }
+}
+@media (max-width: 352px) { .brand-lse { display: none; } }   /* the smallest phones: Castore logo only */
 .site-nav { flex: 1; display: flex; justify-content: center; }
 .site-nav .nav-top { display: flex; align-items: center; gap: clamp(2px, 0.6vw, 10px); list-style: none; }
 /* Hover / open: a soft grey pill behind the word, as on sanalabs.com */
