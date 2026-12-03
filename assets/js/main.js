@@ -511,6 +511,26 @@
     });
   }
 
+  /* ---------- Alumni logo rows: hovering a navy logo shows the original in colour. The colour file (same name, in
+     assets/img/logos/ rather than logos/navy/) is fetched the first time that logo is hovered, then fades in. ---------- */
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".logo-rows").forEach((rows) => {
+      rows.addEventListener("pointerover", (e) => {
+        const li = e.target.closest(".logo");
+        const navy = li?.querySelector("img");
+        if (!navy || li.querySelector(".logo-colour")) return;
+        const colour = new Image();
+        colour.className = "logo-colour";
+        colour.alt = "";
+        colour.decoding = "async";
+        colour.style.cssText = navy.style.cssText;
+        colour.addEventListener("load", () => li.classList.add("has-colour"), { once: true });
+        colour.src = navy.getAttribute("src").replace("/logos/navy/", "/logos/");
+        li.append(colour);
+      });
+    });
+  }
+
   /* ---------- Paw-print trail: the beaver cursor leaves fading footprints ----------
      Mouse/trackpad only, off when the visitor prefers reduced motion. One fixed canvas over the page that
      ignores clicks; prints are stored in page coordinates so they scroll with the page, and the loop only

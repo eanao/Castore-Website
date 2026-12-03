@@ -11,6 +11,10 @@ How: each logo is laid on white, the darker a pixel the more solid it becomes (s
 cut-outs stay see-through), and the darkest part of each logo is made fully solid, so pale
 and dark logos come out equally strong. Plain Python, no extra packages; handles the 8-bit,
 non-interlaced PNGs this folder uses.
+
+Hovering a logo on the site shows the original in colour, over the grey section background,
+so an original saved on a white background would show a white box. Any original without
+transparency therefore has its white made see-through, in place (it looks the same on white).
 """
 import os
 import struct
@@ -114,16 +118,41 @@ def navy(w, h, ch, px):
     return out
 
 
+def clear_white(w, h, ch, px):
+    """White background -> transparent, keeping every pixel's look when laid back on white."""
+    out = bytearray(w * h * 4)
+    for i in range(w * h):
+        p = px[i * ch:i * ch + ch]
+        r, g, b = (p[0], p[0], p[0]) if ch == 1 else (p[0], p[1], p[2])
+        a = max(255 - r, 255 - g, 255 - b)
+        if a:
+            f = 255 / a
+            out[i * 4:i * 4 + 4] = bytes((
+                min(255, max(0, round(255 - (255 - r) * f))),
+                min(255, max(0, round(255 - (255 - g) * f))),
+                min(255, max(0, round(255 - (255 - b) * f))),
+                a,
+            ))
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     names = sorted(n for n in os.listdir(SRC) if n.lower().endswith(".png"))
+    cleared = []
     for name in names:
         try:
             w, h, ch, px = read_png(os.path.join(SRC, name))
         except ValueError as e:
             print("skipped %s: %s" % (name, e), file=sys.stderr)
             continue
+        if ch in (1, 3):   # no transparency: make the white see-through first
+            px, ch = clear_white(w, h, ch, px), 4
+            write_png(os.path.join(SRC, name), w, h, px)
+            cleared.append(name)
         write_png(os.path.join(OUT, name), w, h, navy(w, h, ch, px))
+    if cleared:
+        print("made the white background see-through in: " + ", ".join(cleared))
     print("wrote %d navy logos to %s" % (len(names), os.path.relpath(OUT, ROOT)))
 
 
