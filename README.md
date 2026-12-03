@@ -215,9 +215,9 @@ execution feeding back. Keep each link short (under ~45 characters) so the three
 
 ### The GTM Track on Careers (`careers.html#gtm-track`)
 A tinted panel under the role cards: what GTM students do on the left, two GTM students' quotes on the right
-(`.gtm-voice`). The menu and footer link "GTM Track" points here. The quotes show initials
-(`<span class="who-mono">`) until there are headshots; to add one, put the photo in `assets/img/people/` and
-replace the span with `<img src="assets/img/people/name.jpg" alt="">`. Keep clients anonymous in the quotes.
+(`.gtm-voice`). The menu and footer link "GTM Track" points here. Headshots live in `assets/img/people/`
+(square, about 300–480px). For a quote with no photo yet, use initials in place of the `<img>`:
+`<span class="who-mono" aria-hidden="true">AB</span>`. Keep clients anonymous in the quotes.
 
 ### Partnerships (`partnerships.html`)
 Kept brief on purpose: a hero, one card per partner (`ul.partners > li.partner`: logo, one or two sentences,
