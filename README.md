@@ -234,10 +234,11 @@ LinkedIn caches previews: paste a URL into linkedin.com/post-inspector to refres
 castoreconsulting.com is registered at Squarespace Domains (renews 13 March 2027), using Squarespace's
 nameservers: an A record `@` → `216.24.57.1` and a CNAME `www` → `castore-consulting.onrender.com`.
 Render serves `www.castoreconsulting.com` as the main address and redirects the bare domain to it.
-Render's own address, castore-consulting.onrender.com, stays live and shows the same site. It does not
-forward to the domain for now (turned off on 2 December 2026, while some networks still had the old Wix
-address). To forward it again, put this line straight after `<meta charset="utf-8">` on every page; it only
-forwards once the domain loads for that visitor:
+Render's own address, castore-consulting.onrender.com, stays live and forwards visitors to the same page on
+www.castoreconsulting.com (back on since 3 December 2026). The forward is this line, straight after
+`<meta charset="utf-8">` on every page. It only forwards once the domain loads for that visitor, so anyone whose
+network still has an old address for the domain stays on the onrender copy. To stop forwarding, delete it
+(and the comment above it) from every page:
 
 ```html
 <script>(function(){if(!/\.onrender\.com$/.test(location.hostname))return;var t=new Image();t.onload=function(){location.replace("https://www.castoreconsulting.com"+location.pathname+location.search+location.hash)};t.src="https://www.castoreconsulting.com/assets/img/favicon.jpg?check="+Date.now()})()</script>
