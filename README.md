@@ -92,10 +92,13 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   ```
 
   Update the page titles in `impact-report.html` if the contents or page count change.
-- **Alumni logos** — the three drifting rows on `index.html` and `careers.html`. Each logo is
-  an `<li class="logo">` with a PNG from `assets/img/logos/` and a display size (`--w`, `--h`)
-  chosen so every logo has roughly the same visual weight. To add one, copy an existing `<li>`
-  into **both** lists of the row (the second list makes the loop seamless; keep its `alt=""`).
+- **Alumni logos** — the three drifting rows on `index.html` and `careers.html`: plain navy logos
+  with no cards or shadows, as on sanalabs.com. Each logo is an `<li class="logo">` with a PNG from
+  `assets/img/logos/navy/` and a display size (`--w`, `--h`) chosen so every logo has roughly the
+  same visual weight. To add one, put the original PNG (transparent or on white) in
+  `assets/img/logos/`, run `python3 tools/navy-logos.py` to make its navy copy, then copy an
+  existing `<li>` into **both** lists of the row (the second list makes the loop seamless; keep its
+  `alt=""`). The logo row under the home hero still uses the originals in `assets/img/logos/`.
 - **Case studies** — full write-ups (photo, three result figures) live at `work.html#case-studies`; the
   "Selected work" carousels on `index.html` and `capabilities.html` show the same six as slides.
   Older work sits in `work.html#earlier-engagements` as compact cards (`li.past`: sector chip, anonymised
