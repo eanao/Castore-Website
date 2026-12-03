@@ -213,6 +213,12 @@ how the workstreams feed each other: `li.is-down` (↓) for strategy shaping exe
 execution feeding back. Keep each link short (under ~45 characters) so the three fit on one row on a
 1280px laptop; below that they stack. Update the two examples each cycle and keep the client anonymous.
 
+### The GTM Track on Careers (`careers.html#gtm-track`)
+A tinted panel under the role cards: what GTM students do on the left, two GTM students' quotes on the right
+(`.gtm-voice`). The menu and footer link "GTM Track" points here. The quotes show initials
+(`<span class="who-mono">`) until there are headshots; to add one, put the photo in `assets/img/people/` and
+replace the span with `<img src="assets/img/people/name.jpg" alt="">`. Keep clients anonymous in the quotes.
+
 ### Partnerships (`partnerships.html`)
 Kept brief on purpose: a hero, one card per partner (`ul.partners > li.partner`: logo, one or two sentences,
 link to their site) and an "Open to partnerships" call to action that opens the contact form with

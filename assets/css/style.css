@@ -507,6 +507,23 @@ html:not(.js) .apply-tabs-row { display: none; }
 .voice blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); line-height: 1.35; color: var(--navy); text-indent: -0.42em; }
 .voice .who span { opacity: var(--fade); }
 
+/* Careers: the GTM Track panel under the role cards, with GTM students' quotes */
+.gtm-join { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; margin-top: clamp(56px, 7vw, 96px);
+  padding: clamp(28px, 4vw, 56px); border-radius: 20px; background: var(--tint); scroll-margin-top: calc(var(--header-h) + 24px); }
+.gtm-join h3 { font-family: var(--serif); font-weight: 700; color: var(--navy); }
+.gtm-join-copy > p:not(.kicker) { margin-top: 18px; }
+.gtm-points { margin-top: 20px; list-style: none; display: grid; gap: 10px; }
+.gtm-points li { position: relative; padding-left: 18px; }
+.gtm-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.gtm-more { display: inline-block; margin-top: 26px; font-weight: 600; }
+.gtm-voices { list-style: none; display: grid; gap: var(--gutter); }
+.gtm-voice { display: flex; flex-direction: column; gap: 22px; padding: clamp(22px, 2.4vw, 30px); border-radius: 16px; background: #fff; }
+.gtm-voice blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem); line-height: 1.45; color: var(--navy); text-indent: -0.42em; }
+.gtm-voice .who > span > span { opacity: var(--fade); }
+.who .who-mono { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.03em; opacity: 1; }
+@media (max-width: 860px) { .gtm-join { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .gtm-join { padding: 26px 16px 16px; border-radius: 18px; } .gtm-join-copy { padding-inline: 6px; } .gtm-voice { padding: 20px 18px; border-radius: 14px; } }
+
 /* ---------- Firms grid ---------- */
 .firms { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; border-top: 1px solid var(--line); }
 .firms li { padding: 22px 12px 22px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 700; font-size: clamp(1.05rem, 0.9rem + 0.4vw, 1.3rem); color: var(--navy); opacity: 0.85; }
