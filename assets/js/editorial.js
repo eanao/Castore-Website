@@ -66,6 +66,83 @@
     b.setAttribute("aria-label", on ? "Play the alumni logos" : "Pause the alumni logos");
   }));
 
+  /* ---------- Current projects: the spotlight. The list picks a project and the blue panel shows it. It moves on every
+     few seconds while it is on screen, and holds while the mouse is over it, while keyboard focus is inside, while the
+     tab is in the background, or when paused. Nothing moves on its own for visitors who prefer reduced motion. ---------- */
+  const spot = document.querySelector("[data-ed-spot]");
+  if (spot) {
+    const tabs = [...spot.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    const pauseSpot = spot.querySelector("[data-ed-spot-pause]");
+    const DUR = 6500, holds = new Set(["view"]);
+    let cur = Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")), timer = 0, left = DUR, started = 0;
+    spot.style.setProperty("--dur", DUR + "ms");
+    const run = () => {
+      clearTimeout(timer);
+      const held = reduce || holds.size > 0;
+      spot.classList.toggle("is-held", held);
+      if (held) return;
+      started = performance.now();
+      timer = setTimeout(() => select((cur + 1) % tabs.length), left);
+    };
+    const hold = (why, on) => {
+      if (on === holds.has(why)) return;
+      if (on) {
+        holds.add(why);
+        if (started) { left = Math.max(0, left - (performance.now() - started)); started = 0; }   // resume where it stopped
+      } else holds.delete(why);
+      run();
+    };
+    const select = (i, focus) => {
+      cur = i; left = DUR; started = 0;
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[k].classList.toggle("is-on", on);
+        panels[k].inert = !on;
+      });
+      const bar = tabs[i].querySelector(".ed-spot-bar");
+      if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }   // start the bar again
+      if (focus) tabs[i].focus();
+      run();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        const n = step ? (i + step + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+        if (n < 0) return;
+        e.preventDefault();
+        select(n, true);
+      });
+    });
+    spot.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold("hover", true); });
+    spot.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold("hover", false); });
+    spot.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) hold("focus", true); });
+    spot.addEventListener("focusout", (e) => { if (!spot.contains(e.relatedTarget)) hold("focus", false); });
+    document.addEventListener("visibilitychange", () => hold("tab", document.hidden));
+    new IntersectionObserver(([e]) => hold("view", !e.isIntersecting), { threshold: 0.3 }).observe(spot);
+    if (pauseSpot) {
+      if (reduce) pauseSpot.hidden = true;
+      pauseSpot.addEventListener("click", () => {
+        const on = pauseSpot.getAttribute("aria-pressed") !== "true";
+        pauseSpot.setAttribute("aria-pressed", String(on));
+        pauseSpot.setAttribute("aria-label", on ? "Play the projects" : "Pause the projects");
+        hold("button", on);
+      });
+    }
+    // On a phone, swipe the panel sideways for the next or previous project
+    const stage = spot.querySelector(".ed-spot-stage");
+    let sx = 0, sy = 0;
+    stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select((cur + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length);
+    }, { passive: true });
+    select(cur);
+  }
+
   /* ---------- A "Read the case" tag follows the beaver cursor over case photos ---------- */
   if (fine && !reduce) {
     const tag = document.createElement("span");

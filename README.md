@@ -54,7 +54,7 @@ Search the HTML files for these phrases and edit them in place:
 | What | Search for | Files |
 |---|---|---|
 | Recruiting status | `open late January` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
-| Current projects + PMs | `Autumn 2026` | index (list), work (`#autumn-2026`), people |
+| Current projects + PMs | `Autumn 2026` | index (spotlight: one tab and one panel per project, `spot-t1`/`spot-p1` and on), work (`#autumn-2026`), people |
 | How-to-apply timings | `to kick-off` (the tabs count down in weeks to project kick-off, not dates, so they only change if the round's shape does) | careers |
 | Application form links | `forms.gle` | the three role pages |
 | Headline numbers | `data-count=` (the number animates up to this value); on Home, the "Castore in numbers" sentence | people, DE&I, index |
@@ -137,8 +137,8 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     are on it".
   - *Page transitions*: pages cross-fade with the header held still, in browsers that support it.
   - *Who leads it*: hover (or tab to) the home hero's "Now advising" pill for a small card with that project's
-    Project Manager (photo, name, where they were before, any promotion), read from the project list lower down the
-    home page. The pill pauses its rotation meanwhile.
+    Project Manager (photo, name, where they were before, any promotion), read from the projects spotlight lower down
+    the home page. The pill pauses its rotation meanwhile.
   - *Selected text* is white on Castore blue.
   - *Tab title*: switch tabs and the title reads "Come back, the beavers miss you".
   - *Email links* also copy the address, with a small "Email copied" note.
@@ -154,12 +154,11 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     pop up above it in a small white pill.
   - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
     Project Manager; a tie goes to the answer about which part of a project sounds most like you.
-  - *Scroll-lit statement*: the home statement (`data-scroll-words`) starts faded and lights up word by word as it
-    scrolls up the screen, then the "clarity to act" underline draws in. It is pure CSS (scroll-driven animations)
-    and runs on screens wider than 860px; phones, browsers without it, and visitors who prefer reduced motion get the
-    statement's usual fade-in. Any other
-    paragraph can do the same by adding `data-scroll-words` and the `.statement` class (or `.ed-voice` on pages in the
-    editorial design, as on Home's "Founders make consequential decisions…").
+  - *Scroll-lit statement* (not used on any page right now): a paragraph with `data-scroll-words` and the `.statement`
+    class (or `.ed-voice` on pages in the editorial design) starts faded and lights up word by word as it scrolls up
+    the screen, then any `.scribble` underline inside it draws in. It is pure CSS (scroll-driven animations) and runs
+    on screens wider than 860px; phones, browsers without it, and visitors who prefer reduced motion get the usual
+    fade-in.
   All of them calm down or switch off for visitors who prefer reduced motion.
 - **Applications countdown** — each "Winter cycle" pill (careers, home, the three role pages) carries
   `data-opens="YYYY-MM"` and counts down in months ("Applications open in 2 months", then "next month"). From the
@@ -191,25 +190,26 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
 
 Home keeps the original hero (centred headline, floating cards, rotating sector, logo row) and the site's heading
 style (a blue kicker and an `.h2` with a blue second half), but its sections underneath are in an editorial style
-after AKQA and Big Human: a big lead statement, facts written as a sentence, the Impact Report cover, capabilities as
-rows, the current projects as a list, a quote over a photo, the four phases, and the roles as tiles. The case studies
-stay in the original swipe carousel, with tags under each case.
+after AKQA and Big Human: a big lead statement, the current projects as a spotlight, facts written as a sentence, the
+Impact Report cover, capabilities as rows, a quote over a photo, the four phases, and the roles as tiles. The case
+studies stay in the original swipe carousel, with tags under each case, just after the current projects.
 
 - **Files:** `assets/css/editorial.css` and `assets/js/editorial.js`, loaded after `style.css` and `main.js` on Home only.
   Every class starts with `ed-`, so nothing changes on the other pages.
-- **Building blocks:** `ed-intro--lead` + `ed-lead` (the "largest strategy consulting club at LSE" statement beside the
-  scroll-lit paragraph), `ed-numbers` (the "Castore in numbers" sentence), `ed-report` (the report cover beside its
-  summary), `ed-rows` (capabilities), `ed-plist` (current projects), `ed-pq` (quote over a photo), `ed-phases`,
+- **Building blocks:** `ed-lead` (the "largest strategy consulting club at LSE" statement), `ed-numbers` (the "Castore in numbers" sentence), `ed-report` (the report cover beside its
+  summary), `ed-rows` (capabilities), `ed-spot` (current projects: a list of tabs beside a blue panel per project), `ed-pq` (quote over a photo), `ed-phases`,
   `ed-tiles` + `ed-tile` (roles; `ed-tile--gtm` is the blue GTM Track tile), `ed-tags`, `ed-link` and `ed-btn`
   (arrows: `<span class="ed-arr" aria-hidden="true"><i>→</i></span>`).
 - **Motion** (`editorial.js`; all of it off for visitors who prefer reduced motion, and hover effects only with a mouse
   or trackpad, with the same states on keyboard focus): capability titles rise in word by word; the role tiles lift and
-  open their tasks; the hovered project row fills, turns blue and the others dim; capability rows slide and their
+  open their tasks; the projects spotlight moves to the next project every 6.5 seconds while on screen (a blue bar
+  under the chosen title shows the time left; it holds while hovered, while keyboard focus is inside, or when paused;
+  arrow keys move between projects and phones can swipe the panel); capability rows slide and their
   number fills; links draw a blue underline; a blue "Read the case" tag follows the cursor over case photos
   (`data-ed-tag`); the figures in "Castore in numbers" bounce and count again on hover, and five stars pop up over
   "97% five-star"; a navy "Got a hard problem? | Work with us" pill rises once you pass the hero and hides at the footer.
 - **Pause buttons:** anything that moves on its own for more than five seconds has one (WCAG 2.2.2): the hero rotation
-  with its logo swap, and the alumni logo rows.
+  with its logo swap, the projects spotlight, and the alumni logo rows.
 - **Browser support:** page transitions (in `style.css`) run in Chrome and Safari; other browsers simply load the page.
   Reveals use IntersectionObserver, so they work everywhere.
 - **Next pages:** Work, Careers, then Capabilities, About and People.
@@ -300,7 +300,7 @@ logos (and their `--w`/`--h` sizes) from the alumni rows lower on the page.
 A small pause button at the bottom right of the hero stops both the rotating sector and the logo swap (`editorial.js`;
 `main.js` checks for `.is-paused`), as accessibility guidelines ask for anything that moves on its own.
 The line "The largest strategy consulting club at LSE…" now opens the section under the hero (`.ed-lead`), as a big
-statement with its two claims in bold, beside the scroll-lit "Founders make consequential decisions…".
+statement with its two claims in bold, on its own.
 
 ### People page fun facts
 On devices with a mouse, each leadership card's `.fun` line ("Fun fact: …" / "Ask me about: …") is hidden

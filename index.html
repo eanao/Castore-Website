@@ -6,7 +6,7 @@
        this visitor (a test image), so anyone whose network still has the old address stays here. -->
   <script>(function(){if(!/\.onrender\.com$/.test(location.hostname))return;var t=new Image();t.onload=function(){location.replace("https://www.castoreconsulting.com"+location.pathname+location.search+location.hash)};t.src="https://www.castoreconsulting.com/assets/img/favicon.jpg?check="+Date.now()})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Castore Consulting — Strategy consulting for start-ups and venture capital</title>
+  <title>Castore Consulting | Strategy consulting for start-ups and venture capital</title>
   <meta name="description" content="Castore Consulting is the largest strategy consulting club at the London School of Economics, and the only student consultancy built for start-ups and the investors who back them.">
   <link rel="canonical" href="https://www.castoreconsulting.com/">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Caveat:wght@500&family=Gelasio:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="assets/css/style.css?v=2026-12-04q">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=2026-12-13e">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=2026-12-13h">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000);["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})})</script>
 </head>
 <body id="top">
@@ -34,7 +34,7 @@
   <header class="site-header" data-header>
     <div class="wrap header-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html" aria-label="Castore Consulting — home">
+        <a class="brand" href="index.html" aria-label="Castore Consulting, home">
           <img src="assets/img/beaver-navy.png" alt="" width="32" height="23">
           <span>Castore Consulting</span>
         </a>
@@ -153,18 +153,125 @@
           <button class="ed-pause ed-pause--hero" type="button" data-ed-pause-hero aria-pressed="false" aria-label="Pause the rotating sectors and logos"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button>
     </section>
 
-    <!-- Who we are: the lead statement (big, left) and the scroll-lit paragraph (smaller, right), after Big Human -->
+    <!-- Who we are: one big statement with its two claims in bold -->
     <section class="ed-sec--tight wrap">
-      <div class="ed-intro ed-intro--lead">
-        <p class="ed-lead">The <strong>largest strategy consulting club at LSE</strong>, and the <strong class="ed-hl">only student consultancy built for start-ups</strong> and the investors who back them.</p>
-        <div>
-          <p class="ed-voice" data-scroll-words>Founders make consequential decisions quickly, with incomplete information. Our teams give them, and the funds behind them, <span class="scribble">the clarity to act.</span></p>
+      <p class="ed-lead">The <strong>largest strategy consulting club at LSE</strong>, and the <strong class="ed-hl">only student consultancy built for start-ups</strong> and the investors who back them.</p>
+    </section>
+
+    <!-- Current projects: a spotlight. The list picks a project, the blue panel shows it with the PM leading it; it moves on by itself (editorial.js) -->
+    <section class="ed-sec ed-sec--wash">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker">Autumn 2026 | In progress</p>
+            <h2 class="h2" data-reveal>What we're working on now</h2>
+            <p class="lead fade" data-reveal>Seven teams, seven founders and VC funds, eight weeks.</p>
+          </div>
+          <a class="link" href="work.html">All current projects <span class="arrow">→</span></a>
+        </div>
+        <div class="ed-spot" data-ed-spot>
+        <div class="ed-spot-list" role="tablist" aria-label="Current projects">
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t1" aria-controls="spot-p1" aria-selected="true" tabindex="0"><span class="n">01</span><span class="t">UK market entry for a YC-backed AI EdTech</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t2" aria-controls="spot-p2" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">US market entry for a BlackRock-partnered fintech</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t3" aria-controls="spot-p3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">Fund-manager platform design for a €330M impact VC</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t4" aria-controls="spot-p4" aria-selected="false" tabindex="-1"><span class="n">04</span><span class="t">Fundraising strategy for a London food brand</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t5" aria-controls="spot-p5" aria-selected="false" tabindex="-1"><span class="n">05</span><span class="t">Brand positioning for an automated hotel venture</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t6" aria-controls="spot-p6" aria-selected="false" tabindex="-1"><span class="n">06</span><span class="t">Western market entry for a luxury cashmere house</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+          <button class="ed-spot-tab" type="button" role="tab" id="spot-t7" aria-controls="spot-p7" aria-selected="false" tabindex="-1"><span class="n">07</span><span class="t">Pre-seed fundraising for a UK AI EdTech</span><span class="ed-spot-bar" aria-hidden="true"></span></button>
+        </div>
+        <div class="ed-spot-stage">
+          <div class="ed-spot-panel is-on" id="spot-p1" role="tabpanel" aria-labelledby="spot-t1">
+            <a class="ed-spot-card" href="work.html#pascal-freyer">
+              <span class="ed-spot-pic"><img src="assets/img/pms/pascal-freyer.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Pascal leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">EdTech / AI</span>
+                <h3>UK market entry for a YC-backed AI EdTech</h3>
+                <span class="ed-spot-brief">Exam prep for university students, founded by a former McKinsey Associate Partner.</span>
+                <span class="ed-spot-by">Led by <strong>Pascal Freyer</strong> | <span class="ed-spot-prev">Previously at BCG GenAI</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p2" role="tabpanel" aria-labelledby="spot-t2">
+            <a class="ed-spot-card" href="work.html#jiachen-ma">
+              <span class="ed-spot-pic"><img src="assets/img/pms/jiachen-ma.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Jiachen leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">Fintech</span>
+                <h3>US market entry for a BlackRock-partnered fintech</h3>
+                <span class="ed-spot-brief">Investing embedded into online checkout, from alumni of American Express, Revolut and Meta.</span>
+                <span class="ed-spot-by">Led by <strong>Jiachen Ma</strong> | <span class="ed-spot-prev">Previously at Oliver Wyman</span><span class="promo">↑ Promoted from Best Consultant</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p3" role="tabpanel" aria-labelledby="spot-t3">
+            <a class="ed-spot-card" href="work.html#flore-charbit">
+              <span class="ed-spot-pic"><img src="assets/img/pms/flore-charbit.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Flore leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">Venture capital</span>
+                <h3>Fund-manager platform design for a €330M impact VC</h3>
+                <span class="ed-spot-brief">A fund that has backed 38+ companies across Africa and India since 2006.</span>
+                <span class="ed-spot-by">Led by <strong>Flore Charbit</strong> | <span class="ed-spot-prev">Previously at ODDO BHF Private Equity</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p4" role="tabpanel" aria-labelledby="spot-t4">
+            <a class="ed-spot-card" href="work.html#daniel-gam">
+              <span class="ed-spot-pic"><img src="assets/img/pms/daniel-gam.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Daniel leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">F&amp;B</span>
+                <h3>Fundraising strategy for a London food brand</h3>
+                <span class="ed-spot-brief">Funding the move from handmade to machine-scale production.</span>
+                <span class="ed-spot-by">Led by <strong>Daniel Gam</strong> | <span class="ed-spot-prev">Previously at PwC Consulting</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p5" role="tabpanel" aria-labelledby="spot-t5">
+            <a class="ed-spot-card" href="work.html#tiara-jabri">
+              <span class="ed-spot-pic"><img src="assets/img/pms/tiara-jabri.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Tiara leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">Robotics / Hospitality</span>
+                <h3>Brand positioning for an automated hotel venture</h3>
+                <span class="ed-spot-brief">Housekeeping robotics from an LSE alumnus behind a Forbes 30 Under 30 company.</span>
+                <span class="ed-spot-by">Led by <strong>Tiara Jabri</strong> | <span class="ed-spot-prev">Previously at PwC Consulting</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p6" role="tabpanel" aria-labelledby="spot-t6">
+            <a class="ed-spot-card" href="work.html#flurina-eckert">
+              <span class="ed-spot-pic"><img src="assets/img/pms/flurina-eckert.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Flurina leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">Fashion</span>
+                <h3>Western market entry for a luxury cashmere house</h3>
+                <span class="ed-spot-brief">High-end knitwear crafted in the Himalayas, heading beyond Nepal.</span>
+                <span class="ed-spot-by">Led by <strong>Flurina Eckert</strong> | <span class="ed-spot-prev">Previously at EY Consulting</span><span class="promo">↑ Promoted from Best Consultant</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <div class="ed-spot-panel" id="spot-p7" role="tabpanel" aria-labelledby="spot-t7">
+            <a class="ed-spot-card" href="work.html#harry-coombs">
+              <span class="ed-spot-pic"><img src="assets/img/pms/harry-coombs.jpg" alt="" width="480" height="480" loading="lazy"><span class="ed-spot-hand" aria-hidden="true">Harry leads it</span></span>
+              <span class="ed-spot-copy">
+                <span class="ed-spot-sec">EdTech / AI</span>
+                <h3>Pre-seed fundraising for a UK AI EdTech</h3>
+                <span class="ed-spot-brief">Automating curriculum-aligned language assessment for secondary schools.</span>
+                <span class="ed-spot-by">Led by <strong>Harry Coombs</strong> | <span class="ed-spot-prev">Previously at Newton Consulting</span></span>
+                <span class="ed-spot-go">Read the brief <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+              </span>
+            </a>
+          </div>
+          <button class="ed-pause ed-spot-pause" type="button" data-ed-spot-pause aria-pressed="false" aria-label="Pause the projects"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button>
+        </div>
         </div>
       </div>
     </section>
 
     <!-- Past work -->
-    <section class="section section--flush-top" aria-labelledby="home-cases-title">
+    <section class="section" aria-labelledby="home-cases-title">
       <div class="wrap">
         <div class="head">
           <div>
@@ -174,7 +281,7 @@
           <a class="link" href="work.html#case-studies">All case studies <span class="arrow">→</span></a>
         </div>
       </div>
-      <ol class="strip case-strip" id="home-cases" data-strip data-loop data-autoplay="6000" tabindex="0" aria-label="Case studies — swipe, or use the arrow keys">
+      <ol class="strip case-strip" id="home-cases" data-strip data-loop data-autoplay="6000" tabindex="0" aria-label="Case studies. Swipe, or use the arrow keys">
         <li class="case-slide" style="--ar:1.12"><a href="work.html#ai-tutoring">
           <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/ai-tutoring.jpg" alt="" loading="lazy" draggable="false"><span class="over">AI tutoring scale-up</span></div>
           <p class="cap">Driving UK market entry and investor-backed international scale</p>
@@ -250,29 +357,6 @@
         <li><span class="ed-row-n">03</span><h3 class="ed-row-title ed-m">Execution with <span class="ed-tt">the GTM Track <span class="badge badge--blue">New</span></span></h3>
           <div class="ed-row-body"><p>Two students carry out your go-to-market in tandem with the consulting team, from partnership outreach to building a pipeline.</p><ul class="ed-tags"><li>Partnership outreach</li><li>Pipeline building</li><li>Market launch</li></ul><a class="ed-link" href="capabilities.html#gtm-track">How the GTM Track works <span class="ed-arr" aria-hidden="true"><i>→</i></span></a></div></li>
       </ol>
-    </section>
-
-    <!-- Current projects: a list, each with the PM leading it -->
-    <section class="ed-sec ed-sec--wash">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <p class="kicker">Autumn 2026 | In progress</p>
-            <h2 class="h2" data-reveal>What we're working on now</h2>
-            <p class="lead fade" data-reveal>Seven teams, seven founders and VC funds, eight weeks.</p>
-          </div>
-          <a class="link" href="work.html">All current projects <span class="arrow">→</span></a>
-        </div>
-        <ul class="ed-plist">
-        <li><a href="work.html#pascal-freyer"><span class="sector">EdTech / AI</span><span class="what">UK market entry for a YC-backed AI EdTech</span><span class="who"><img src="assets/img/pms/pascal-freyer.jpg" alt="" loading="lazy"><span>Led by Pascal Freyer<span>Previously at BCG GenAI</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#jiachen-ma"><span class="sector">Fintech</span><span class="what">US market entry for a BlackRock-partnered fintech</span><span class="who"><img src="assets/img/pms/jiachen-ma.jpg" alt="" loading="lazy"><span>Led by Jiachen Ma<span>Previously at Oliver Wyman</span><span class="promo">↑ Promoted from Best Consultant</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#flore-charbit"><span class="sector">Venture capital</span><span class="what">Fund-manager platform design for a €330M impact VC</span><span class="who"><img src="assets/img/pms/flore-charbit.jpg" alt="" loading="lazy"><span>Led by Flore Charbit<span>Previously at ODDO BHF Private Equity</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#daniel-gam"><span class="sector">F&amp;B</span><span class="what">Fundraising strategy for a London food brand</span><span class="who"><img src="assets/img/pms/daniel-gam.jpg" alt="" loading="lazy"><span>Led by Daniel Gam<span>Previously at PwC Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#tiara-jabri"><span class="sector">Robotics / Hospitality</span><span class="what">Brand positioning for an automated hotel venture</span><span class="who"><img src="assets/img/pms/tiara-jabri.jpg" alt="" loading="lazy"><span>Led by Tiara Jabri<span>Previously at PwC Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#flurina-eckert"><span class="sector">Fashion</span><span class="what">Western market entry for a luxury cashmere house</span><span class="who"><img src="assets/img/pms/flurina-eckert.jpg" alt="" loading="lazy"><span>Led by Flurina Eckert<span>Previously at EY Consulting</span><span class="promo">↑ Promoted from Best Consultant</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        <li><a href="work.html#harry-coombs"><span class="sector">EdTech / AI</span><span class="what">Pre-seed fundraising for a UK AI EdTech</span><span class="who"><img src="assets/img/pms/harry-coombs.jpg" alt="" loading="lazy"><span>Led by Harry Coombs<span>Previously at Newton Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
-        </ul>
-      </div>
     </section>
 
     <!-- Photo quote -->
@@ -434,7 +518,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026-12-04t" defer></script>
-  <script src="assets/js/editorial.js?v=2026-12-04t" defer></script>
+  <script src="assets/js/main.js?v=2026-12-13a" defer></script>
+  <script src="assets/js/editorial.js?v=2026-12-13a" defer></script>
 </body>
 </html>

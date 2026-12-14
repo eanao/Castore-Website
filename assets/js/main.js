@@ -439,11 +439,11 @@
   }
 
   /* ---------- Home hero: hover (or tab to) the "Now advising" pill to see who leads that project: their photo, name and
-     where they were before, taken from the project list further down the home page (or the older project cards).
+     where they were before, taken from the projects spotlight further down the home page (or the older project cards).
      Past projects have no entry, so no preview. ---------- */
   const livePill = document.querySelector("[data-rot-link]");
   if (livePill) {
-    const cards = new Map([...document.querySelectorAll(".proj[href], .ed-plist a[href]")].map((c) => [c.getAttribute("href"), c]));
+    const cards = new Map([...document.querySelectorAll(".proj[href], .ed-spot-card[href]")].map((c) => [c.getAttribute("href"), c]));
     const peek = document.createElement("span");
     peek.className = "pm-peek";
     peek.setAttribute("aria-hidden", "true");
@@ -454,16 +454,15 @@
       peek.replaceChildren();
       if (!card) return;
       const img = document.createElement("img");
-      img.src = card.querySelector(".ph img, .who img")?.getAttribute("src") || "";
+      img.src = card.querySelector(".ph img, .ed-spot-pic img")?.getAttribute("src") || "";
       img.alt = "";
       const text = document.createElement("span");
       const label = Object.assign(document.createElement("span"), { className: "pm-peek-label", textContent: "Led by" });
-      const whoText = card.querySelector(".who > span");   // the project list: "Led by Name<span>Previously at…</span>"
-      const name = Object.assign(document.createElement("strong"), { textContent: card.querySelector(".by strong")?.textContent || (whoText?.firstChild?.textContent || "").replace(/^Led by\s*/, "") });
+      const name = Object.assign(document.createElement("strong"), { textContent: card.querySelector(".by strong, .ed-spot-by strong")?.textContent || "" });
       text.append(label, name);
-      const prev = card.querySelector(".by .prev") || whoText?.querySelector("span:not(.promo)");
+      const prev = card.querySelector(".by .prev, .ed-spot-prev");
       if (prev) text.append(Object.assign(document.createElement("span"), { className: "pm-peek-prev", textContent: prev.textContent }));
-      const promo = card.querySelector(".by .promo, .who .promo");
+      const promo = card.querySelector(".by .promo, .ed-spot-by .promo");
       if (promo) text.append(Object.assign(document.createElement("span"), { className: "promo pm-peek-promo", textContent: promo.textContent }));
       peek.append(img, text);
     };
