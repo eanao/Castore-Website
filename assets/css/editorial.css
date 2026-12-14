@@ -1,0 +1,251 @@
+/* =====================================================================================================================
+   Editorial sections (in the spirit of AKQA and Big Human), used on Home under the original hero: the lead statement,
+   facts as a sentence, the Impact Report cover, capability rows, the project list, a quote over a photo, the four
+   phases, the role tiles, and the motion described in README ("The editorial redesign"). Headings use the site's own
+   style (kicker + .h2 with a blue second half). Loaded after style.css; every class starts with ed- so nothing here
+   changes the pages still on the old design.
+   ===================================================================================================================== */
+:root {
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);   /* things arriving (Castore's own easing) */
+  --e-io: cubic-bezier(0.65, 0, 0.45, 1);   /* fills and wipes (Big Human's) */
+  --e-soft: cubic-bezier(0.2, 0.65, 0.3, 1);/* small hovers (AKQA's) */
+  --ed-r: 18px;
+  --ed-gap: clamp(16px, 1.6vw, 24px);
+  --ed-row-hover: var(--wash);
+}
+
+/* ---------- Type ---------- */
+.ed-m { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: clamp(1.7rem, 1rem + 1.8vw, 2.7rem); line-height: 1.06; letter-spacing: -0.018em; text-wrap: balance; }
+.ed-tt { display: block; color: var(--blue); }
+.ed-voice { font-family: var(--serif); font-weight: 400; color: var(--navy); font-size: clamp(1.3rem, 0.95rem + 1.1vw, 2rem); line-height: 1.3; letter-spacing: -0.01em; }
+.ed-voice strong { font-weight: 700; }
+
+/* ---------- Sections ---------- */
+.ed-sec { padding-block: clamp(64px, 9vw, 140px); }
+.ed-sec--tight { padding-block: clamp(48px, 6vw, 96px); }
+.ed-sec--wash { background: var(--wash); --ed-row-hover: #fff; }
+
+/* ---------- Links and buttons ---------- */
+.ed-arr { display: inline-flex; overflow: hidden; vertical-align: -0.08em; }
+.ed-arr i { font-style: normal; display: inline-block; }
+@keyframes ed-arrow-loop { 0% { transform: none; } 45% { transform: translateX(115%); } 46% { transform: translateX(-115%); } 100% { transform: none; } }
+/* a navy link whose blue underline draws across on hover */
+.ed-link {
+  display: inline-flex; align-items: center; gap: 8px; padding-bottom: 5px; font-weight: 600; color: var(--navy); text-decoration: none;
+  background: linear-gradient(var(--blue), var(--blue)) left bottom / 0% 2px no-repeat, linear-gradient(var(--line-2), var(--line-2)) left bottom / 100% 1px no-repeat;
+  transition: background-size 500ms var(--e-io), color 200ms;
+}
+/* a pill button that fills from the left on hover (the floating call to action) */
+.ed-btn {
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 999px; background: var(--navy); color: #fff; font: 600 16px/1 var(--sans); text-decoration: none;
+  transition: color 300ms, scale 300ms var(--e-soft);
+}
+.ed-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--blue); transform: scaleX(0); transform-origin: right center; transition: transform 500ms var(--e-io); }
+.ed-btn:active { scale: 0.97; }
+
+/* ---------- The hero (the original one) gets a pause button for its rotating sector and logo swap ---------- */
+.hero--float { position: relative; }
+.ed-pause--hero { position: absolute; right: var(--pad); bottom: clamp(16px, 3vh, 32px); background: var(--wash); }
+.hero--float .btn-row { margin-top: clamp(26px, 3.4vh, 40px); }   /* the subheading moved to the section below */
+
+/* ---------- Who we are: the lead statement runs wide across the page (its two claims in bold, the second in blue),
+   with the scroll-lit paragraph straight underneath ---------- */
+.ed-lead { max-width: 21em; font-family: var(--serif); font-weight: 400; color: var(--navy); font-size: clamp(2rem, 1rem + 3vw, 4.2rem); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.ed-lead strong { font-weight: 700; }
+.ed-lead .ed-hl { color: var(--blue); }
+.ed-intro--lead > :last-child { max-width: 34em; margin-top: clamp(22px, 2.6vw, 36px); }
+.ed-intro--lead .ed-voice { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.55rem); line-height: 1.4; }
+
+/* ---------- Tags (under each case in the carousel and in the capability rows) ---------- */
+.ed-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; list-style: none; }
+.ed-tags li { padding: 3px 11px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--navy); }
+.case-slide .ed-tags { margin-top: 12px; }
+
+/* ---------- Castore in numbers: one calm sentence, figures in bold, the last sentence on its own line in blue.
+   The figures count up as they appear (main.js) and bounce and count again on hover (editorial.js); point at
+   "97% five-star" and five stars pop up above it in a small white pill. ---------- */
+.ed-numbers { max-width: 22em; font-family: var(--serif); color: var(--navy); font-size: clamp(2rem, 1rem + 3vw, 4.1rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; }
+.ed-numbers strong { font-weight: 700; }
+.ed-numbers .ed-blue { display: block; margin-top: 0.12em; color: var(--blue); }
+.ed-numbers .ed-count { display: inline-block; }
+.ed-numbers .ed-count.is-bounce { animation: stat-bounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ed-stars { position: relative; white-space: nowrap; }
+.ed-numbers .stat-stars {
+  position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 3; display: flex; gap: 4px; margin: 0; padding: 9px 14px;
+  border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -12px rgba(18, 26, 46, 0.32);
+  font-size: 18px; line-height: 1; letter-spacing: 0; pointer-events: none;
+  opacity: 0; visibility: hidden; translate: 0 6px; scale: 0.94;
+  transition: opacity 0.2s, visibility 0s linear 0.25s, translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ed-stars:hover .stat-stars { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition-delay: 0s; }
+
+/* ---------- Impact Report: the cover (lifts and tilts slightly on hover) beside what's inside ---------- */
+.ed-report { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ed-gap); align-items: center; }
+.ed-report-cover { grid-column: 1 / span 7; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--ed-r); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgba(18, 26, 46, 0.45); transition: transform 0.6s var(--e-out); }
+.ed-report-cover img { width: 100%; height: 100%; object-fit: cover; }
+.ed-report-copy { grid-column: 9 / span 4; }
+.ed-report-copy .lead { margin: 14px 0 26px; }
+
+/* ---------- Capability rows ---------- */
+.ed-rows { list-style: none; }
+.ed-rows > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ed-gap); padding-block: clamp(30px, 3.6vw, 52px); border-top: 1px solid var(--line); }
+.ed-rows > li:last-child { border-bottom: 1px solid var(--line); }
+.ed-row-n { grid-column: 1 / span 1; display: inline-grid; place-items: center; align-self: start; justify-self: start; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--blue); font: 600 15px/1 var(--sans); color: var(--blue); transition: background-color 300ms, color 300ms; }
+.ed-row-title { grid-column: 2 / span 5; transition: translate 500ms var(--e-out); }
+.ed-row-body { grid-column: 8 / span 5; }
+.ed-row-body > * + * { margin-top: 18px; }
+.ed-row-body .ed-link { margin-top: 24px; }
+
+/* ---------- Role tiles (Home careers): the roles in navy, the GTM Track in blue; huge hours up top, the name low down,
+   a faint beaver in the corner. Hover (or tab to) a tile and it lifts, its tasks slide in and the beaver tilts. ---------- */
+.ed-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ed-gap); list-style: none; }
+.ed-tile {
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);   /* a gentle ease-out, so nothing snaps */
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; min-height: 540px;
+  padding: 28px 28px 26px; border-radius: 24px; background: var(--navy); color: #fff; text-decoration: none;
+  transition: translate 0.8s var(--ease-soft), box-shadow 0.8s var(--ease-soft);
+}
+.ed-tile--gtm { background: var(--blue); }
+.ed-tile::after { content: ""; position: absolute; z-index: -1; right: -26px; bottom: -18px; width: 190px; height: 150px; background: url("../img/beaver-white.png") center / contain no-repeat; opacity: 0.12; transition: transform 1.1s var(--ease-soft); }
+.ed-tile-hrs { font: 700 clamp(4rem, 2rem + 4vw, 6.4rem)/0.86 var(--serif); letter-spacing: -0.045em; }
+.ed-tile-hrs small { display: block; margin-top: 14px; font: 500 15px/1.3 var(--sans); letter-spacing: 0; opacity: 0.8; }
+.ed-tile h3 { margin-top: auto; padding-top: 32px; font: 700 clamp(1.8rem, 1.2rem + 1.1vw, 2.4rem)/1.04 var(--serif); letter-spacing: -0.015em; }
+.ed-tile h3 .badge { margin-left: 10px; vertical-align: 0.45em; background: #fff; color: var(--blue); }
+.ed-tile-tag { margin-top: 8px; font: 400 18px/1.3 var(--serif); opacity: 0.9; }
+/* the tasks open to their own height (a 0fr to 1fr grid row), so the opening lasts the whole transition; then each
+   bullet fades and rises in, one after another. Closing is a little quicker and has no stagger. The tile is tall
+   enough that opening never changes its height, so nothing below moves. */
+.ed-tile-more { flex-shrink: 0; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-soft); }
+.ed-tile-more > ul { min-height: 0; overflow: hidden; }
+.ed-tile ul { display: grid; gap: 5px; list-style: none; font-size: 14.5px; line-height: 1.32; }
+.ed-tile ul li:first-child { margin-top: 16px; }   /* inside the panel, so it closes to nothing */
+.ed-tile ul li { position: relative; padding-left: 16px; opacity: 0; translate: 0 8px; transition: opacity 0.25s ease, translate 0.3s ease; }
+.ed-tile ul li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.ed-tile-go { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 20px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font: 600 15px/1 var(--sans); transition: background-color 0.5s ease, color 0.5s ease; }
+.ed-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.ed-tile--gtm:focus-visible { outline-color: var(--navy); }
+.ed-tile:focus-visible .ed-tile-more { grid-template-rows: 1fr; }
+.ed-tile:focus-visible ul li { opacity: 1; translate: 0 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ed-tile:hover { translate: 0 -6px; box-shadow: 0 30px 60px -30px rgba(18, 26, 46, 0.45); }
+  .ed-tile:hover .ed-tile-more { grid-template-rows: 1fr; transition-duration: 0.8s; }
+  .ed-tile:hover ul li { opacity: 1; translate: 0 0; transition: opacity 0.6s ease, translate 0.8s var(--ease-soft); transition-delay: 0.18s; }
+  .ed-tile:hover ul li:nth-child(2) { transition-delay: 0.26s; }
+  .ed-tile:hover ul li:nth-child(3) { transition-delay: 0.34s; }
+  .ed-tile:hover::after { transform: translate(-8px, -4px) rotate(-5deg); }
+  .ed-tile:hover .ed-tile-go { background: #fff; color: var(--navy); }
+  .ed-tile--gtm:hover .ed-tile-go { color: var(--blue); }
+  .ed-tile:hover .ed-arr i { animation: ed-arrow-loop 600ms var(--e-io) 0.1s; }
+}
+@media (hover: none), (max-width: 1100px) { .ed-tile-more { grid-template-rows: 1fr; } .ed-tile ul li { opacity: 1; translate: 0 0; } }
+@media (max-width: 1100px) { .ed-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ed-tile { min-height: 420px; } }
+@media (max-width: 600px) { .ed-tiles { grid-template-columns: minmax(0, 1fr); } .ed-tile { min-height: 0; } .ed-tile h3 { padding-top: 40px; } }
+@media (prefers-reduced-motion: reduce) { .ed-tile, .ed-tile-more, .ed-tile ul li, .ed-tile::after, .ed-tile-go { transition: none !important; } }
+
+/* ---------- Project list: sector, project, the PM leading it (and any promotion) ---------- */
+.ed-plist { list-style: none; }
+.ed-plist > li { border-top: 1px solid var(--line); }
+.ed-plist > li:last-child { border-bottom: 1px solid var(--line); }
+.ed-plist a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 3fr) 40px; gap: var(--ed-gap); align-items: center; padding-block: 22px; color: var(--navy); text-decoration: none; transition: opacity 300ms; }
+.ed-plist a::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -0.5); z-index: -1; border-radius: 14px; background: var(--ed-row-hover); transform: scaleX(0); transform-origin: left center; transition: transform 500ms var(--e-io); }
+.ed-plist .sector { font-size: 15px; font-weight: 600; }
+.ed-plist .what { font-family: var(--serif); font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.55rem); line-height: 1.25; transition: color 200ms; }
+.ed-plist .who { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.35; }
+.ed-plist .who img { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; }
+.ed-plist .who span span { display: block; opacity: var(--fade); }
+.ed-plist .who .promo { display: inline-block; margin: 5px 0 0; opacity: 1; }
+.ed-plist .ed-arr { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 17px; justify-self: end; transition: background-color 300ms, color 300ms, box-shadow 300ms; }
+
+/* ---------- Quote over a photo ---------- */
+.ed-pq { position: relative; display: flex; align-items: flex-end; min-height: clamp(460px, 48vw, 720px); margin: 0; border-radius: var(--ed-r); overflow: hidden; color: #fff; }
+.ed-pq > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ed-pq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 18, 36, 0) 30%, rgba(10, 18, 36, 0.72)); }
+.ed-pq-in { position: relative; z-index: 1; max-width: 60rem; padding: clamp(24px, 4vw, 56px); }
+.ed-pq blockquote { margin: 0; font: 400 clamp(1.5rem, 0.9rem + 2vw, 2.9rem)/1.2 var(--serif); letter-spacing: -0.015em; text-indent: -0.4em; }
+.ed-pq figcaption { margin-top: 22px; font-size: 15px; }
+
+/* ---------- Four phases ---------- */
+.ed-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ed-gap); list-style: none; }
+.ed-phases li { padding-top: 18px; border-top: 2px solid var(--navy); }
+.ed-phases .n { font: 700 clamp(2.4rem, 1.4rem + 2.6vw, 4rem)/1 var(--serif); color: var(--navy); letter-spacing: -0.03em; }
+.ed-phases h3 { margin-top: 22px; font: 600 19px/1.3 var(--sans); color: var(--navy); }
+.ed-phases p { margin-top: 8px; font-size: 16px; opacity: 0.78; }
+
+/* ---------- Pause controls for anything that moves on its own (WCAG 2.2.2) ---------- */
+.ed-pause { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--navy); cursor: pointer; }
+.ed-pause svg { width: 14px; height: 14px; fill: currentColor; }
+.ed-pause .i-play, .ed-pause[aria-pressed="true"] .i-pause { display: none; }
+.ed-pause[aria-pressed="true"] .i-play { display: block; }
+.ed-logo-tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.ed-logo-tools .ed-pause { background: var(--wash); }
+.logo-rows.is-paused .logo-track { animation-play-state: paused; }
+
+/* ---------- Floating call to action and the cursor tag ---------- */
+.ed-float { position: fixed; left: 50%; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 7px 7px 7px 22px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 15px; box-shadow: 0 18px 44px -14px rgba(10, 18, 36, 0.5); transform: translate(-50%, 18px); opacity: 0; visibility: hidden; transition: transform 450ms var(--e-out), opacity 250ms, visibility 0s linear 450ms; }
+.ed-float.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+.ed-float .ed-btn { padding: 10px 16px; font-size: 15px; background: var(--blue); }
+.ed-float .ed-btn::before { background: #fff; }
+.ed-cursor-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; padding: 11px 18px; border-radius: 999px; background: var(--blue); color: #fff; font: 600 15px/1 var(--sans); white-space: nowrap; transform: translate(var(--x, -200px), var(--y, -200px)) scale(0); transition: transform 380ms var(--e-out); }
+.ed-cursor-tag.is-on { transform: translate(var(--x), var(--y)) scale(1); }
+
+/* ---------- Capability row titles rise in word by word (editorial.js wraps the words) ---------- */
+.ed-motion .ed-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.02em 0.1em; margin: 0 -0.02em -0.1em; }
+.ed-motion .ed-split .w > .wi { display: inline-block; transform: translateY(135%); transition: transform 900ms var(--e-out); transition-delay: calc(var(--i, 0) * 42ms); }
+.ed-motion .ed-split.is-in .w > .wi { transform: none; }
+
+/* ---------- The statement lights up word by word as it scrolls up the screen, then the underline draws in ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    .ed-voice.is-split { view-timeline-name: --ed-voice; }
+    .ed-voice.is-split .sw {
+      animation: sw-light linear both; animation-timeline: --ed-voice;
+      animation-range: cover calc(16% + var(--i) / var(--n) * 30%) cover calc(22% + var(--i) / var(--n) * 30%);
+    }
+    .ed-voice.is-split .scribble { animation: sw-scribble linear both; animation-timeline: --ed-voice; animation-range: cover 46% cover 54%; }
+  }
+}
+
+/* ---------- Hover (mouse or trackpad only) and the same states on keyboard focus ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ed-link:hover { background-size: 100% 2px, 100% 1px; color: var(--blue); }
+  .ed-btn:hover::before { transform: scaleX(1); transform-origin: left center; }
+  .ed-float .ed-btn:hover { color: var(--navy); }
+  .ed-link:hover .ed-arr i, .ed-btn:hover .ed-arr i, .ed-plist a:hover .ed-arr i { animation: ed-arrow-loop 480ms var(--e-io); }
+  .ed-plist:has(a:hover) a:not(:hover) { opacity: 0.42; }
+  .ed-plist a:hover::before { transform: scaleX(1); }
+  .ed-plist a:hover .what { color: var(--blue); }
+  .ed-plist a:hover .ed-arr { background: var(--blue); color: #fff; box-shadow: none; }
+  .ed-rows > li:hover .ed-row-title { translate: 12px 0; }
+  .ed-rows > li:hover .ed-row-n { background: var(--blue); color: #fff; }
+  .ed-report-cover:hover { transform: translateY(-4px) rotate(-0.4deg); }
+}
+.ed-link:focus-visible { background-size: 100% 2px, 100% 1px; color: var(--blue); }
+.ed-btn:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.ed-plist a:focus-visible::before { transform: scaleX(1); }
+.ed-plist a:focus-visible .ed-arr { background: var(--blue); color: #fff; box-shadow: none; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+  .ed-report-cover, .ed-report-copy { grid-column: 1 / -1; }
+  .ed-report { row-gap: 28px; }
+  .ed-rows > li { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .ed-row-n, .ed-row-title, .ed-row-body { grid-column: 1 / -1; }
+  .ed-plist a { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 8px; }
+  .ed-plist .sector, .ed-plist .what, .ed-plist .who { grid-column: 1; }
+  .ed-plist .ed-arr { grid-column: 2; grid-row: 1 / span 3; }
+  .ed-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .ed-float { left: 16px; right: 84px; justify-content: space-between; transform: translateY(18px); }
+  .ed-float.is-on { transform: none; }
+}
+@media (max-width: 600px) {
+  .ed-float > span { display: none; }
+  .ed-float { right: auto; padding: 6px; }
+}
+
+/* ---------- Less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ed-cursor-tag { display: none; }
+  .ed-btn:active { scale: none; }
+  .ed-numbers .ed-count.is-bounce { animation: none; }
+}

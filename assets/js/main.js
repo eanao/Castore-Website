@@ -414,6 +414,7 @@
     window.addEventListener("resize", fit);
     const show = () => {
       if (link.matches(":hover, :focus-visible")) return;   // hold still while someone is reading it (or its preview)
+      if (rot.closest(".is-paused")) return;                // the hero's pause button (editorial.js)
       i = (i + 1) % rotItems.length;
       const it = rotItems[i];
       link.classList.add("is-swapping");
@@ -438,11 +439,11 @@
   }
 
   /* ---------- Home hero: hover (or tab to) the "Now advising" pill to see who leads that project: their photo, name and
-     where they were before, taken from the project cards further down the home page. Past projects have no card, so
-     no preview. ---------- */
+     where they were before, taken from the project list further down the home page (or the older project cards).
+     Past projects have no entry, so no preview. ---------- */
   const livePill = document.querySelector("[data-rot-link]");
   if (livePill) {
-    const cards = new Map([...document.querySelectorAll(".proj[href]")].map((c) => [c.getAttribute("href"), c]));
+    const cards = new Map([...document.querySelectorAll(".proj[href], .ed-plist a[href]")].map((c) => [c.getAttribute("href"), c]));
     const peek = document.createElement("span");
     peek.className = "pm-peek";
     peek.setAttribute("aria-hidden", "true");
@@ -453,15 +454,16 @@
       peek.replaceChildren();
       if (!card) return;
       const img = document.createElement("img");
-      img.src = card.querySelector(".ph img")?.getAttribute("src") || "";
+      img.src = card.querySelector(".ph img, .who img")?.getAttribute("src") || "";
       img.alt = "";
       const text = document.createElement("span");
       const label = Object.assign(document.createElement("span"), { className: "pm-peek-label", textContent: "Led by" });
-      const name = Object.assign(document.createElement("strong"), { textContent: card.querySelector(".by strong")?.textContent || "" });
+      const whoText = card.querySelector(".who > span");   // the project list: "Led by Name<span>Previously at…</span>"
+      const name = Object.assign(document.createElement("strong"), { textContent: card.querySelector(".by strong")?.textContent || (whoText?.firstChild?.textContent || "").replace(/^Led by\s*/, "") });
       text.append(label, name);
-      const prev = card.querySelector(".by .prev");
+      const prev = card.querySelector(".by .prev") || whoText?.querySelector("span:not(.promo)");
       if (prev) text.append(Object.assign(document.createElement("span"), { className: "pm-peek-prev", textContent: prev.textContent }));
-      const promo = card.querySelector(".by .promo");
+      const promo = card.querySelector(".by .promo, .who .promo");
       if (promo) text.append(Object.assign(document.createElement("span"), { className: "promo pm-peek-promo", textContent: promo.textContent }));
       peek.append(img, text);
     };
@@ -490,7 +492,7 @@
     const visible = () => (window.matchMedia("(max-width: 860px)").matches ? 3 : 7);
     let last = -1;
     const swap = () => {
-      if (!pool.length) return;
+      if (!pool.length || wall.closest(".is-paused")) return;   // the hero's pause button (editorial.js)
       let i;
       do { i = Math.floor(Math.random() * visible()); } while (i === last && visible() > 1);
       last = i;

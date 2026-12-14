@@ -54,11 +54,10 @@ Search the HTML files for these phrases and edit them in place:
 | What | Search for | Files |
 |---|---|---|
 | Recruiting status | `open late January` (the grey pill: `Winter cycle` label + message) | careers, role pages, index |
-| Hero status line | `7 projects underway` | index |
-| Current projects + PMs | `Autumn 2026` | index (strip), work (`#autumn-2026`), people |
+| Current projects + PMs | `Autumn 2026` | index (list), work (`#autumn-2026`), people |
 | How-to-apply timings | `to kick-off` (the tabs count down in weeks to project kick-off, not dates, so they only change if the round's shape does) | careers |
 | Application form links | `forms.gle` | the three role pages |
-| Headline numbers | `data-count=` (the number animates up to this value) | index, people, DE&I |
+| Headline numbers | `data-count=` (the number animates up to this value); on Home, the "Castore in numbers" sentence | people, DE&I, index |
 
 Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g. "Winter cycle") then the message, on a soft grey pill.
 
@@ -100,7 +99,8 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   white) in `assets/img/logos/`, run `python3 tools/navy-logos.py` (it makes the navy copy and turns
   a white background see-through so the hover doesn't show a white box), then copy an existing
   `<li>` into **both** lists of the row (the second list makes the loop seamless; keep its
-  `alt=""`). The logo row under the home hero still uses the originals in `assets/img/logos/`.
+  `alt=""`). On Home a pause button above the rows stops the drift (`editorial.js`). The logo row under the home hero
+  still uses the originals in `assets/img/logos/`.
 - **Case studies** — full write-ups (photo, three result figures) live at `work.html#case-studies`; the
   "Selected work" carousels on `index.html` and `capabilities.html` show the same six as slides.
   Older work sits in `work.html#earlier-engagements` as compact cards (`li.past`: sector chip, anonymised
@@ -137,7 +137,8 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     are on it".
   - *Page transitions*: pages cross-fade with the header held still, in browsers that support it.
   - *Who leads it*: hover (or tab to) the home hero's "Now advising" pill for a small card with that project's
-    Project Manager, taken from the project cards lower down the home page. The pill pauses its rotation meanwhile.
+    Project Manager (photo, name, where they were before, any promotion), read from the project list lower down the
+    home page. The pill pauses its rotation meanwhile.
   - *Selected text* is white on Castore blue.
   - *Tab title*: switch tabs and the title reads "Come back, the beavers miss you".
   - *Email links* also copy the address, with a small "Email copied" note.
@@ -148,14 +149,17 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     November (`OUTFITS` in `main.js`; positions under `.brand-outfit` in `style.css`).
   - *Tip of the hat*: hover the LSE mark beside the logo and it turns LSE red (#E0112B, taken from the logo on
     lse.ac.uk) while the beaver bows towards it and lifts its hat (`brand-bow` and `brand-doff` in `style.css`).
-  - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars.
+  - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars. On Home
+    the numbers sit in the "Castore in numbers" sentence (`.ed-count`); point at "97% five-star" and the five stars
+    pop up above it in a small white pill.
   - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
     Project Manager; a tie goes to the answer about which part of a project sounds most like you.
   - *Scroll-lit statement*: the home statement (`data-scroll-words`) starts faded and lights up word by word as it
     scrolls up the screen, then the "clarity to act" underline draws in. It is pure CSS (scroll-driven animations)
     and runs on screens wider than 860px; phones, browsers without it, and visitors who prefer reduced motion get the
     statement's usual fade-in. Any other
-    paragraph can do the same by adding `data-scroll-words` and the `.statement` class.
+    paragraph can do the same by adding `data-scroll-words` and the `.statement` class (or `.ed-voice` on pages in the
+    editorial design, as on Home's "Founders make consequential decisions…").
   All of them calm down or switch off for visitors who prefer reduced motion.
 - **Applications countdown** — each "Winter cycle" pill (careers, home, the three role pages) carries
   `data-opens="YYYY-MM"` and counts down in months ("Applications open in 2 months", then "next month"). From the
@@ -182,6 +186,33 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
   reply-to), fills `_subject` as "[Enquiry type] Subject", and keeps the `_gotcha` spam trap. If test
   messages don't arrive, turn off reCAPTCHA in the form's Formspree settings, and keep the
   Referrer-Policy in render.yaml (Formspree marks submissions without a referrer as spam).
+
+## The editorial redesign (Home first)
+
+Home keeps the original hero (centred headline, floating cards, rotating sector, logo row) and the site's heading
+style (a blue kicker and an `.h2` with a blue second half), but its sections underneath are in an editorial style
+after AKQA and Big Human: a big lead statement, facts written as a sentence, the Impact Report cover, capabilities as
+rows, the current projects as a list, a quote over a photo, the four phases, and the roles as tiles. The case studies
+stay in the original swipe carousel, with tags under each case.
+
+- **Files:** `assets/css/editorial.css` and `assets/js/editorial.js`, loaded after `style.css` and `main.js` on Home only.
+  Every class starts with `ed-`, so nothing changes on the other pages.
+- **Building blocks:** `ed-intro--lead` + `ed-lead` (the "largest strategy consulting club at LSE" statement beside the
+  scroll-lit paragraph), `ed-numbers` (the "Castore in numbers" sentence), `ed-report` (the report cover beside its
+  summary), `ed-rows` (capabilities), `ed-plist` (current projects), `ed-pq` (quote over a photo), `ed-phases`,
+  `ed-tiles` + `ed-tile` (roles; `ed-tile--gtm` is the blue GTM Track tile), `ed-tags`, `ed-link` and `ed-btn`
+  (arrows: `<span class="ed-arr" aria-hidden="true"><i>→</i></span>`).
+- **Motion** (`editorial.js`; all of it off for visitors who prefer reduced motion, and hover effects only with a mouse
+  or trackpad, with the same states on keyboard focus): capability titles rise in word by word; the role tiles lift and
+  open their tasks; the hovered project row fills, turns blue and the others dim; capability rows slide and their
+  number fills; links draw a blue underline; a blue "Read the case" tag follows the cursor over case photos
+  (`data-ed-tag`); the figures in "Castore in numbers" bounce and count again on hover, and five stars pop up over
+  "97% five-star"; a navy "Got a hard problem? | Work with us" pill rises once you pass the hero and hides at the footer.
+- **Pause buttons:** anything that moves on its own for more than five seconds has one (WCAG 2.2.2): the hero rotation
+  with its logo swap, and the alumni logo rows.
+- **Browser support:** page transitions (in `style.css`) run in Chrome and Safari; other browsers simply load the page.
+  Reveals use IntersectionObserver, so they work everywhere.
+- **Next pages:** Work, Careers, then Capabilities, About and People.
 
 ## Design system (in `style.css`)
 
@@ -266,6 +297,10 @@ cycle with the new projects. Visitors who turn off motion see the first item onl
 Under the buttons, a row of alumni-employer logos ("Castorians have gone on to") swaps one logo every 2
 seconds, as on sanalabs.com: 7 shown (3 on phones), the rest wait in `<ul hidden data-logo-pool>`. Copy
 logos (and their `--w`/`--h` sizes) from the alumni rows lower on the page.
+A small pause button at the bottom right of the hero stops both the rotating sector and the logo swap (`editorial.js`;
+`main.js` checks for `.is-paused`), as accessibility guidelines ask for anything that moves on its own.
+The line "The largest strategy consulting club at LSE…" now opens the section under the hero (`.ed-lead`), as a big
+statement with its two claims in bold, beside the scroll-lit "Founders make consequential decisions…".
 
 ### People page fun facts
 On devices with a mouse, each leadership card's `.fun` line ("Fun fact: …" / "Ask me about: …") is hidden

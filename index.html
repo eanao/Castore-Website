@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Caveat:wght@500&family=Gelasio:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="assets/css/style.css?v=2026-12-04q">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=2026-12-13e">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.castoreReady)document.documentElement.classList.remove("js")},3000);["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})})</script>
 </head>
 <body id="top">
@@ -96,6 +97,7 @@
   </header>
 
   <main id="main">
+    <!-- Editorial Home (see README, "The editorial redesign"): the live hero, then the new sections -->
     <!-- Hero: the sector word rotates; the pill above shows a live project in that sector.
          Edit the list in [data-rot-items]: data-word = highlighted word, data-label = "Now advising" or "Advised", data-href = project link, text = pill. -->
     <section class="hero center hero--rotate hero--float">
@@ -118,7 +120,6 @@
           <li data-word="F&amp;B" data-label="Now advising" data-href="work.html#daniel-gam">Fundraising strategy for a London food brand</li>
           <li data-word="MusicTech" data-label="Advised" data-href="work.html#earlier-engagements">Financing pathways for an early-stage MusicTech venture</li>
         </ul>
-        <p class="lead fade" data-reveal style="--d:2">The largest strategy consulting club at LSE — and the only student consultancy built for start-ups and the investors who back them.</p>
         <div class="btn-row" data-reveal style="--d:3">
           <a class="btn" href="contact-us.html?type=new-business">Work with us</a>
           <a class="btn btn--light" href="careers.html">Join Castore</a>
@@ -149,18 +150,15 @@
           <ul hidden data-logo-pool><li><img src="assets/img/logos/kkr.png" alt="" style="--w:108px;--h:27px" decoding="async"></li><li><img src="assets/img/logos/oliver-wyman.png" alt="" style="--w:158px;--h:18px" decoding="async"></li><li><img src="assets/img/logos/roland-berger.png" alt="" style="--w:78px;--h:37px" decoding="async"></li><li><img src="assets/img/logos/ubs.png" alt="" style="--w:89px;--h:32px" decoding="async"></li><li><img src="assets/img/logos/evercore.png" alt="" style="--w:130px;--h:22px" decoding="async"></li><li><img src="assets/img/logos/kearney.png" alt="" style="--w:145px;--h:20px" decoding="async"></li><li><img src="assets/img/logos/meta.png" alt="" style="--w:111px;--h:26px" decoding="async"></li><li><img src="assets/img/logos/amazon.png" alt="" style="--w:98px;--h:30px" decoding="async"></li><li><img src="assets/img/logos/citadel.png" alt="" style="--w:156px;--h:19px" decoding="async"></li><li><img src="assets/img/logos/ey-parthenon.png" alt="" style="--w:95px;--h:31px" decoding="async"></li><li><img src="assets/img/logos/lek.png" alt="" style="--w:102px;--h:28px" decoding="async"></li></ul>
         </div>
       </div>
+          <button class="ed-pause ed-pause--hero" type="button" data-ed-pause-hero aria-pressed="false" aria-label="Pause the rotating sectors and logos"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button>
     </section>
 
-    <!-- Statement + who we are -->
-    <section class="section">
-      <div class="wrap">
-        <p class="statement" data-reveal data-scroll-words>Founders make consequential decisions quickly, with incomplete information. We built Castore to give them — and the investors who back them — <span class="scribble">the clarity to act.</span></p>
-        <div class="cols" style="margin-top: clamp(48px, 6vw, 88px)">
-          <div class="gc flow" style="--s:4;--w:6" data-reveal>
-            <p><strong>Who we are</strong></p>
-            <p>Founded in 2018, Castore is the largest strategy consulting club at the London School of Economics — and the only student consultancy built specifically for the start-up and venture capital ecosystem, from Seed-stage founders to established funds.</p>
-            <p>Our focus on early-stage clients is deliberate. These are the moments where decisions carry the most weight, and where LSE's sharpest minds can contribute directly to the choices that shape a company.</p>
-          </div>
+    <!-- Who we are: the lead statement (big, left) and the scroll-lit paragraph (smaller, right), after Big Human -->
+    <section class="ed-sec--tight wrap">
+      <div class="ed-intro ed-intro--lead">
+        <p class="ed-lead">The <strong>largest strategy consulting club at LSE</strong>, and the <strong class="ed-hl">only student consultancy built for start-ups</strong> and the investors who back them.</p>
+        <div>
+          <p class="ed-voice" data-scroll-words>Founders make consequential decisions quickly, with incomplete information. Our teams give them, and the funds behind them, <span class="scribble">the clarity to act.</span></p>
         </div>
       </div>
     </section>
@@ -171,35 +169,41 @@
         <div class="head">
           <div>
             <p class="kicker">Case studies | 2025/26</p>
-            <h2 class="h2" id="home-cases-title" data-reveal>Selected work</h2>
+            <h2 class="h2" id="home-cases-title" data-reveal>Selected work from our previous cycle</h2>
           </div>
           <a class="link" href="work.html#case-studies">All case studies <span class="arrow">→</span></a>
         </div>
       </div>
       <ol class="strip case-strip" id="home-cases" data-strip data-loop data-autoplay="6000" tabindex="0" aria-label="Case studies — swipe, or use the arrow keys">
         <li class="case-slide" style="--ar:1.12"><a href="work.html#ai-tutoring">
-          <div class="media"><img src="assets/img/work/ai-tutoring.jpg" alt="" loading="lazy" draggable="false"><span class="over">AI tutoring scale-up</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/ai-tutoring.jpg" alt="" loading="lazy" draggable="false"><span class="over">AI tutoring scale-up</span></div>
           <p class="cap">Driving UK market entry and investor-backed international scale</p>
+          <ul class="ed-tags"><li>EdTech</li><li>Market entry</li><li>Pricing strategy</li></ul>
         </a></li>
         <li class="case-slide" style="--ar:0.86"><a href="work.html#fund-of-funds">
-          <div class="media"><img src="assets/img/work/fund-of-funds.jpg" alt="" loading="lazy" draggable="false"><span class="over">Fund of funds</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/fund-of-funds.jpg" alt="" loading="lazy" draggable="false"><span class="over">Fund of funds</span></div>
           <p class="cap">Enabling C-suite capital deployment through a fund of funds</p>
+          <ul class="ed-tags"><li>Fund of funds</li><li>LP strategy</li><li>Due diligence</li></ul>
         </a></li>
         <li class="case-slide" style="--ar:1.12"><a href="work.html#aviation-tech">
-          <div class="media"><img src="assets/img/work/aviation-tech.jpg" alt="" loading="lazy" draggable="false"><span class="over">Aviation-tech venture</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/aviation-tech.jpg" alt="" loading="lazy" draggable="false"><span class="over">Aviation-tech venture</span></div>
           <p class="cap">Defining the commercial playbook for algorithm-driven airport advertising</p>
+          <ul class="ed-tags"><li>Aviation tech</li><li>Monetisation</li><li>GTM strategy</li></ul>
         </a></li>
         <li class="case-slide" style="--ar:0.86"><a href="work.html#stablecoin">
-          <div class="media"><img src="assets/img/work/stablecoin.jpg" alt="" loading="lazy" draggable="false"><span class="over">$110M+ MENA fund</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/stablecoin.jpg" alt="" loading="lazy" draggable="false"><span class="over">$110M+ MENA fund</span></div>
           <p class="cap">Unlocking Africa's stablecoin opportunity for VC deployment</p>
+          <ul class="ed-tags"><li>Stablecoins</li><li>FinTech</li><li>Portfolio screening</li></ul>
         </a></li>
         <li class="case-slide" style="--ar:1.12"><a href="work.html#femcare-erp">
-          <div class="media"><img src="assets/img/work/femcare-erp.jpg" alt="" loading="lazy" draggable="false"><span class="over">B Corp femcare brand</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/femcare-erp.jpg" alt="" loading="lazy" draggable="false"><span class="over">B Corp femcare brand</span></div>
           <p class="cap">Architecting a future-proof ERP blueprint to unlock operational scale</p>
+          <ul class="ed-tags"><li>Digital transformation</li><li>Vendor assessment</li><li>Growth enablement</li></ul>
         </a></li>
         <li class="case-slide" style="--ar:0.86"><a href="work.html#impact-fund">
-          <div class="media"><img src="assets/img/work/impact-fund.jpg" alt="" loading="lazy" draggable="false"><span class="over">€330M+ impact fund</span></div>
+          <div class="media" data-ed-tag="Read the case"><img src="assets/img/work/impact-fund.jpg" alt="" loading="lazy" draggable="false"><span class="over">€330M+ impact fund</span></div>
           <p class="cap">Shaping investment strategy and LP positioning for African growth</p>
+          <ul class="ed-tags"><li>Impact VC</li><li>Investment strategy</li><li>Brand positioning</li></ul>
         </a></li>
       </ol>
       <div class="carousel-controls">
@@ -208,33 +212,48 @@
       </div>
     </section>
 
-    <!-- Numbers -->
-    <section class="section--tight section--flush-top">
+    <!-- Castore in numbers: facts as one sentence -->
+    <section class="ed-sec--tight ed-sec--wash">
       <div class="wrap">
-        <ul class="stats">
-          <li class="stat" data-reveal><span class="n" data-count="70">70<sup>+</sup></span><span class="l">Engagements delivered since 2018</span></li>
-          <li class="stat" data-reveal data-stars style="--d:1"><span class="n" data-count="97">97<sup>%</sup></span><span class="l">Five-star client satisfaction</span></li>
-          <li class="stat" data-reveal style="--d:2"><span class="n" data-count="15">15</span><span class="l">Industries across our client portfolio</span></li>
-          <li class="stat" data-reveal style="--d:3"><span class="n" data-count="6">6</span><span class="l">Castorians hired full-time by their clients</span></li>
-        </ul>
+        <p class="kicker">Castore in numbers</p>
+        <p class="ed-numbers">Since 2018, Castorians have delivered <strong class="ed-count"><span data-count="70">70</span>+ engagements</strong> across <strong class="ed-count"><span data-count="15">15</span> industries</strong>, with <span class="ed-stars" data-stars><strong class="ed-count"><span data-count="97">97</span>%</strong> five-star</span> client satisfaction. <span class="ed-blue">Six were hired <span style="white-space:nowrap">full-time</span> by the clients they advised.</span></p>
       </div>
     </section>
 
-    <!-- Impact report teaser -->
-    <section class="section wash">
-      <div class="wrap cols report-teaser">
-        <a class="media" href="impact-report.html" data-reveal><img src="assets/report/slide-01.jpg" srcset="assets/report/slide-01.jpg 1440w, assets/report/hd/slide-01.jpg 2880w" sizes="(min-width: 1100px) 840px, 100vw" width="1440" height="810" alt="Cover of the Castore Consulting Impact Report 2025: Our 2025 progress" loading="lazy"></a>
-        <div class="copy" data-reveal style="--d:1">
+    <!-- Impact Report 2025: the cover, and what's inside -->
+    <section class="ed-sec wrap">
+      <div class="ed-report">
+        <a class="ed-report-cover" href="impact-report.html" data-ed-tag="Read the report"><img src="assets/report/slide-01.jpg" srcset="assets/report/slide-01.jpg 1440w, assets/report/hd/slide-01.jpg 2880w" sizes="(min-width: 1100px) 760px, 100vw" width="1440" height="810" alt="Cover of the Castore Consulting Impact Report 2025: Our 2025 progress" loading="lazy"></a>
+        <div class="ed-report-copy">
           <p class="kicker">Impact Report 2025</p>
-          <h2 class="h2">Our 2025 progress, <span class="hl">in full</span></h2>
-          <p class="lead fade">Seventeen pages on our people, our clients and our initiatives — from the founder's letter to the 2025/26 case studies.</p>
+          <h2 class="h2" data-reveal>Our 2025 progress, <span class="hl">in full</span></h2>
+          <p class="lead fade" data-reveal>Seventeen pages on our people, our clients and our initiatives, from the founder's letter to the 2025/26 case studies.</p>
           <div class="btn-row"><a class="btn" href="impact-report.html">Read the report</a></div>
         </div>
       </div>
     </section>
 
-    <!-- Current projects -->
-    <section class="section">
+    <!-- What we do: three rows -->
+    <section class="ed-sec wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">What we do</p>
+          <h2 class="h2" data-reveal>Strategy and execution <span class="hl">for founders and funds</span></h2>
+        </div>
+        <a class="link" href="capabilities.html">All capabilities <span class="arrow">→</span></a>
+      </div>
+      <ol class="ed-rows">
+        <li><span class="ed-row-n">01</span><h3 class="ed-row-title ed-m">Strategy for <span class="ed-tt">start-up founders</span></h3>
+          <div class="ed-row-body"><p>Start-ups from Seed to Series A, growing at home, entering new markets and getting ready to raise.</p><ul class="ed-tags"><li>Scaling</li><li>International expansion</li><li>Capital acquisition</li></ul><a class="ed-link" href="capabilities.html#for-founders">Strategy for founders <span class="ed-arr" aria-hidden="true"><i>→</i></span></a></div></li>
+        <li><span class="ed-row-n">02</span><h3 class="ed-row-title ed-m">Strategy for <span class="ed-tt">venture capital funds</span></h3>
+          <div class="ed-row-body"><p>Testing an investment thesis before capital is committed, screening opportunities at scale and supporting portfolio companies.</p><ul class="ed-tags"><li>Thesis &amp; landscaping</li><li>Screening &amp; diligence</li><li>Platform &amp; LP strategy</li></ul><a class="ed-link" href="capabilities.html#for-funds">Strategy for VC funds <span class="ed-arr" aria-hidden="true"><i>→</i></span></a></div></li>
+        <li><span class="ed-row-n">03</span><h3 class="ed-row-title ed-m">Execution with <span class="ed-tt">the GTM Track <span class="badge badge--blue">New</span></span></h3>
+          <div class="ed-row-body"><p>Two students carry out your go-to-market in tandem with the consulting team, from partnership outreach to building a pipeline.</p><ul class="ed-tags"><li>Partnership outreach</li><li>Pipeline building</li><li>Market launch</li></ul><a class="ed-link" href="capabilities.html#gtm-track">How the GTM Track works <span class="ed-arr" aria-hidden="true"><i>→</i></span></a></div></li>
+      </ol>
+    </section>
+
+    <!-- Current projects: a list, each with the PM leading it -->
+    <section class="ed-sec ed-sec--wash">
       <div class="wrap">
         <div class="head">
           <div>
@@ -242,177 +261,99 @@
             <h2 class="h2" data-reveal>What we're working on now</h2>
             <p class="lead fade" data-reveal>Seven teams, seven founders and VC funds, eight weeks.</p>
           </div>
-          <div class="strip-nav">
-            <button type="button" data-strip-prev="projects-strip" aria-label="Previous project">←</button>
-            <output data-strip-count="projects-strip">1 / 7</output>
-            <button type="button" data-strip-next="projects-strip" aria-label="Next project">→</button>
-          </div>
+          <a class="link" href="work.html">All current projects <span class="arrow">→</span></a>
         </div>
-      </div>
-      <div class="strip" id="projects-strip" data-strip>
-        <a class="proj" href="work.html#pascal-freyer">
-          <div class="ph"><img src="assets/img/pms/pascal-freyer.jpg" alt="Pascal Freyer" loading="lazy" draggable="false"></div>
-          <span class="chip">EdTech / AI</span>
-          <h3>UK market entry for a YC-backed AI EdTech</h3>
-          <p>Exam prep for university students, founded by a former McKinsey Associate Partner.</p>
-          <p class="by">Led by <strong>Pascal Freyer</strong><span class="prev">Previously at BCG GenAI</span></p>
-        </a>
-        <a class="proj" href="work.html#jiachen-ma">
-          <div class="ph"><img src="assets/img/pms/jiachen-ma.jpg" alt="Jiachen Ma" loading="lazy" draggable="false"></div>
-          <span class="chip">Fintech</span>
-          <h3>US market entry for a BlackRock-partnered fintech</h3>
-          <p>Investing embedded into online checkout, from alumni of American Express, Revolut and Meta.</p>
-          <p class="by">Led by <strong>Jiachen Ma</strong><span class="prev">Previously at Oliver Wyman</span><span class="promo">↑ Promoted from Best Consultant</span></p>
-        </a>
-        <a class="proj" href="work.html#flore-charbit">
-          <div class="ph"><img src="assets/img/pms/flore-charbit.jpg" alt="Flore Charbit" loading="lazy" draggable="false"></div>
-          <span class="chip">Venture capital</span>
-          <h3>Fund-manager platform design for a €330M impact VC</h3>
-          <p>A fund that has backed 38+ companies across Africa and India since 2006.</p>
-          <p class="by">Led by <strong>Flore Charbit</strong><span class="prev">Previously at ODDO BHF Private Equity</span></p>
-        </a>
-        <a class="proj" href="work.html#daniel-gam">
-          <div class="ph"><img src="assets/img/pms/daniel-gam.jpg" alt="Daniel Gam" loading="lazy" draggable="false"></div>
-          <span class="chip">F&amp;B</span>
-          <h3>Fundraising strategy for a London food brand</h3>
-          <p>Funding the move from handmade to machine-scale production.</p>
-          <p class="by">Led by <strong>Daniel Gam</strong><span class="prev">Previously at PwC Consulting</span></p>
-        </a>
-        <a class="proj" href="work.html#tiara-jabri">
-          <div class="ph"><img src="assets/img/pms/tiara-jabri.jpg" alt="Tiara Jabri" loading="lazy" draggable="false"></div>
-          <span class="chip">Robotics / Hospitality</span>
-          <h3>Brand positioning for an automated hotel venture</h3>
-          <p>Housekeeping robotics from an LSE alumnus behind a Forbes 30 Under 30 company.</p>
-          <p class="by">Led by <strong>Tiara Jabri</strong><span class="prev">Previously at PwC Consulting</span></p>
-        </a>
-        <a class="proj" href="work.html#flurina-eckert">
-          <div class="ph"><img src="assets/img/pms/flurina-eckert.jpg" alt="Flurina Eckert" loading="lazy" draggable="false"></div>
-          <span class="chip">Fashion</span>
-          <h3>Western market entry for a luxury cashmere house</h3>
-          <p>High-end knitwear crafted in the Himalayas, heading beyond Nepal.</p>
-          <p class="by">Led by <strong>Flurina Eckert</strong><span class="prev">Previously at EY Consulting</span><span class="promo">↑ Promoted from Best Consultant</span></p>
-        </a>
-        <a class="proj" href="work.html#harry-coombs">
-          <div class="ph"><img src="assets/img/pms/harry-coombs.jpg" alt="Harry Coombs" loading="lazy" draggable="false"></div>
-          <span class="chip">EdTech / AI</span>
-          <h3>Pre-seed fundraising for a UK AI EdTech</h3>
-          <p>Automating curriculum-aligned language assessment for secondary schools.</p>
-          <p class="by">Led by <strong>Harry Coombs</strong><span class="prev">Previously at Newton Consulting</span></p>
-        </a>
+        <ul class="ed-plist">
+        <li><a href="work.html#pascal-freyer"><span class="sector">EdTech / AI</span><span class="what">UK market entry for a YC-backed AI EdTech</span><span class="who"><img src="assets/img/pms/pascal-freyer.jpg" alt="" loading="lazy"><span>Led by Pascal Freyer<span>Previously at BCG GenAI</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#jiachen-ma"><span class="sector">Fintech</span><span class="what">US market entry for a BlackRock-partnered fintech</span><span class="who"><img src="assets/img/pms/jiachen-ma.jpg" alt="" loading="lazy"><span>Led by Jiachen Ma<span>Previously at Oliver Wyman</span><span class="promo">↑ Promoted from Best Consultant</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#flore-charbit"><span class="sector">Venture capital</span><span class="what">Fund-manager platform design for a €330M impact VC</span><span class="who"><img src="assets/img/pms/flore-charbit.jpg" alt="" loading="lazy"><span>Led by Flore Charbit<span>Previously at ODDO BHF Private Equity</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#daniel-gam"><span class="sector">F&amp;B</span><span class="what">Fundraising strategy for a London food brand</span><span class="who"><img src="assets/img/pms/daniel-gam.jpg" alt="" loading="lazy"><span>Led by Daniel Gam<span>Previously at PwC Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#tiara-jabri"><span class="sector">Robotics / Hospitality</span><span class="what">Brand positioning for an automated hotel venture</span><span class="who"><img src="assets/img/pms/tiara-jabri.jpg" alt="" loading="lazy"><span>Led by Tiara Jabri<span>Previously at PwC Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#flurina-eckert"><span class="sector">Fashion</span><span class="what">Western market entry for a luxury cashmere house</span><span class="who"><img src="assets/img/pms/flurina-eckert.jpg" alt="" loading="lazy"><span>Led by Flurina Eckert<span>Previously at EY Consulting</span><span class="promo">↑ Promoted from Best Consultant</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        <li><a href="work.html#harry-coombs"><span class="sector">EdTech / AI</span><span class="what">Pre-seed fundraising for a UK AI EdTech</span><span class="who"><img src="assets/img/pms/harry-coombs.jpg" alt="" loading="lazy"><span>Led by Harry Coombs<span>Previously at Newton Consulting</span></span></span><span class="ed-arr" aria-hidden="true"><i>→</i></span></a></li>
+        </ul>
       </div>
     </section>
 
     <!-- Photo quote -->
-    <figure class="pquote">
-      <img src="assets/img/lse/centre-plaza.jpg" alt="" loading="lazy">
-      <div class="wrap">
-        <blockquote>“Founders and investors don't need more strategy frameworks. We turn rigour into the clarity that they need to act on what matters most.”</blockquote>
-        <figcaption class="who"><span><strong>Olivia Sun</strong><span>Vice President 2025/26</span></span></figcaption>
-      </div>
-    </figure>
-
-    <!-- What we do (feature block) -->
-    <section class="feature">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <p class="kicker">What we do</p>
-            <h2 class="h2" data-reveal>Strategy and execution</h2>
-          </div>
-          <a class="link" href="capabilities.html">All capabilities <span class="arrow">→</span></a>
+    <section class="ed-sec--tight wrap">
+      <figure class="ed-pq">
+        <img src="assets/img/lse/centre-plaza.jpg" alt="" loading="lazy">
+        <div class="ed-pq-in">
+          <blockquote>“Founders and investors don't need more strategy frameworks. We turn rigour into the clarity that they need to act on what matters most.”</blockquote>
+          <figcaption><strong>Olivia Sun</strong> | Vice President 2025/26</figcaption>
         </div>
-        <p class="track-label" data-reveal><b>01</b> Strategy</p>
-        <ul class="values">
-          <li class="value" data-reveal>
-            <h3>Start-up founders</h3>
-            <p>Start-ups from Seed to Series A — growing at home, entering new markets and getting ready to raise.</p>
-            <ul><li class="tag">Scaling</li><li class="tag">International expansion</li><li class="tag">Capital acquisition</li></ul>
-            <a class="link" href="capabilities.html#for-founders">Strategy for start-up founders</a>
-          </li>
-          <li class="value" data-reveal style="--d:1">
-            <h3>Venture capital funds</h3>
-            <p>Testing an investment thesis before capital is committed, screening opportunities at scale and supporting portfolio companies.</p>
-            <ul><li class="tag">Thesis &amp; landscaping</li><li class="tag">Screening &amp; diligence</li><li class="tag">Platform &amp; LP strategy</li></ul>
-            <a class="link" href="capabilities.html#for-funds">Strategy for VC funds</a>
-          </li>
-        </ul>
-        <p class="track-label" data-reveal><b>02</b> Execution</p>
-        <a class="new-banner" href="capabilities.html#gtm-track" data-reveal>
-          <span class="badge badge--blue">New</span>
-          <strong>GTM Track</strong>
-          <span>Two students executing your go-to-market in tandem with the consulting team.</span>
-          <span class="link">See how it works <span class="arrow">→</span></span>
-        </a>
-      </div>
+      </figure>
     </section>
 
-    <!-- How we work -->
-    <section class="section">
-      <div class="wrap">
-        <div class="head-center">
-          <p class="kicker">How we work</p>
-          <h2 class="h2" data-reveal>Eight weeks, four phases — <span class="hl">and every week with you</span></h2>
-          <p class="lead fade" data-reveal>Unlike most student consultancies, our teams meet clients every week, testing findings as the work develops instead of saving everything for one final report.</p>
-          <p class="head-link" data-reveal><a class="link" href="capabilities.html#how-we-work">See how an engagement works <span class="arrow">→</span></a></p>
-        </div>
-        <ol class="steps">
-          <li class="step" data-reveal><span class="step-n"></span><h3>Get to grips</h3><p>Your industry, the specific problem, and the questions the work needs to answer.</p></li>
-          <li class="step" data-reveal style="--d:1"><span class="step-n"></span><h3>Research &amp; analysis</h3><p>We build the evidence base from data and interviews.</p></li>
-          <li class="step" data-reveal style="--d:2"><span class="step-n"></span><h3>Shape &amp; test</h3><p>Findings become clear recommendations, pressure-tested with you along the way.</p></li>
-          <li class="step" data-reveal style="--d:3"><span class="step-n"></span><h3>Present &amp; hand over</h3><p>A final presentation and a defined set of actions to take forward.</p></li>
-        </ol>
+    <!-- How we work: four phases -->
+    <section class="ed-sec wrap">
+      <div class="head-center">
+        <p class="kicker">How we work</p>
+        <h2 class="h2" data-reveal>Eight weeks, four phases <span class="hl">and every week with you</span></h2>
+        <p class="lead fade" data-reveal>Unlike most student consultancies, our teams meet clients every week, testing findings as the work develops instead of saving everything for one final report.</p>
+        <p class="head-link" data-reveal><a class="link" href="capabilities.html#how-we-work">See how an engagement works <span class="arrow">→</span></a></p>
       </div>
+      <ol class="ed-phases">
+        <li><span class="n">01</span><h3>Get to grips</h3><p>Your industry, the specific problem, and the questions the work needs to answer.</p></li>
+        <li><span class="n">02</span><h3>Research &amp; analysis</h3><p>We build the evidence base from data and interviews.</p></li>
+        <li><span class="n">03</span><h3>Shape &amp; test</h3><p>Findings become clear recommendations, pressure-tested with you along the way.</p></li>
+        <li><span class="n">04</span><h3>Present &amp; hand over</h3><p>A final presentation and a defined set of actions to take forward.</p></li>
+      </ol>
     </section>
 
-    <!-- Careers -->
-    <section class="section">
+    <!-- Careers: three roles and the GTM Track; the pill counts down to the next recruiting round (main.js) -->
+    <section class="ed-sec ed-sec--wash">
       <div class="wrap">
         <div class="head-center">
           <span class="status" data-opens="2027-01" data-countdown-noun="Recruiting opens"><span class="st-label">Winter cycle</span> <span data-countdown>Recruiting opens late January</span></span>
           <h2 class="h2" data-reveal>Work with founders <span class="hl">before you graduate</span></h2>
-          <p class="lead fade" data-reveal>Analysts, Consultants and Project Managers work directly with founders and investors — alongside their LSE degree.</p>
+          <p class="lead fade" data-reveal>Analysts, Consultants and Project Managers work directly with founders and investors, alongside their LSE degree.</p>
         </div>
-        <ul class="roles">
-          <li data-reveal>
-            <a class="role role--ana" href="venture-capital-analyst.html">
-              <span class="hours">4–6<small>hours a week | 8 weeks</small></span>
-              <h3>Analyst</h3>
-              <p class="tagline">Empowering <span class="hl">decisions</span> through <span class="hl">detail</span></p>
-              <ul><li>Simplify complex issues through problem-solving</li><li>Conduct detailed research and analyse complex data</li><li>Translate findings into client recommendations</li></ul>
-              <p class="role-req"><b>For</b> postgraduates, or undergraduates with strong analytical skills</p>
-              <span class="link">View role <span class="arrow">→</span></span>
-            </a>
-          </li>
-          <li data-reveal style="--d:1">
-            <a class="role role--con" href="associate.html">
-              <span class="hours">6–8<small>hours a week | 8 weeks</small></span>
-              <h3>Consultant</h3>
-              <p class="tagline">Turning <span class="hl">insight</span> into <span class="hl">action</span></p>
-              <ul><li>Run a workstream within a client project</li><li>Develop insights from research and analysis</li><li>Develop strategic recommendations and drive outcomes</li></ul>
-              <p class="role-req"><b>For</b> postgraduates, or undergraduates with relevant experience</p>
-              <span class="link">View role <span class="arrow">→</span></span>
-            </a>
-          </li>
-          <li data-reveal style="--d:2">
-            <a class="role role--pm" href="project-manager.html">
-              <span class="hours">8–10<small>hours a week | 8 weeks</small></span>
-              <h3>Project Manager</h3>
-              <p class="tagline">Direct from <span class="hl">complexity</span> to <span class="hl">impact</span></p>
-              <ul><li>Lead a team of up to 10 consultants and analysts</li><li>Manage communication with clients and Principals</li><li>Maintain project schedules and timelines</li></ul>
-              <p class="role-req"><b>For</b> postgraduates, or candidates with prior consulting / PM experience</p>
-              <span class="link">View role <span class="arrow">→</span></span>
-            </a>
-          </li>
+        <!-- Roles as tiles: the three roles in navy, the new GTM Track in blue. Hover (or tab to) a tile for its main tasks;
+             on phones they always show. -->
+        <ul class="ed-tiles">
+          <li><a class="ed-tile" href="venture-capital-analyst.html">
+            <span class="ed-tile-hrs">4–6<small>hours a week | 8 weeks</small></span>
+            <h3>Analyst</h3>
+            <p class="ed-tile-tag">Empowering decisions through detail</p>
+            <div class="ed-tile-more"><ul><li>Simplify complex issues through problem-solving</li><li>Conduct detailed research and analyse complex data</li><li>Translate findings into client recommendations</li></ul></div>
+            <span class="ed-tile-go">View role <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+          </a></li>
+          <li><a class="ed-tile" href="associate.html">
+            <span class="ed-tile-hrs">6–8<small>hours a week | 8 weeks</small></span>
+            <h3>Consultant</h3>
+            <p class="ed-tile-tag">Turning insight into action</p>
+            <div class="ed-tile-more"><ul><li>Run a workstream within a client project</li><li>Develop insights from research and analysis</li><li>Develop strategic recommendations and drive outcomes</li></ul></div>
+            <span class="ed-tile-go">View role <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+          </a></li>
+          <li><a class="ed-tile" href="project-manager.html">
+            <span class="ed-tile-hrs">8–10<small>hours a week | 8 weeks</small></span>
+            <h3>Project Manager</h3>
+            <p class="ed-tile-tag">Direct from complexity to impact</p>
+            <div class="ed-tile-more"><ul><li>Lead a team of up to 10 consultants and analysts</li><li>Manage communication with clients and Principals</li><li>Maintain project schedules and timelines</li></ul></div>
+            <span class="ed-tile-go">View role <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+          </a></li>
+          <li><a class="ed-tile ed-tile--gtm" href="careers.html#gtm-track">
+            <span class="ed-tile-hrs">2<small>students per engagement</small></span>
+            <h3>GTM Track <span class="badge">New</span></h3>
+            <p class="ed-tile-tag">Put the strategy into action</p>
+            <div class="ed-tile-more"><ul><li>Work in tandem with the consulting team</li><li>Hands-on work in the market the client is entering</li><li>Close to the founders, with feedback from day one</li></ul></div>
+            <span class="ed-tile-go">About the GTM Track <span class="ed-arr" aria-hidden="true"><i>→</i></span></span>
+          </a></li>
         </ul>
       </div>
     </section>
 
-    <!-- Alumni -->
-    <section class="section wash">
-      <div class="wrap head-center">
+    <!-- Alumni: drifting navy logo rows (colours on hover come from main.js) with a pause button -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head-center">
         <p class="kicker">Life after Castore</p>
         <h2 class="h2" data-reveal>Castorians have gone on to</h2>
-        <p class="lead fade" data-reveal>From MBB and the bulge brackets to big tech and government. Six were hired by the clients they advised.</p>
+        <p class="lead fade" data-reveal>From MBB and the bulge brackets to big tech and government.</p>
+      </div>
+        <div class="ed-logo-tools"><button class="ed-pause" type="button" data-ed-pause-logos aria-pressed="false" aria-label="Pause the alumni logos"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button></div>
       </div>
         <div class="logo-rows">
           <div class="logo-row" style="--dur:90s">
@@ -438,16 +379,10 @@
           </div>
         </div>
     </section>
-
-    <!-- Photo quote -->
-    <figure class="pquote">
-      <img src="assets/img/lse/old-building.jpg" alt="" loading="lazy">
-      <div class="wrap">
-        <blockquote>“Working alongside exceptional PMs and founders, knowing clients implement our recommendations, stretched me beyond what I expected from a student organisation.”</blockquote>
-        <figcaption class="who"><img src="assets/img/people/adrian-shum.jpg" alt=""><span><strong>Adrian Shum</strong><span>Consultant | BSc IR and History ’27</span></span></figcaption>
-      </div>
-    </figure>
   </main>
+
+  <!-- Floating call to action: rises once the hero is passed, hides when the footer's own call to action shows -->
+  <div class="ed-float"><span>Got a hard problem?</span><a class="ed-btn" href="contact-us.html">Work with us <span class="ed-arr" aria-hidden="true"><i>→</i></span></a></div>
 
   <footer class="site-footer">
     <div class="wrap">
@@ -499,6 +434,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2026-12-04q" defer></script>
+  <script src="assets/js/main.js?v=2026-12-04t" defer></script>
+  <script src="assets/js/editorial.js?v=2026-12-04t" defer></script>
 </body>
 </html>
