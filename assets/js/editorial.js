@@ -177,25 +177,4 @@
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
     new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; update(); }).observe(foot);
   }
-  /* ---------- Numbers: hover one and it bounces and counts up again (main.js counts them up the first time) ---------- */
-  if (!reduce) {
-    document.querySelectorAll(".ed-numbers .ed-count").forEach((el) => {
-      const n = el.querySelector("[data-count]");
-      if (!n) return;
-      let busy = false;
-      el.addEventListener("mouseenter", () => {
-        if (busy) return;
-        busy = true;
-        el.classList.remove("is-bounce"); void el.offsetWidth; el.classList.add("is-bounce");
-        const target = parseFloat(n.dataset.count), start = performance.now();
-        const step = (t) => {
-          const k = Math.min(1, (t - start) / 1400);
-          n.firstChild.textContent = Math.round(target * (1 - Math.pow(1 - k, 4))).toLocaleString("en-GB");
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        setTimeout(() => { busy = false; }, 1400);
-      });
-    });
-  }
 })();

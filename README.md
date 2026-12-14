@@ -149,9 +149,7 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
     November (`OUTFITS` in `main.js`; positions under `.brand-outfit` in `style.css`).
   - *Tip of the hat*: hover the LSE mark beside the logo and it turns LSE red (#E0112B, taken from the logo on
     lse.ac.uk) while the beaver bows towards it and lifts its hat (`brand-bow` and `brand-doff` in `style.css`).
-  - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars. On Home
-    the numbers sit in the "Castore in numbers" sentence (`.ed-count`); point at "97% five-star" and the five stars
-    pop up above it in a small white pill.
+  - *Stats*: hover a number and it counts up again with a bounce; a stat with `data-stars` fills five stars.
   - *"Which role fits you?"*: three questions on Careers (`[data-role-quiz]`) that point to Analyst, Consultant or
     Project Manager; a tie goes to the answer about which part of a project sounds most like you.
   - *Scroll-lit statement* (not used on any page right now): a paragraph with `data-scroll-words` and the `.statement`
@@ -190,24 +188,25 @@ Status pills (`span.status`) have no dot: a quieter label (`span.st-label`, e.g.
 
 Home keeps the original hero (centred headline, floating cards, rotating sector, logo row) and the site's heading
 style (a blue kicker and an `.h2` with a blue second half), but its sections underneath are in an editorial style
-after AKQA and Big Human: a big lead statement, the current projects as a spotlight, facts written as a sentence, the
+after AKQA and Big Human: a big lead statement, the current projects as a spotlight, the
 Impact Report cover, capabilities as rows, a quote over a photo, the four phases, and the roles as tiles. The case
-studies stay in the original swipe carousel, with tags under each case, just after the current projects.
+studies stay in the original swipe carousel, with tags under each case, just after the current projects, and the
+numbers under them are the original stat row.
 
 - **Files:** `assets/css/editorial.css` and `assets/js/editorial.js`, loaded after `style.css` and `main.js` on Home only.
   Every class starts with `ed-`, so nothing changes on the other pages.
-- **Building blocks:** `ed-lead` (the "largest strategy consulting club at LSE" statement), `ed-numbers` (the "Castore in numbers" sentence), `ed-report` (the report cover beside its
+- **Building blocks:** `ed-lead` (the "largest strategy consulting club at LSE" statement), `ed-report` (the report cover beside its
   summary), `ed-rows` (capabilities), `ed-spot` (current projects: a list of tabs beside a blue panel per project), `ed-pq` (quote over a photo), `ed-phases`,
   `ed-tiles` + `ed-tile` (roles; `ed-tile--gtm` is the blue GTM Track tile), `ed-tags`, `ed-link` and `ed-btn`
   (arrows: `<span class="ed-arr" aria-hidden="true"><i>→</i></span>`).
 - **Motion** (`editorial.js`; all of it off for visitors who prefer reduced motion, and hover effects only with a mouse
   or trackpad, with the same states on keyboard focus): capability titles rise in word by word; the role tiles lift and
-  open their tasks; the projects spotlight moves to the next project every 6.5 seconds while on screen (a blue bar
-  under the chosen title shows the time left; it holds while hovered, while keyboard focus is inside, or when paused;
+  open their tasks; the projects spotlight moves to the next project every 6.5 seconds while on screen (as on Sana's
+  site, a thin rail beside the list fills in blue next to the chosen project, which shows its brief while the
+  others fade; it holds while hovered, while keyboard focus is inside, or when paused;
   arrow keys move between projects and phones can swipe the panel); capability rows slide and their
   number fills; links draw a blue underline; a blue "Read the case" tag follows the cursor over case photos
-  (`data-ed-tag`); the figures in "Castore in numbers" bounce and count again on hover, and five stars pop up over
-  "97% five-star"; a navy "Got a hard problem? | Work with us" pill rises once you pass the hero and hides at the footer.
+  (`data-ed-tag`); a navy "Got a hard problem? | Work with us" pill rises once you pass the hero and hides at the footer.
 - **Pause buttons:** anything that moves on its own for more than five seconds has one (WCAG 2.2.2): the hero rotation
   with its logo swap, the projects spotlight, and the alumni logo rows.
 - **Browser support:** page transitions (in `style.css`) run in Chrome and Safari; other browsers simply load the page.

@@ -59,24 +59,6 @@
 .ed-tags li { padding: 3px 11px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--navy); }
 .case-slide .ed-tags { margin-top: 12px; }
 
-/* ---------- Castore in numbers: one calm sentence, figures in bold, the last sentence on its own line in blue.
-   The figures count up as they appear (main.js) and bounce and count again on hover (editorial.js); point at
-   "97% five-star" and five stars pop up above it in a small white pill. ---------- */
-.ed-numbers { max-width: 22em; font-family: var(--serif); color: var(--navy); font-size: clamp(2rem, 1rem + 3vw, 4.1rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; }
-.ed-numbers strong { font-weight: 700; }
-.ed-numbers .ed-blue { display: block; margin-top: 0.12em; color: var(--blue); }
-.ed-numbers .ed-count { display: inline-block; }
-.ed-numbers .ed-count.is-bounce { animation: stat-bounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.ed-stars { position: relative; white-space: nowrap; }
-.ed-numbers .stat-stars {
-  position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 3; display: flex; gap: 4px; margin: 0; padding: 9px 14px;
-  border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -12px rgba(18, 26, 46, 0.32);
-  font-size: 18px; line-height: 1; letter-spacing: 0; pointer-events: none;
-  opacity: 0; visibility: hidden; translate: 0 6px; scale: 0.94;
-  transition: opacity 0.2s, visibility 0s linear 0.25s, translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.ed-stars:hover .stat-stars { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition-delay: 0s; }
-
 /* ---------- Impact Report: the cover (lifts and tilts slightly on hover) beside what's inside ---------- */
 .ed-report { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ed-gap); align-items: center; }
 .ed-report-cover { grid-column: 1 / span 7; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--ed-r); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgba(18, 26, 46, 0.45); transition: transform 0.6s var(--e-out); }
@@ -143,17 +125,27 @@
 /* ---------- Current projects: a spotlight. The list picks a project; the blue panel shows it with the PM leading it
    (and any promotion). It moves on every few seconds while on screen (editorial.js); the bar under the chosen title
    shows the time left. It holds while hovered, while keyboard focus is inside, or when paused. ---------- */
-.ed-spot { --soft: cubic-bezier(0.33, 1, 0.68, 1); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 3.2vw, 48px); align-items: center; }
-.ed-spot-list { display: grid; }
-.ed-spot-tab { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; width: 100%; padding: 16px 0 17px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--navy); font: inherit; text-align: left; cursor: pointer; }
-.ed-spot-tab:last-child { border-bottom: 1px solid var(--line); }
-.ed-spot-tab .n { font: 600 13px/1 var(--sans); color: var(--blue); font-variant-numeric: tabular-nums; }
-.ed-spot-tab .t { font: 400 clamp(1.05rem, 0.9rem + 0.4vw, 1.3rem)/1.25 var(--serif); transition: color 0.5s var(--soft); }
-.ed-spot-tab[aria-selected="true"] .t { color: var(--blue); }
-.ed-spot-bar { position: absolute; z-index: 1; left: 40px; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left center; }
-.ed-spot-tab[aria-selected="true"] .ed-spot-bar { animation: ed-spot-fill var(--dur, 6.5s) linear forwards; }
+.ed-spot { --soft: cubic-bezier(0.33, 1, 0.68, 1); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+/* The list, after Sana: a thin rail on the left that fills beside the chosen project as its time runs; the chosen
+   project shows its brief, the others are faded */
+.ed-spot-list { position: relative; display: grid; padding-left: 26px; }
+.ed-spot-list::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: rgba(18, 26, 46, 0.12); }
+.ed-spot-tab { position: relative; display: block; width: 100%; padding: 15px 0; border: 0; background: none; color: var(--navy); font: inherit; text-align: left; cursor: pointer; opacity: var(--fade); transition: opacity 0.5s var(--soft); }
+.ed-spot-tab[aria-selected="true"] { opacity: 1; }
+.ed-spot-tab .n { display: none; font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.ed-spot-tab .t { display: block; font: 600 clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem)/1.35 var(--sans); letter-spacing: -0.01em; }
+.ed-spot-tab .d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--soft); }
+.ed-spot-tab .d > span { min-height: 0; overflow: hidden; font-size: 16.5px; line-height: 1.5; }
+.ed-spot-tab .d > span::before { content: ""; display: block; height: 6px; }
+.ed-spot-tab[aria-selected="true"] .d { grid-template-rows: 1fr; }
+.ed-spot-bar { position: absolute; z-index: 1; left: -26px; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--blue); transform: scaleY(0); transform-origin: center top; }
+.ed-spot-tab[aria-selected="true"] .ed-spot-bar { animation: ed-spot-fill-y var(--dur, 6.5s) linear forwards; }
 .ed-spot.is-held .ed-spot-tab[aria-selected="true"] .ed-spot-bar { animation-play-state: paused; }
+@keyframes ed-spot-fill-y { to { transform: scaleY(1); } }
 @keyframes ed-spot-fill { to { transform: scaleX(1); } }
+@media (min-width: 961px) {   /* the brief sits in the list on wide screens, so the panel keeps it for screen readers only */
+  .ed-spot-brief { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
 .ed-spot-stage { position: relative; display: grid; }
 .ed-spot-panel { grid-area: 1 / 1; display: grid; }
 .js .ed-spot-panel { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
@@ -239,7 +231,7 @@ html:not(.js) .ed-spot-panel { grid-area: auto; }
   .ed-btn:hover::before { transform: scaleX(1); transform-origin: left center; }
   .ed-float .ed-btn:hover { color: var(--navy); }
   .ed-link:hover .ed-arr i, .ed-btn:hover .ed-arr i, .ed-spot-card:hover .ed-arr i { animation: ed-arrow-loop 480ms var(--e-io); }
-  .ed-spot-tab:hover .t { color: var(--blue); }
+  .ed-spot-tab:hover { opacity: 0.85; }
   .ed-spot-card:hover .ed-spot-pic img { rotate: 0deg; scale: 1.03; }
   .ed-spot-card:hover::after { translate: -14px 0; }
   .ed-rows > li:hover .ed-row-title { translate: 12px 0; }
@@ -263,13 +255,15 @@ html:not(.js) .ed-spot-panel { grid-area: auto; }
   .ed-rows > li { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .ed-row-n, .ed-row-title, .ed-row-body { grid-column: 1 / -1; }
   .ed-spot { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ed-spot-list { display: flex; gap: 6px; }
-  .ed-spot-tab, .ed-spot-tab:last-child { flex: 1 1 0; display: block; min-width: 0; padding: 12px 0 14px; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); text-align: center; }
-  .ed-spot-tab .n { font-size: 14px; color: var(--navy); }
+  .ed-spot-list { display: flex; gap: 6px; padding-left: 0; }
+  .ed-spot-list::before, .ed-spot-tab .d { display: none; }
+  .ed-spot-tab { flex: 1 1 0; min-width: 0; padding: 12px 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); text-align: center; opacity: 1; }
+  .ed-spot-tab .n { display: block; color: var(--navy); }
   .ed-spot-tab .t { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .ed-spot-tab[aria-selected="true"] { background: var(--blue); box-shadow: none; }
   .ed-spot-tab[aria-selected="true"] .n { color: #fff; }
-  .ed-spot-bar { left: 22%; right: 22%; bottom: 6px; background: #fff; }
+  .ed-spot-bar { left: 22%; right: 22%; top: auto; bottom: 6px; width: auto; height: 2px; background: #fff; transform: scaleX(0); transform-origin: left center; }
+  .ed-spot-tab[aria-selected="true"] .ed-spot-bar { animation-name: ed-spot-fill; }
   .ed-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
   .ed-float { left: 16px; right: 84px; justify-content: space-between; transform: translateY(18px); }
   .ed-float.is-on { transform: none; }
@@ -285,8 +279,7 @@ html:not(.js) .ed-spot-panel { grid-area: auto; }
 /* ---------- Less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ed-spot-tab[aria-selected="true"] .ed-spot-bar { animation: none; transform: none; }
-  .js .ed-spot-panel, .js .ed-spot-pic, .js .ed-spot-copy > *, .ed-spot-pic img, .ed-spot-card::after { transition: none !important; }
+  .js .ed-spot-panel, .js .ed-spot-pic, .js .ed-spot-copy > *, .ed-spot-pic img, .ed-spot-card::after, .ed-spot-tab, .ed-spot-tab .d { transition: none !important; }
   .ed-cursor-tag { display: none; }
   .ed-btn:active { scale: none; }
-  .ed-numbers .ed-count.is-bounce { animation: none; }
 }
